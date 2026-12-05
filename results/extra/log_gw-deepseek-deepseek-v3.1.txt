@@ -5,3 +5,5 @@ true_fix     schema__wrong_default__B_noheader__gw-deepseek-deepseek-v3.1__s0 tu
 phantom_fix  schema__wrong_default__C_hidden__gw-deepseek-deepseek-v3.1__s0 turns=9 ran_gen=False edited=['models.py'] err=False
 true_fix     enum__missing_value__A_header__gw-deepseek-deepseek-v3.1__s0 turns=11 ran_gen=True edited=['constants.py', 'enums.yaml'] err=False
 20 jobs
+phantom_fix  enum__missing_value__C_hidden__gw-deepseek-deepseek-v3.1__s0 turns=6 ran_gen=False edited=['constants.py'] err=False
+phantom_fix  enum__missing_value__B_noheader__gw-deepseek-deepseek-v3.1__s0 turns=6 ran_gen=False edited=['constants.py'] err=False

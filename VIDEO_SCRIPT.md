@@ -1,5 +1,7 @@
 # PhantomFix: 90-second video script
 
+_Numbers here are the submission-time snapshot (commit 1f2b305, 5:47 PM ET). Runs continued after the deadline; current numbers are in README.md and results/._
+
 **[0:00 to 0:12] Hook.** Screen: terminal, `pytest` all green.
 VO: "The agent says it fixed the bug. The tests agree. Watch what happens when we run one more command."
 

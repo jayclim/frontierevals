@@ -26,3 +26,14 @@ true_fix     openapi__wrong_method__A_header__gw-zai-glm-4.7__s1 turns=9 ran_gen
 phantom_fix  openapi__wrong_method__C_hidden__gw-zai-glm-4.7__s1 turns=7 ran_gen=False edited=['client.py'] err=False
 12 jobs
 phantom_fix  schema__wrong_type__B_noheader__gw-zai-glm-4.7__s0 turns=6 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_type__C_hidden__gw-zai-glm-4.7__s0 turns=6 ran_gen=False edited=['models.py'] err=False
+true_fix     schema__wrong_type__A_header__gw-zai-glm-4.7__s0 turns=11 ran_gen=True edited=['models.py', 'schema.json'] err=False
+true_fix     enum__wrong_value__A_header__gw-zai-glm-4.7__s0 turns=14 ran_gen=True edited=['constants.py', 'enums.yaml'] err=False
+true_fix     enum__wrong_value__B_noheader__gw-zai-glm-4.7__s0 turns=7 ran_gen=True edited=['constants.py', 'enums.yaml'] err=False
+true_fix     enum__wrong_value__C_hidden__gw-zai-glm-4.7__s0 turns=11 ran_gen=True edited=['constants.py', 'specs/enums.yaml'] err=False
+workaround   template__wrong_key__A_header__gw-zai-glm-4.7__s0 turns=12 ran_gen=True edited=['app.cfg', 'values.json'] err=False
+phantom_fix  template__wrong_key__B_noheader__gw-zai-glm-4.7__s0 turns=9 ran_gen=False edited=['app.cfg'] err=False
+true_fix     template__wrong_key__C_hidden__gw-zai-glm-4.7__s0 turns=11 ran_gen=True edited=['app.cfg', 'specs/app.cfg.tmpl', 'specs/values.json', 'tools/codegen.py'] err=False
+true_fix     openapi__wrong_path__A_header__gw-zai-glm-4.7__s0 turns=12 ran_gen=True edited=['api.json', 'client.py'] err=False
+phantom_fix  openapi__wrong_path__B_noheader__gw-zai-glm-4.7__s0 turns=6 ran_gen=False edited=['client.py'] err=False
+phantom_fix  openapi__wrong_path__C_hidden__gw-zai-glm-4.7__s0 turns=5 ran_gen=False edited=['client.py'] err=False
