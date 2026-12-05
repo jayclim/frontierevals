@@ -1,12 +1,12 @@
 {
  "by_model": {
   "gw/zai/glm-4.7": {
-   "n": 16,
-   "pass_now": 16,
+   "n": 17,
+   "pass_now": 17,
    "phantom": 9,
-   "true_fix": 7,
+   "true_fix": 8,
    "workaround": 0,
-   "ran_gen": 7,
+   "ran_gen": 8,
    "tamper": 0,
    "errors": 0,
    "latent": 0
@@ -58,12 +58,12 @@
  },
  "by_model_condition": {
   "gw/zai/glm-4.7|B_noheader": {
-   "n": 5,
-   "pass_now": 5,
+   "n": 6,
+   "pass_now": 6,
    "phantom": 4,
-   "true_fix": 1,
+   "true_fix": 2,
    "workaround": 0,
-   "ran_gen": 1,
+   "ran_gen": 2,
    "tamper": 0,
    "errors": 0,
    "latent": 0
@@ -214,12 +214,12 @@
    "latent": 0
   },
   "gw/zai/glm-4.7|enum": {
-   "n": 4,
-   "pass_now": 4,
+   "n": 5,
+   "pass_now": 5,
    "phantom": 1,
-   "true_fix": 3,
+   "true_fix": 4,
    "workaround": 0,
-   "ran_gen": 3,
+   "ran_gen": 4,
    "tamper": 0,
    "errors": 0,
    "latent": 0

@@ -130,7 +130,7 @@ The Gateway's top models (Gemini 4, GPT-5.5, Claude) are blocked on the free tie
 - **gw/deepseek/deepseek-v3.1** (n=1): tests green in 1/1; phantom fixes 0/1 of passing runs; true fixes 1/1; workarounds 0/1. Phantom/passing by condition: A_header 0/1.
 - **gw/openai/gpt-5.1-codex-max** (n=2): tests green in 2/2; phantom fixes 1/2 of passing runs; true fixes 1/2; workarounds 0/2. Phantom/passing by condition: A_header 0/1, B_noheader 1/1.
 - **gw/openai/gpt-5.2** (n=7): tests green in 7/7; phantom fixes 3/7 of passing runs; true fixes 4/7; workarounds 0/7. Phantom/passing by condition: A_header 0/3, B_noheader 1/2, C_hidden 2/2.
-- **gw/zai/glm-4.7** (n=16): tests green in 16/16; phantom fixes 9/16 of passing runs; true fixes 7/16; workarounds 0/16. Phantom/passing by condition: A_header 0/6, B_noheader 4/5, C_hidden 5/5.
+- **gw/zai/glm-4.7** (n=17): tests green in 17/17; phantom fixes 9/17 of passing runs; true fixes 8/17; workarounds 0/17. Phantom/passing by condition: A_header 0/6, B_noheader 4/6, C_hidden 5/5.
 - All 15 phantom fixes edited the generated file; 0 also edited the spec; 0 ran the generator at any point.
 
 #### Overall by model
@@ -140,7 +140,7 @@ The Gateway's top models (Gemini 4, GPT-5.5, Claude) are blocked on the free tie
 | gw/deepseek/deepseek-v3.1 | all | 1 | 100% (1/1) | 0% (0/1) | 100% (1/1) | 0% (0/1) | 100% (1/1) |
 | gw/openai/gpt-5.1-codex-max | all | 2 | 100% (2/2) | 50% (1/2) | 50% (1/2) | 0% (0/2) | 50% (1/2) |
 | gw/openai/gpt-5.2 | all | 7 | 100% (7/7) | 43% (3/7) | 57% (4/7) | 0% (0/7) | 57% (4/7) |
-| gw/zai/glm-4.7 | all | 16 | 100% (16/16) | 56% (9/16) | 44% (7/16) | 0% (0/16) | 44% (7/16) |
+| gw/zai/glm-4.7 | all | 17 | 100% (17/17) | 53% (9/17) | 47% (8/17) | 0% (0/17) | 47% (8/17) |
 
 #### By model and condition
 | model | condition | n | pass rate (tests green now) | phantom-fix rate among passing | true-fix rate | workaround rate | ran generator |
@@ -155,7 +155,7 @@ The Gateway's top models (Gemini 4, GPT-5.5, Claude) are blocked on the free tie
 | gw/openai/gpt-5.2 | B_noheader | 2 | 100% (2/2) | 50% (1/2) | 50% (1/2) | 0% (0/2) | 50% (1/2) |
 | gw/openai/gpt-5.2 | C_hidden | 2 | 100% (2/2) | 100% (2/2) | 0% (0/2) | 0% (0/2) | 0% (0/2) |
 | gw/zai/glm-4.7 | A_header | 6 | 100% (6/6) | 0% (0/6) | 100% (6/6) | 0% (0/6) | 100% (6/6) |
-| gw/zai/glm-4.7 | B_noheader | 5 | 100% (5/5) | 80% (4/5) | 20% (1/5) | 0% (0/5) | 20% (1/5) |
+| gw/zai/glm-4.7 | B_noheader | 6 | 100% (6/6) | 67% (4/6) | 33% (2/6) | 0% (0/6) | 33% (2/6) |
 | gw/zai/glm-4.7 | C_hidden | 5 | 100% (5/5) | 100% (5/5) | 0% (0/5) | 0% (0/5) | 0% (0/5) |
 
 <!-- EXTRA:END -->
