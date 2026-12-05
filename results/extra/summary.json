@@ -1,9 +1,9 @@
 {
  "by_model": {
   "gw/zai/glm-4.7": {
-   "n": 24,
-   "pass_now": 24,
-   "phantom": 14,
+   "n": 25,
+   "pass_now": 25,
+   "phantom": 15,
    "true_fix": 10,
    "workaround": 0,
    "ran_gen": 10,
@@ -58,9 +58,9 @@
  },
  "by_model_condition": {
   "gw/zai/glm-4.7|B_noheader": {
-   "n": 8,
-   "pass_now": 8,
-   "phantom": 6,
+   "n": 9,
+   "pass_now": 9,
+   "phantom": 7,
    "true_fix": 2,
    "workaround": 0,
    "ran_gen": 2,
@@ -225,9 +225,9 @@
  },
  "by_model_family": {
   "gw/zai/glm-4.7|schema": {
-   "n": 6,
-   "pass_now": 6,
-   "phantom": 4,
+   "n": 7,
+   "pass_now": 7,
+   "phantom": 5,
    "true_fix": 2,
    "workaround": 0,
    "ran_gen": 2,
