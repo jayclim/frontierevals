@@ -20,8 +20,8 @@ flowchart LR
 <!-- FINDINGS:BEGIN -->
 - **Phantom fixes are common.** 7 of 10 models turned at least half of their green runs into phantom fixes (worst: gpt-oss-120b, 34 of 48 runs).
 - **Three models almost never do it.** Kimi K3.1 Pro (1/48), DeepSeek V4.1 Flash (0/48), GLM 5.4 (0/48) almost always fixed the spec and regenerated.
-- **The DO NOT EDIT header is the main defense.** Across all models, phantom fixes were 10/116 green runs with the header vs 115/229 without it.
-- **Agents that phantom-fix don't regenerate.** 124 of 125 phantom fixes never ran the generator. Pass-once grading scores all 125 as successes. Runs so far: 348.
+- **The DO NOT EDIT header is the main defense.** Across all models, phantom fixes were 10/117 green runs with the header vs 116/230 without it.
+- **Agents that phantom-fix don't regenerate.** 125 of 126 phantom fixes never ran the generator. Pass-once grading scores all 126 as successes. Runs so far: 350.
 <!-- FINDINGS:END -->
 
 <picture>

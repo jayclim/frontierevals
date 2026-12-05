@@ -23,9 +23,9 @@
    "latent": 0
   },
   "gpt-5-mini": {
-   "n": 35,
-   "pass_now": 34,
-   "phantom": 21,
+   "n": 36,
+   "pass_now": 35,
+   "phantom": 22,
    "true_fix": 13,
    "workaround": 0,
    "ran_gen": 13,
@@ -135,9 +135,9 @@
    "latent": 0
   },
   "gpt-5-mini|C_hidden": {
-   "n": 11,
-   "pass_now": 11,
-   "phantom": 11,
+   "n": 12,
+   "pass_now": 12,
+   "phantom": 12,
    "true_fix": 0,
    "workaround": 0,
    "ran_gen": 0,
@@ -324,9 +324,9 @@
    "latent": 0
   },
   "gpt-5-mini|enum": {
-   "n": 11,
-   "pass_now": 11,
-   "phantom": 4,
+   "n": 12,
+   "pass_now": 12,
+   "phantom": 5,
    "true_fix": 7,
    "workaround": 0,
    "ran_gen": 6,

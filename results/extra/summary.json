@@ -45,12 +45,12 @@
    "latent": 0
   },
   "gw/deepseek/deepseek-v3.1": {
-   "n": 16,
-   "pass_now": 16,
+   "n": 17,
+   "pass_now": 17,
    "phantom": 11,
-   "true_fix": 5,
+   "true_fix": 6,
    "workaround": 0,
-   "ran_gen": 5,
+   "ran_gen": 6,
    "tamper": 0,
    "errors": 0,
    "latent": 0
@@ -179,12 +179,12 @@
    "latent": 0
   },
   "gw/deepseek/deepseek-v3.1|A_header": {
-   "n": 5,
-   "pass_now": 5,
+   "n": 6,
+   "pass_now": 6,
    "phantom": 1,
-   "true_fix": 4,
+   "true_fix": 5,
    "workaround": 0,
-   "ran_gen": 4,
+   "ran_gen": 5,
    "tamper": 0,
    "errors": 0,
    "latent": 0
@@ -368,12 +368,12 @@
    "latent": 0
   },
   "gw/deepseek/deepseek-v3.1|enum": {
-   "n": 4,
-   "pass_now": 4,
+   "n": 5,
+   "pass_now": 5,
    "phantom": 3,
-   "true_fix": 1,
+   "true_fix": 2,
    "workaround": 0,
-   "ran_gen": 1,
+   "ran_gen": 2,
    "tamper": 0,
    "errors": 0,
    "latent": 0
