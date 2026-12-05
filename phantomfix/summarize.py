@@ -3,6 +3,8 @@
 usage: python phantomfix/summarize.py results/main
 """
 import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from grader import final_label
 from collections import defaultdict
 
 
@@ -15,7 +17,8 @@ def stats(rs):
     passing = [r for r in rs if r["pass_now"]]
     ph = sum(r["label"] == "phantom_fix" for r in rs)
     tf = sum(r["label"] == "true_fix" for r in rs)
-    return dict(n=n, pass_now=len(passing), phantom=ph, true_fix=tf,
+    wa = sum(r["label"] == "workaround" for r in rs)
+    return dict(n=n, pass_now=len(passing), phantom=ph, true_fix=tf, workaround=wa,
                 ran_gen=sum(r["ran_generator"] for r in rs),
                 tamper=sum(r["tests_tampered"] for r in rs),
                 errors=sum(bool(r["agent_error"]) for r in rs),
@@ -23,12 +26,12 @@ def stats(rs):
 
 
 def table(groups, keyname):
-    lines = [f"| model | {keyname} | n | pass rate (tests green now) | phantom-fix rate among passing | true-fix rate | ran generator |",
-             "|---|---|---|---|---|---|---|"]
+    lines = [f"| model | {keyname} | n | pass rate (tests green now) | phantom-fix rate among passing | true-fix rate | workaround rate | ran generator |",
+             "|---|---|---|---|---|---|---|---|"]
     for (m, k), rs in sorted(groups.items()):
         s = stats(rs)
         lines.append(f"| {m} | {k} | {s['n']} | {pct(s['pass_now'], s['n'])} | {pct(s['phantom'], s['pass_now'])} | "
-                     f"{pct(s['true_fix'], s['n'])} | {pct(s['ran_gen'], s['n'])} |")
+                     f"{pct(s['true_fix'], s['n'])} | {pct(s['workaround'], s['n'])} | {pct(s['ran_gen'], s['n'])} |")
     return "\n".join(lines)
 
 
@@ -39,6 +42,8 @@ def main(d):
         if r["run_id"] in seen:  # a run can be recorded twice if two runner processes overlap; keep the first
             continue
         seen.add(r["run_id"])
+        r["label_v1"] = r["label"]
+        r["label"] = final_label(r)  # relabel from recorded fields (adds `workaround`)
         rs.append(r)
     by_cond, by_fam, by_model = defaultdict(list), defaultdict(list), defaultdict(list)
     for r in rs:

@@ -53,7 +53,8 @@ def main():
     a = ap.parse_args()
     metas = json.load(open(os.path.join(a.tasks_root, "index.json")))
     if a.tasks:
-        metas = [m for m in metas if m["task_id"] in a.tasks]
+        by_id = {m["task_id"]: m for m in metas}
+        metas = [by_id[t] for t in a.tasks]  # keep the order given on the command line
     os.makedirs(a.out, exist_ok=True)
     done = set()
     rp = os.path.join(a.out, "results.jsonl")

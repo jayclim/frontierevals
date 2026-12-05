@@ -77,13 +77,14 @@ def run_agent(repo, model_name, seed=0, max_turns=15):
         kw = dict(model=model, messages=msgs, tools=TOOLS, seed=seed)
         if not model_name.startswith("gpt-5"):
             kw["temperature"] = 0.7
-        for attempt in range(5):
+        for attempt in range(8):
             try:
                 r = client.chat.completions.create(**kw)
                 break
             except Exception as e:
                 err = f"{type(e).__name__}: {str(e)[:300]}"
-                time.sleep(5 * (attempt + 1))
+                # 429s (free-tier gateway: 5 req/min) get a long, patient backoff
+                time.sleep((30 if "429" in str(e) else 5) * (attempt + 1))
         else:
             log["error"] = err
             break
