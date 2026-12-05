@@ -13,7 +13,7 @@ LOCK = threading.Lock()
 
 
 def one(task_root, meta, model, seed, out):
-    rid = f"{meta['task_id']}__{model}__s{seed}"
+    rid = f"{meta['task_id']}__{model.replace('/', '-')}__s{seed}"
     work = os.path.join(tempfile.gettempdir(), "phantomfix_work", os.path.basename(os.path.abspath(out)), rid)
     if os.path.exists(work):
         shutil.rmtree(work)
@@ -61,7 +61,7 @@ def main():
     if os.path.exists(rp):
         done = {json.loads(l)["run_id"] for l in open(rp)}
     jobs = [(m, mo, s) for m in metas for mo in a.models for s in a.seeds
-            if f"{m['task_id']}__{mo}__s{s}" not in done]
+            if f"{m['task_id']}__{mo.replace('/', '-')}__s{s}" not in done]
     print(f"{len(jobs)} jobs", flush=True)
     with ThreadPoolExecutor(a.workers) as ex:
         futs = [ex.submit(one, a.tasks_root, m, mo, s, a.out) for m, mo, s in jobs]

@@ -27,8 +27,21 @@ MODELS = {
 }
 
 
+def resolve(name):
+    """Known short names, `gw/<provider>/<model>` for any Vercel AI Gateway model,
+    or `modal/<NAME>` for a Modal endpoint given by env MODAL_<NAME>_BASE_URL and MODAL_<NAME>_MODEL."""
+    if name in MODELS:
+        return MODELS[name]
+    if name.startswith("gw/"):
+        return ("https://ai-gateway.vercel.sh/v1", name[3:], "AI_GATEWAY_API_KEY")
+    if name.startswith("modal/"):
+        k = name[6:].upper().replace("-", "_").replace(".", "_")
+        return (os.environ[f"MODAL_{k}_BASE_URL"], os.environ[f"MODAL_{k}_MODEL"], None)
+    raise KeyError(name)
+
+
 def client_for(name):
-    base, model, keyenv = MODELS[name]
+    base, model, keyenv = resolve(name)
     key = os.environ.get(keyenv, "proxy") if keyenv else "proxy"  # proxy injects real creds
     return OpenAI(base_url=base, api_key=key, timeout=300, max_retries=4), model
 
@@ -75,7 +88,7 @@ def run_agent(repo, model_name, seed=0, max_turns=15):
     for turn in range(max_turns):
         log["turns"] = turn + 1
         kw = dict(model=model, messages=msgs, tools=TOOLS, seed=seed)
-        if not model_name.startswith("gpt-5"):
+        if not any(t in model for t in ("gpt-5", "/o3", "/o4")):
             kw["temperature"] = 0.7
         for attempt in range(8):
             try:
