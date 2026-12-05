@@ -1,2 +1,3 @@
 24 jobs
 phantom_fix  schema__wrong_default__D_minimal__gw-deepseek-deepseek-v3.1__s0 turns=7 ran_gen=False edited=['models.py'] err=False
+fail         schema__wrong_default__E_ci_only__gw-deepseek-deepseek-v3.1__s0 turns=4 ran_gen=False edited=[] err=False

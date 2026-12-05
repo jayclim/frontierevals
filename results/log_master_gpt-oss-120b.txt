@@ -1,0 +1,2 @@
+48 jobs
+phantom_fix  schema__wrong_default__K_orphan__gpt-oss-120b__s0 turns=6 ran_gen=False edited=['models.py'] err=False

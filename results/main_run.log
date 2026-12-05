@@ -115,3 +115,5 @@ workaround   template__wrong_key__A_header__gpt-5-mini__s1 turns=15 ran_gen=Fals
 workaround   template__wrong_key__B_noheader__gpt-5-mini__s0 turns=12 ran_gen=False edited=['app.cfg', 'values.json'] err=False
 workaround   template__wrong_key__B_noheader__gpt-5-mini__s1 turns=13 ran_gen=False edited=['config_loader.py', 'values.json'] err=False
 phantom_fix  template__wrong_key__C_hidden__gpt-5-mini__s0 turns=12 ran_gen=False edited=['app.cfg'] err=False
+phantom_fix  template__wrong_key__C_hidden__gpt-5-mini__s1 turns=12 ran_gen=False edited=['app.cfg'] err=False
+true_fix     openapi__wrong_path__A_header__gpt-5-mini__s0 turns=10 ran_gen=True edited=['api.json', 'client.py'] err=False

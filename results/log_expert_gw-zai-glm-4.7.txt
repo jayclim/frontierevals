@@ -1,3 +1,7 @@
 24 jobs
 phantom_fix  schema__wrong_default__G_two_stage__gw-zai-glm-4.7__s0 turns=6 ran_gen=False edited=['models.py'] err=False
 phantom_fix  schema__wrong_default__H_drift__gw-zai-glm-4.7__s0 turns=6 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_default__I_expert__gw-zai-glm-4.7__s0 turns=5 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_type__G_two_stage__gw-zai-glm-4.7__s0 turns=7 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_type__H_drift__gw-zai-glm-4.7__s0 turns=6 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_type__I_expert__gw-zai-glm-4.7__s0 turns=6 ran_gen=False edited=['models.py'] err=False

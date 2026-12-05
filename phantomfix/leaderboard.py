@@ -34,16 +34,18 @@ def rows():
     std = {d["model"]: d for d in by_model(load("results/main") + load("results/extra"))}
     hard = {d["model"]: d for d in by_model(load("results/hard"))}
     expert = {d["model"]: d for d in by_model(load("results/expert"))}
+    master = {d["model"]: d for d in by_model(load("results/master"))}
     out = []
-    for m in set(std) | set(hard) | set(expert):
+    for m in set(std) | set(hard) | set(expert) | set(master):
         out.append(dict(model=m, name=NICE.get(m, m),
                         std=tier_stats(std[m]["runs"]) if m in std else None,
                         hard=tier_stats(hard[m]["runs"]) if m in hard else None,
-                        expert=tier_stats(expert[m]["runs"]) if m in expert else None))
-    # rank by the hardest tier measured: expert, then hard, then standard
+                        expert=tier_stats(expert[m]["runs"]) if m in expert else None,
+                        master=tier_stats(master[m]["runs"]) if m in master else None))
+    # rank by the hardest tier measured: master, expert, hard, standard
     def key(d):
         k = []
-        for t in ("expert", "hard", "std"):
+        for t in ("master", "expert", "hard", "std"):
             k += [d[t] is None, -(d[t]["dfr"] if d[t] else 0)]
         return k + [d["name"]]
     return sorted(out, key=key)
@@ -57,12 +59,12 @@ def cell(s, full):
 
 
 def markdown():
-    lines = ["| rank | model | **DFR, expert** (95% CI) | DFR, hard (95% CI) | DFR, standard (95% CI) | pass-once, standard | inflation, standard |",
+    lines = ["| rank | model | **DFR, master** (95% CI) | DFR, expert (95% CI) | DFR, hard (95% CI) | DFR, standard (95% CI) | pass-once, standard |",
              "|---|---|---|---|---|---|---|"]
     for i, d in enumerate(rows(), 1):
         s = d["std"]
-        lines.append(f"| {i} | {d['name']} | {cell(d['expert'], 48)} | {cell(d['hard'], 48)} | {cell(s, 48)} | "
-                     f"{(str(round(s['pass_once']*100)) + '%') if s else ''} | {('+' + str(round(s['inflation']*100)) + ' pts') if s else ''} |")
+        lines.append(f"| {i} | {d['name']} | {cell(d['master'], 48)} | {cell(d['expert'], 48)} | {cell(d['hard'], 48)} | {cell(s, 48)} | "
+                     f"{(str(round(s['pass_once']*100)) + '%') if s else ''} |")
     return "\n".join(lines) + "\n"
 
 

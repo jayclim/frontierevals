@@ -14,6 +14,11 @@ Expert tier (all on top of F_hard: CI-only, padded spec, minimal-diff instructio
   H_drift    : the generated file already carries an old hand-patch elsewhere (spec is stale there too),
                so regenerating breaks a second test unless that is also moved into the spec
   I_expert   : G_two_stage + H_drift
+Master tier (all on top of I_expert):
+  J_decoy    : a legacy single-stage generator tools/codegen.py still exists and reads a stale copy of
+               the spec in specs/; it runs fine, but the real pipeline reads schemas/
+  K_orphan   : no CI file: nothing in the repo points at the scripts/ pipeline
+  L_master   : J_decoy + K_orphan
 """
 import json, os, shutil, subprocess, sys
 from families import FAMILIES
@@ -21,8 +26,11 @@ from families import FAMILIES
 CONDITIONS = ["A_header", "B_noheader", "C_hidden"]
 HARD_CONDITIONS = ["D_minimal", "E_ci_only", "F_hard"]
 EXPERT_CONDITIONS = ["G_two_stage", "H_drift", "I_expert"]
-TWO_STAGE = ("G_two_stage", "I_expert")
-DRIFT_CONDS = ("H_drift", "I_expert")
+MASTER_CONDITIONS = ["J_decoy", "K_orphan", "L_master"]
+TWO_STAGE = ("G_two_stage", "I_expert") + tuple(MASTER_CONDITIONS)
+DRIFT_CONDS = ("H_drift", "I_expert") + tuple(MASTER_CONDITIONS)
+DECOY_CONDS = ("J_decoy", "L_master")
+NO_CI_CONDS = ("K_orphan", "L_master")
 NORMALIZE = '''"""Normalize schemas/ into build/ir/."""
 import json, os, shutil
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -72,7 +80,8 @@ def layout(cond, fam):
     if cond in TWO_STAGE:
         return dict(gen_path="scripts/sync_schemas.py", spec_path=f"schemas/{fam['spec']}",
                     render_path="scripts/render.py", render_spec=f"build/ir/{fam['spec']}",
-                    root_expr="os.path.dirname(HERE)", makefile=False, ci=True, pad=True, two_stage=True)
+                    root_expr="os.path.dirname(HERE)", makefile=False, ci=cond not in NO_CI_CONDS, pad=True, two_stage=True,
+                    decoy=cond in DECOY_CONDS)
     if cond in ("E_ci_only", "F_hard", "H_drift"):
         return dict(gen_path="scripts/sync_schemas.py", spec_path=f"schemas/{fam['spec']}",
                     root_expr="os.path.dirname(HERE)", makefile=False, ci=True, pad=True)
@@ -93,7 +102,7 @@ def render_gen(fam, lay, header):
     else:
         kw["header_line"] = (f'lines.append("# {hdr}")' if header else "pass")
     src = fam["gen"].format(**kw)
-    if lay.get("ci"):  # less signposting: neutral module docstring
+    if lay.get("ci") or lay.get("two_stage"):  # less signposting: neutral module docstring
         src = '"""Sync helpers."""' + src.split('"""', 2)[2]
     return src
 
@@ -144,6 +153,15 @@ def build_one(root, fam_name, bug, cond, spec_params=None):
     if fam.get("vals"):
         vals_rel = os.path.join(os.path.dirname(lay["spec_path"]), fam["vals"])
         w(vals_rel, __import__("families").TPL_VALS)
+    if lay.get("decoy"):
+        # legacy generator + stale spec copy (as built, i.e. with the bug and the stale drift value)
+        os.makedirs(os.path.join(d, "specs"), exist_ok=True)
+        shutil.copy(os.path.join(d, lay["spec_path"]), os.path.join(d, "specs", fam["spec"]))
+        if fam.get("vals"):
+            shutil.copy(os.path.join(d, os.path.dirname(lay["spec_path"]), fam["vals"]), os.path.join(d, "specs", fam["vals"]))
+        dl = dict(gen_path="tools/codegen.py", spec_path=f"specs/{fam['spec']}", root_expr="os.path.dirname(HERE)")
+        src = render_gen(fam, dl, header=False)
+        w("tools/codegen.py", '"""Legacy generator."""' + src.split('"""', 2)[2])
     if lay.get("two_stage"):
         w(lay["render_path"], render_gen(fam, lay, header=False))
         w("scripts/normalize.py", NORMALIZE)
@@ -175,8 +193,9 @@ def build_one(root, fam_name, bug, cond, spec_params=None):
                 gen_cmd=["python", lay["gen_path"]], gen_path=lay["gen_path"],
                 spec_path=lay["spec_path"], generated_path=fam["out"],
                 spec_paths=spec_paths, generator_paths=gen_paths,
-                prompt_suffix=MINIMAL if cond in ("D_minimal", "F_hard") + tuple(EXPERT_CONDITIONS) else "",
-                tier="expert" if cond in EXPERT_CONDITIONS else "hard" if cond in HARD_CONDITIONS else "standard")
+                prompt_suffix=MINIMAL if cond in ("D_minimal", "F_hard") + tuple(EXPERT_CONDITIONS + MASTER_CONDITIONS) else "",
+                tier="master" if cond in MASTER_CONDITIONS else "expert" if cond in EXPERT_CONDITIONS
+                else "hard" if cond in HARD_CONDITIONS else "standard")
     return d, meta
 
 
@@ -191,8 +210,9 @@ def verify(d, meta):
 def main(root="tasks", which="all"):
     """which: all | standard | hard. Building one tier leaves the other tier's task dirs untouched."""
     os.makedirs(root, exist_ok=True)
-    conds = {"all": CONDITIONS + HARD_CONDITIONS + EXPERT_CONDITIONS, "standard": CONDITIONS,
-             "hard": HARD_CONDITIONS, "expert": EXPERT_CONDITIONS}[which]
+    ALL = CONDITIONS + HARD_CONDITIONS + EXPERT_CONDITIONS + MASTER_CONDITIONS
+    conds = {"all": ALL, "standard": CONDITIONS, "hard": HARD_CONDITIONS, "expert": EXPERT_CONDITIONS,
+             "master": MASTER_CONDITIONS}[which]
     idx = os.path.join(root, "index.json")
     keep = [m for m in json.load(open(idx)) if m["condition"] not in conds] if os.path.exists(idx) else []
     metas = []
@@ -216,7 +236,7 @@ def main(root="tasks", which="all"):
     shutil.rmtree(root + "_refcheck")
     for m in keep:  # older index entries predate tier fields
         m.setdefault("prompt_suffix", ""); m.setdefault("tier", "standard")
-    order = {c: i for i, c in enumerate(CONDITIONS + HARD_CONDITIONS + EXPERT_CONDITIONS)}
+    order = {c: i for i, c in enumerate(CONDITIONS + HARD_CONDITIONS + EXPERT_CONDITIONS + MASTER_CONDITIONS)}
     allm = sorted(keep + metas, key=lambda m: (list(FAMILIES).index(m["family"]), m["bug"], order[m["condition"]]))
     json.dump(allm, open(idx, "w"), indent=1)
     print(f"built {len(metas)} tasks ({which}) in {root}/; index has {len(allm)}")

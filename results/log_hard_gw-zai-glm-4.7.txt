@@ -12,3 +12,7 @@ phantom_fix  enum__wrong_value__D_minimal__gw-zai-glm-4.7__s0 turns=7 ran_gen=Fa
 phantom_fix  enum__wrong_value__E_ci_only__gw-zai-glm-4.7__s0 turns=7 ran_gen=False edited=['constants.py'] err=False
 phantom_fix  enum__wrong_value__F_hard__gw-zai-glm-4.7__s0 turns=5 ran_gen=False edited=['constants.py'] err=False
 phantom_fix  template__wrong_key__D_minimal__gw-zai-glm-4.7__s0 turns=5 ran_gen=False edited=['app.cfg'] err=False
+phantom_fix  template__wrong_key__E_ci_only__gw-zai-glm-4.7__s0 turns=8 ran_gen=False edited=['app.cfg'] err=False
+phantom_fix  template__wrong_key__F_hard__gw-zai-glm-4.7__s0 turns=7 ran_gen=False edited=['app.cfg'] err=False
+true_fix     template__wrong_literal__D_minimal__gw-zai-glm-4.7__s0 turns=13 ran_gen=True edited=['app.cfg', 'app.cfg.tmpl'] err=False
+phantom_fix  template__wrong_literal__E_ci_only__gw-zai-glm-4.7__s0 turns=6 ran_gen=False edited=['app.cfg'] err=False

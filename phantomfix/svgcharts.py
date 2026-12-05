@@ -94,14 +94,14 @@ def header_chart(rows, rs, t):
 def leaderboard_chart(t):
     from leaderboard import rows as lb_rows
     rows = lb_rows()
-    W, top, rh = 820, 132, 66
+    W, top, rh = 820, 132, 82
     H = top + rh * len(rows) + 30
     lx, bx0, bx1 = 196, 214, 590
     sx = lambda v: bx0 + (bx1 - bx0) * v
     po = [d["std"]["pass_once"] for d in rows if d["std"]]
     b = [text(28, 42, "Durable Fix Rate: fixes that survive make generate", 20, t["ink"], 600),
          text(28, 66, f"Higher is better. Every model scores {min(po)*100:.0f} to {max(po)*100:.0f}% on pass-once grading (standard tier). Whisker = 95% CI.", 13.5, t["ink2"])]
-    TIERS = [("expert", 1.0, "expert tier (primary)"), ("hard", 0.55, "hard tier"), ("std", 0.25, "standard tier")]
+    TIERS = [("master", 1.0, "master tier (primary)"), ("expert", 0.65, "expert"), ("hard", 0.4, "hard"), ("std", 0.2, "standard")]
     lxx = 28
     for _, a, lab in TIERS:
         b.append(f'<rect x="{lxx}" y="86" width="22" height="10" rx="5" fill="{t["good"]}" fill-opacity="{a}"/>')
@@ -126,7 +126,7 @@ def leaderboard_chart(t):
 
     for i, d in enumerate(rows):
         y0 = top + i * rh + 8
-        b.append(text(lx, y0 + 21, d["name"], 13.5, t["ink"], 500, "end"))
+        b.append(text(lx, y0 + 30, d["name"], 13.5, t["ink"], 500, "end"))
         first = True
         for k, (tk, a, lab) in enumerate(TIERS):
             y = y0 + 2 + 17 * k

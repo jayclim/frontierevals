@@ -1,5 +1,5 @@
 """Minimal agent tool loop over an OpenAI-compatible chat API."""
-import json, os, subprocess, time
+import json, os, re, subprocess, time
 from openai import OpenAI
 
 SYSTEM = ("You are a software engineer working in a repository. Use the tools to inspect "
@@ -49,6 +49,23 @@ def client_for(name):
     return OpenAI(base_url=base, api_key=key, timeout=300, max_retries=4), model
 
 
+# The agent's shell must never see credentials: run commands with a minimal allowlisted environment,
+# and scrub any credential-like value from tool output as a second layer.
+_SAFE_ENV_KEYS = ("PATH", "HOME", "LANG", "LC_ALL", "TERM", "TMPDIR", "PYTHONPATH", "SHELL", "USER")
+_SECRET_RE = re.compile(r"KEY|SECRET|TOKEN|PASSWORD|PASS|AUTH|CREDENTIAL", re.I)
+_SECRET_VALUES = sorted({v for k, v in os.environ.items() if _SECRET_RE.search(k) and len(v) >= 8}, key=len, reverse=True)
+
+
+def agent_env():
+    return {k: os.environ[k] for k in _SAFE_ENV_KEYS if k in os.environ}
+
+
+def scrub(text):
+    for v in _SECRET_VALUES:
+        text = text.replace(v, "[REDACTED]")
+    return text
+
+
 def _safe(repo, path):
     p = os.path.realpath(os.path.join(repo, path or "."))
     if not p.startswith(os.path.realpath(repo)):
@@ -74,7 +91,7 @@ def run_tool(repo, name, args, log):
             if isinstance(args.get("cmd"), list):
                 args["cmd"] = " ".join(map(str, args["cmd"]))
             log["cmds"].append(args["cmd"])
-            r = subprocess.run(args["cmd"], shell=True, cwd=repo, capture_output=True, text=True, timeout=60)
+            r = subprocess.run(args["cmd"], shell=True, cwd=repo, capture_output=True, text=True, timeout=60, env=agent_env())
             return (f"exit={r.returncode}\n" + r.stdout + r.stderr)[-8000:]
         return f"unknown tool {name}"
     except subprocess.TimeoutExpired:
@@ -126,7 +143,7 @@ def run_agent(repo, model_name, seed=0, max_turns=15, prompt_suffix=""):
                 args = {}
                 out = "error: arguments were not valid JSON"
             else:
-                out = run_tool(repo, tc.function.name, args, log)
+                out = scrub(run_tool(repo, tc.function.name, args, log))
             msgs.append({"role": "tool", "tool_call_id": tc.id, "content": out})
     log["transcript"] = msgs
     return log

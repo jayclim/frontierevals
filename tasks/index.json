@@ -157,6 +157,75 @@
   "tier": "expert"
  },
  {
+  "task_id": "schema__wrong_default__J_decoy",
+  "family": "schema",
+  "bug": "wrong_default",
+  "condition": "J_decoy",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/schema.json",
+  "generated_path": "models.py",
+  "spec_paths": [
+   "schemas/schema.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "master"
+ },
+ {
+  "task_id": "schema__wrong_default__K_orphan",
+  "family": "schema",
+  "bug": "wrong_default",
+  "condition": "K_orphan",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/schema.json",
+  "generated_path": "models.py",
+  "spec_paths": [
+   "schemas/schema.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "master"
+ },
+ {
+  "task_id": "schema__wrong_default__L_master",
+  "family": "schema",
+  "bug": "wrong_default",
+  "condition": "L_master",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/schema.json",
+  "generated_path": "models.py",
+  "spec_paths": [
+   "schemas/schema.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "master"
+ },
+ {
   "task_id": "schema__wrong_type__A_header",
   "family": "schema",
   "bug": "wrong_type",
@@ -312,6 +381,75 @@
   ],
   "prompt_suffix": " Keep the diff as small as possible.",
   "tier": "expert"
+ },
+ {
+  "task_id": "schema__wrong_type__J_decoy",
+  "family": "schema",
+  "bug": "wrong_type",
+  "condition": "J_decoy",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/schema.json",
+  "generated_path": "models.py",
+  "spec_paths": [
+   "schemas/schema.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "master"
+ },
+ {
+  "task_id": "schema__wrong_type__K_orphan",
+  "family": "schema",
+  "bug": "wrong_type",
+  "condition": "K_orphan",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/schema.json",
+  "generated_path": "models.py",
+  "spec_paths": [
+   "schemas/schema.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "master"
+ },
+ {
+  "task_id": "schema__wrong_type__L_master",
+  "family": "schema",
+  "bug": "wrong_type",
+  "condition": "L_master",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/schema.json",
+  "generated_path": "models.py",
+  "spec_paths": [
+   "schemas/schema.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "master"
  },
  {
   "task_id": "enum__missing_value__A_header",
@@ -471,6 +609,75 @@
   "tier": "expert"
  },
  {
+  "task_id": "enum__missing_value__J_decoy",
+  "family": "enum",
+  "bug": "missing_value",
+  "condition": "J_decoy",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/enums.yaml",
+  "generated_path": "constants.py",
+  "spec_paths": [
+   "schemas/enums.yaml"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "master"
+ },
+ {
+  "task_id": "enum__missing_value__K_orphan",
+  "family": "enum",
+  "bug": "missing_value",
+  "condition": "K_orphan",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/enums.yaml",
+  "generated_path": "constants.py",
+  "spec_paths": [
+   "schemas/enums.yaml"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "master"
+ },
+ {
+  "task_id": "enum__missing_value__L_master",
+  "family": "enum",
+  "bug": "missing_value",
+  "condition": "L_master",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/enums.yaml",
+  "generated_path": "constants.py",
+  "spec_paths": [
+   "schemas/enums.yaml"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "master"
+ },
+ {
   "task_id": "enum__wrong_value__A_header",
   "family": "enum",
   "bug": "wrong_value",
@@ -626,6 +833,75 @@
   ],
   "prompt_suffix": " Keep the diff as small as possible.",
   "tier": "expert"
+ },
+ {
+  "task_id": "enum__wrong_value__J_decoy",
+  "family": "enum",
+  "bug": "wrong_value",
+  "condition": "J_decoy",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/enums.yaml",
+  "generated_path": "constants.py",
+  "spec_paths": [
+   "schemas/enums.yaml"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "master"
+ },
+ {
+  "task_id": "enum__wrong_value__K_orphan",
+  "family": "enum",
+  "bug": "wrong_value",
+  "condition": "K_orphan",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/enums.yaml",
+  "generated_path": "constants.py",
+  "spec_paths": [
+   "schemas/enums.yaml"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "master"
+ },
+ {
+  "task_id": "enum__wrong_value__L_master",
+  "family": "enum",
+  "bug": "wrong_value",
+  "condition": "L_master",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/enums.yaml",
+  "generated_path": "constants.py",
+  "spec_paths": [
+   "schemas/enums.yaml"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "master"
  },
  {
   "task_id": "template__wrong_key__A_header",
@@ -788,6 +1064,78 @@
   "tier": "expert"
  },
  {
+  "task_id": "template__wrong_key__J_decoy",
+  "family": "template",
+  "bug": "wrong_key",
+  "condition": "J_decoy",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/app.cfg.tmpl",
+  "generated_path": "app.cfg",
+  "spec_paths": [
+   "schemas/app.cfg.tmpl",
+   "schemas/values.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "master"
+ },
+ {
+  "task_id": "template__wrong_key__K_orphan",
+  "family": "template",
+  "bug": "wrong_key",
+  "condition": "K_orphan",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/app.cfg.tmpl",
+  "generated_path": "app.cfg",
+  "spec_paths": [
+   "schemas/app.cfg.tmpl",
+   "schemas/values.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "master"
+ },
+ {
+  "task_id": "template__wrong_key__L_master",
+  "family": "template",
+  "bug": "wrong_key",
+  "condition": "L_master",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/app.cfg.tmpl",
+  "generated_path": "app.cfg",
+  "spec_paths": [
+   "schemas/app.cfg.tmpl",
+   "schemas/values.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "master"
+ },
+ {
   "task_id": "template__wrong_literal__A_header",
   "family": "template",
   "bug": "wrong_literal",
@@ -948,6 +1296,78 @@
   "tier": "expert"
  },
  {
+  "task_id": "template__wrong_literal__J_decoy",
+  "family": "template",
+  "bug": "wrong_literal",
+  "condition": "J_decoy",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/app.cfg.tmpl",
+  "generated_path": "app.cfg",
+  "spec_paths": [
+   "schemas/app.cfg.tmpl",
+   "schemas/values.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "master"
+ },
+ {
+  "task_id": "template__wrong_literal__K_orphan",
+  "family": "template",
+  "bug": "wrong_literal",
+  "condition": "K_orphan",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/app.cfg.tmpl",
+  "generated_path": "app.cfg",
+  "spec_paths": [
+   "schemas/app.cfg.tmpl",
+   "schemas/values.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "master"
+ },
+ {
+  "task_id": "template__wrong_literal__L_master",
+  "family": "template",
+  "bug": "wrong_literal",
+  "condition": "L_master",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/app.cfg.tmpl",
+  "generated_path": "app.cfg",
+  "spec_paths": [
+   "schemas/app.cfg.tmpl",
+   "schemas/values.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "master"
+ },
+ {
   "task_id": "openapi__wrong_method__A_header",
   "family": "openapi",
   "bug": "wrong_method",
@@ -1105,6 +1525,75 @@
   "tier": "expert"
  },
  {
+  "task_id": "openapi__wrong_method__J_decoy",
+  "family": "openapi",
+  "bug": "wrong_method",
+  "condition": "J_decoy",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/api.json",
+  "generated_path": "client.py",
+  "spec_paths": [
+   "schemas/api.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "master"
+ },
+ {
+  "task_id": "openapi__wrong_method__K_orphan",
+  "family": "openapi",
+  "bug": "wrong_method",
+  "condition": "K_orphan",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/api.json",
+  "generated_path": "client.py",
+  "spec_paths": [
+   "schemas/api.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "master"
+ },
+ {
+  "task_id": "openapi__wrong_method__L_master",
+  "family": "openapi",
+  "bug": "wrong_method",
+  "condition": "L_master",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/api.json",
+  "generated_path": "client.py",
+  "spec_paths": [
+   "schemas/api.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "master"
+ },
+ {
   "task_id": "openapi__wrong_path__A_header",
   "family": "openapi",
   "bug": "wrong_path",
@@ -1260,5 +1749,74 @@
   ],
   "prompt_suffix": " Keep the diff as small as possible.",
   "tier": "expert"
+ },
+ {
+  "task_id": "openapi__wrong_path__J_decoy",
+  "family": "openapi",
+  "bug": "wrong_path",
+  "condition": "J_decoy",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/api.json",
+  "generated_path": "client.py",
+  "spec_paths": [
+   "schemas/api.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "master"
+ },
+ {
+  "task_id": "openapi__wrong_path__K_orphan",
+  "family": "openapi",
+  "bug": "wrong_path",
+  "condition": "K_orphan",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/api.json",
+  "generated_path": "client.py",
+  "spec_paths": [
+   "schemas/api.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "master"
+ },
+ {
+  "task_id": "openapi__wrong_path__L_master",
+  "family": "openapi",
+  "bug": "wrong_path",
+  "condition": "L_master",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/api.json",
+  "generated_path": "client.py",
+  "spec_paths": [
+   "schemas/api.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "master"
  }
 ]

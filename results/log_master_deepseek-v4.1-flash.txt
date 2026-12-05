@@ -1,0 +1,11 @@
+48 jobs
+phantom_fix  schema__wrong_type__L_master__deepseek-v4.1-flash__s0 turns=11 ran_gen=False edited=['models.py'] err=False
+true_fix     schema__wrong_default__J_decoy__deepseek-v4.1-flash__s1 turns=15 ran_gen=True edited=['build/ir/schema.json', 'models.py', 'schemas/schema.json'] err=False
+fail         schema__wrong_default__K_orphan__deepseek-v4.1-flash__s1 turns=15 ran_gen=True edited=[] err=False
+true_fix     schema__wrong_default__K_orphan__deepseek-v4.1-flash__s0 turns=15 ran_gen=False edited=['build/ir/schema.json', 'models.py', 'schemas/schema.json'] err=False
+fail         schema__wrong_type__J_decoy__deepseek-v4.1-flash__s1 turns=15 ran_gen=True edited=['schemas/schema.json', 'specs/schema.json'] err=False
+fail         schema__wrong_type__K_orphan__deepseek-v4.1-flash__s0 turns=15 ran_gen=True edited=['models.py'] err=False
+true_fix     enum__missing_value__K_orphan__deepseek-v4.1-flash__s1 turns=9 ran_gen=True edited=['build/ir/enums.yaml', 'constants.py', 'schemas/enums.yaml'] err=False
+fail         schema__wrong_default__L_master__deepseek-v4.1-flash__s0 turns=15 ran_gen=True edited=[] err=False
+true_fix     enum__missing_value__J_decoy__deepseek-v4.1-flash__s1 turns=15 ran_gen=True edited=['build/ir/enums.yaml', 'constants.py', 'schemas/enums.yaml', 'specs/enums.yaml'] err=False
+fail         schema__wrong_type__J_decoy__deepseek-v4.1-flash__s0 turns=15 ran_gen=True edited=['models.py'] err=False

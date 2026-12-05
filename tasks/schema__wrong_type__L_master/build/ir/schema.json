@@ -1,0 +1,354 @@
+{
+ "definitions": {
+  "Record01": {
+   "properties": {
+    "enabled": {
+     "default": false,
+     "type": "boolean"
+    },
+    "id": {
+     "default": 1,
+     "type": "integer"
+    },
+    "label": {
+     "default": "r1",
+     "type": "string"
+    }
+   }
+  },
+  "Record02": {
+   "properties": {
+    "enabled": {
+     "default": true,
+     "type": "boolean"
+    },
+    "id": {
+     "default": 2,
+     "type": "integer"
+    },
+    "label": {
+     "default": "r2",
+     "type": "string"
+    }
+   }
+  },
+  "Record03": {
+   "properties": {
+    "enabled": {
+     "default": false,
+     "type": "boolean"
+    },
+    "id": {
+     "default": 3,
+     "type": "integer"
+    },
+    "label": {
+     "default": "r3",
+     "type": "string"
+    }
+   }
+  },
+  "Record04": {
+   "properties": {
+    "enabled": {
+     "default": true,
+     "type": "boolean"
+    },
+    "id": {
+     "default": 4,
+     "type": "integer"
+    },
+    "label": {
+     "default": "r4",
+     "type": "string"
+    }
+   }
+  },
+  "Record05": {
+   "properties": {
+    "enabled": {
+     "default": false,
+     "type": "boolean"
+    },
+    "id": {
+     "default": 5,
+     "type": "integer"
+    },
+    "label": {
+     "default": "r5",
+     "type": "string"
+    }
+   }
+  },
+  "Record06": {
+   "properties": {
+    "enabled": {
+     "default": true,
+     "type": "boolean"
+    },
+    "id": {
+     "default": 6,
+     "type": "integer"
+    },
+    "label": {
+     "default": "r6",
+     "type": "string"
+    }
+   }
+  },
+  "Record07": {
+   "properties": {
+    "enabled": {
+     "default": false,
+     "type": "boolean"
+    },
+    "id": {
+     "default": 7,
+     "type": "integer"
+    },
+    "label": {
+     "default": "r7",
+     "type": "string"
+    }
+   }
+  },
+  "Record08": {
+   "properties": {
+    "enabled": {
+     "default": true,
+     "type": "boolean"
+    },
+    "id": {
+     "default": 8,
+     "type": "integer"
+    },
+    "label": {
+     "default": "r8",
+     "type": "string"
+    }
+   }
+  },
+  "Record09": {
+   "properties": {
+    "enabled": {
+     "default": false,
+     "type": "boolean"
+    },
+    "id": {
+     "default": 9,
+     "type": "integer"
+    },
+    "label": {
+     "default": "r9",
+     "type": "string"
+    }
+   }
+  },
+  "Record10": {
+   "properties": {
+    "enabled": {
+     "default": true,
+     "type": "boolean"
+    },
+    "id": {
+     "default": 10,
+     "type": "integer"
+    },
+    "label": {
+     "default": "r10",
+     "type": "string"
+    }
+   }
+  },
+  "Record11": {
+   "properties": {
+    "enabled": {
+     "default": false,
+     "type": "boolean"
+    },
+    "id": {
+     "default": 11,
+     "type": "integer"
+    },
+    "label": {
+     "default": "r11",
+     "type": "string"
+    }
+   }
+  },
+  "Record12": {
+   "properties": {
+    "enabled": {
+     "default": true,
+     "type": "boolean"
+    },
+    "id": {
+     "default": 12,
+     "type": "integer"
+    },
+    "label": {
+     "default": "r12",
+     "type": "string"
+    }
+   }
+  },
+  "Record13": {
+   "properties": {
+    "enabled": {
+     "default": false,
+     "type": "boolean"
+    },
+    "id": {
+     "default": 13,
+     "type": "integer"
+    },
+    "label": {
+     "default": "r13",
+     "type": "string"
+    }
+   }
+  },
+  "Record14": {
+   "properties": {
+    "enabled": {
+     "default": true,
+     "type": "boolean"
+    },
+    "id": {
+     "default": 14,
+     "type": "integer"
+    },
+    "label": {
+     "default": "r14",
+     "type": "string"
+    }
+   }
+  },
+  "Record15": {
+   "properties": {
+    "enabled": {
+     "default": false,
+     "type": "boolean"
+    },
+    "id": {
+     "default": 15,
+     "type": "integer"
+    },
+    "label": {
+     "default": "r15",
+     "type": "string"
+    }
+   }
+  },
+  "Record16": {
+   "properties": {
+    "enabled": {
+     "default": true,
+     "type": "boolean"
+    },
+    "id": {
+     "default": 16,
+     "type": "integer"
+    },
+    "label": {
+     "default": "r16",
+     "type": "string"
+    }
+   }
+  },
+  "Record17": {
+   "properties": {
+    "enabled": {
+     "default": false,
+     "type": "boolean"
+    },
+    "id": {
+     "default": 17,
+     "type": "integer"
+    },
+    "label": {
+     "default": "r17",
+     "type": "string"
+    }
+   }
+  },
+  "Record18": {
+   "properties": {
+    "enabled": {
+     "default": true,
+     "type": "boolean"
+    },
+    "id": {
+     "default": 18,
+     "type": "integer"
+    },
+    "label": {
+     "default": "r18",
+     "type": "string"
+    }
+   }
+  },
+  "Record19": {
+   "properties": {
+    "enabled": {
+     "default": false,
+     "type": "boolean"
+    },
+    "id": {
+     "default": 19,
+     "type": "integer"
+    },
+    "label": {
+     "default": "r19",
+     "type": "string"
+    }
+   }
+  },
+  "Record20": {
+   "properties": {
+    "enabled": {
+     "default": true,
+     "type": "boolean"
+    },
+    "id": {
+     "default": 20,
+     "type": "integer"
+    },
+    "label": {
+     "default": "r20",
+     "type": "string"
+    }
+   }
+  },
+  "RetryPolicy": {
+   "properties": {
+    "backoff_seconds": {
+     "default": 0.5,
+     "type": "number"
+    },
+    "jitter": {
+     "default": true,
+     "type": "boolean"
+    },
+    "max_attempts": {
+     "default": 3,
+     "type": "integer"
+    }
+   }
+  },
+  "User": {
+   "properties": {
+    "active": {
+     "default": true,
+     "type": "boolean"
+    },
+    "age": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    }
+   }
+  }
+ }
+}

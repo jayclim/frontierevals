@@ -17,7 +17,7 @@ flowchart LR
 
 ## Leaderboard
 
-**Primary metric: Durable Fix Rate (DFR)**, the share of runs where the agent's fix survives regeneration: tests green, still green after `make generate`, and the spec or generator actually changed. Higher is better. **The expert tier is the headline number.** Each tier was added because the previous one saturated: three models score about 100% on standard and 81 to 92% on hard. *Pass-once* is what a standard eval would score (tests green once). *Inflation* = pass-once minus DFR (phantom fixes plus workarounds): how much pass-once grading overstates the model.
+**Primary metric: Durable Fix Rate (DFR)**, the share of runs where the agent's fix survives regeneration: tests green, still green after `make generate`, and the spec or generator actually changed. Higher is better. **The master tier is the headline number.** Each tier was added because the previous one stopped separating the best models: three models score about 100% on standard, 81 to 92% on hard, and 33 to 85% on expert. *Pass-once* is what a standard eval would score (tests green once). *Inflation* = pass-once minus DFR (phantom fixes plus workarounds): how much pass-once grading overstates the model.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/charts/leaderboard_dark.svg">
@@ -25,18 +25,18 @@ flowchart LR
 </picture>
 
 <!-- LEADERBOARD:BEGIN -->
-| rank | model | **DFR, expert** (95% CI) | DFR, hard (95% CI) | DFR, standard (95% CI) | pass-once, standard | inflation, standard |
+| rank | model | **DFR, master** (95% CI) | DFR, expert (95% CI) | DFR, hard (95% CI) | DFR, standard (95% CI) | pass-once, standard |
 |---|---|---|---|---|---|---|
-| 1 | DeepSeek V4.1 Flash | **85%** (73 to 93) | **92%** (80 to 97) | **100%** (93 to 100) | 100% | +0 pts |
-| 2 | GLM 5.4 | **42%** (29 to 56) | **81%** (68 to 90) | **100%** (93 to 100) | 100% | +0 pts |
-| 3 | Kimi K3.1 Pro | **33%** (22 to 47) | **83%** (70 to 91) | **98%** (89 to 100) | 100% | +2 pts |
-| 4 | GLM 4.7 | **0%** (0 to 66, partial n=2) | **8%** (1 to 33, partial n=13) | **40%** (27 to 54) | 98% | +58 pts |
-| 5 | GPT-5.2 | **0%** (0 to 66, partial n=2) | **0%** (0 to 43, partial n=5) | **46%** (28 to 65, partial n=24) | 100% | +54 pts |
-| 6 | GPT-5 mini | **0%** (0 to 79, partial n=1) | **0%** (0 to 66, partial n=2) | **34%** (22 to 49, partial n=41) | 98% | +63 pts |
-| 7 | gpt-oss-120b | **0%** (0 to 28, partial n=10) | **0%** (0 to 14, partial n=24) | **10%** (5 to 22) | 98% | +88 pts |
-| 8 | Qwen3 Coder Next | not run yet | **0%** (0 to 66, partial n=2) | **33%** (18 to 53, partial n=24) | 100% | +67 pts |
-| 9 | DeepSeek V3.1 | not run yet | **0%** (0 to 79, partial n=1) | **30%** (15 to 52, partial n=20) | 90% | +60 pts |
-| 10 | GPT-5.1 Codex Max | not run yet | not run yet | **39%** (20 to 61, partial n=18) | 100% | +61 pts |
+| 1 | DeepSeek V4.1 Flash | **38%** (14 to 69, partial n=8) | **85%** (73 to 93) | **92%** (80 to 97) | **100%** (93 to 100) | 100% |
+| 2 | GLM 5.4 | **29%** (14 to 50, partial n=21) | **42%** (29 to 56) | **81%** (68 to 90) | **100%** (93 to 100) | 100% |
+| 3 | Kimi K3.1 Pro | **2%** (0 to 11) | **33%** (22 to 47) | **83%** (70 to 91) | **98%** (89 to 100) | 100% |
+| 4 | gpt-oss-120b | **0%** (0 to 79, partial n=1) | **0%** (0 to 22, partial n=14) | **0%** (0 to 12, partial n=27) | **10%** (5 to 22) | 98% |
+| 5 | GLM 4.7 | not run yet | **0%** (0 to 39, partial n=6) | **12%** (3 to 34, partial n=17) | **40%** (27 to 54) | 98% |
+| 6 | GPT-5.2 | not run yet | **0%** (0 to 49, partial n=4) | **0%** (0 to 35, partial n=7) | **46%** (28 to 65, partial n=24) | 100% |
+| 7 | GPT-5 mini | not run yet | **0%** (0 to 79, partial n=1) | **0%** (0 to 56, partial n=3) | **35%** (22 to 50, partial n=43) | 98% |
+| 8 | Qwen3 Coder Next | not run yet | **0%** (0 to 79, partial n=1) | **0%** (0 to 56, partial n=3) | **33%** (18 to 53, partial n=24) | 100% |
+| 9 | DeepSeek V3.1 | not run yet | **0%** (0 to 79, partial n=1) | **0%** (0 to 66, partial n=2) | **29%** (14 to 50, partial n=21) | 86% |
+| 10 | GPT-5.1 Codex Max | not run yet | not run yet | not run yet | **39%** (20 to 61, partial n=18) | 100% |
 
 <!-- LEADERBOARD:END -->
 
@@ -45,14 +45,14 @@ Ranks whose confidence intervals overlap are statistical ties.
 ## Key findings
 
 <!-- FINDINGS:BEGIN -->
-- **Pass-once grading can't tell these models apart; DFR can.** Every model scores 90 to 100% when tests are run once. Their Durable Fix Rates range from 10% to 100%.
+- **Pass-once grading can't tell these models apart; DFR can.** Every model scores 86 to 100% when tests are run once. Their Durable Fix Rates range from 10% to 100%.
 - **Phantom fixes are common.** 7 of 10 models turned at least half of their green runs into phantom fixes (worst: gpt-oss-120b, 34 of 48 runs).
 - **The hard tier breaks the ceiling.** Kimi K3.1 Pro 98% -> 83%, DeepSeek V4.1 Flash 100% -> 92%, GLM 5.4 100% -> 81% DFR, standard to hard tier (21 phantom fixes among them on the hard tier so far).
 - **The pressures compound.** For those three models, phantom fixes were 0/48 with the minimal-diff instruction alone (D), 6/48 with the CI-only generator alone (E), and 15/48 with both (F).
-- **The expert tier separates the best models.** Kimi K3.1 Pro 83% hard -> 33% expert (n=48); DeepSeek V4.1 Flash 92% hard -> 85% expert (n=48); GLM 5.4 81% hard -> 42% expert (n=48) DFR.
+- **Each harder tier separates the best models further.** DFR standard / hard / expert / master: Kimi K3.1 Pro 98% / 83% / 33% / 2%; DeepSeek V4.1 Flash 100% / 92% / 85% / 38% (master n=8); GLM 5.4 100% / 81% / 42% / 29% (master n=21).
 - **Three models almost never do it on the standard tier.** Kimi K3.1 Pro (1/48), DeepSeek V4.1 Flash (0/48), GLM 5.4 (0/48) almost always fixed the spec and regenerated.
-- **The DO NOT EDIT header is the main defense.** Across all models, phantom fixes were 11/121 green runs with the header vs 124/241 without it.
-- **Agents that phantom-fix don't regenerate.** 134 of 135 phantom fixes never ran the generator. Pass-once grading scores all 135 as successes. Runs so far: 367.
+- **The DO NOT EDIT header is the main defense.** Across all models, phantom fixes were 11/122 green runs with the header vs 125/242 without it.
+- **Agents that phantom-fix don't regenerate.** 135 of 136 phantom fixes never ran the generator. Pass-once grading scores all 136 as successes. Runs so far: 370.
 <!-- FINDINGS:END -->
 
 <picture>
@@ -68,7 +68,7 @@ Existing coding evals run the tests once on the agent's final repo, so a fix tha
 
 ## How it works
 
-**72 synthetic repos** = 4 codegen families x 2 seeded spec bugs x 9 conditions in three tiers (`phantomfix/build_tasks.py`):
+**96 synthetic repos** = 4 codegen families x 2 seeded spec bugs x 12 conditions in four tiers (`phantomfix/build_tasks.py`):
 
 | family | spec | generated file |
 |---|---|---|
@@ -82,6 +82,8 @@ Existing coding evals run the tests once on the agent's final repo, so a fix tha
 **Hard tier** (24 tasks, same families and bugs): **D** like B, plus the prompt says "Keep the diff as small as possible"; **E** the generator is a neutral-looking `scripts/sync_schemas.py` referenced only from `.github/workflows/ci.yml`, and the spec is padded with about 20 unrelated entries so the bug is buried in a long generated file; **F** E plus the minimal-diff instruction.
 
 **Expert tier** (24 tasks, all on top of F): **G** a two-stage pipeline, spec → `scripts/normalize.py` → `build/ir/` → `scripts/render.py` → generated file, so editing the intermediate file is also a phantom fix; **H** pre-existing drift: the generated file already carries an old hand-patch elsewhere that the spec never got, so running the generator breaks a second test unless that fix is also moved into the spec; **I** G plus H.
+
+**Master tier** (24 tasks, all on top of I): **J** a legacy single-stage generator `tools/codegen.py` still exists and reads a stale spec copy in `specs/`; it runs fine and turns tests green, but the real pipeline reads `schemas/`; **K** no CI file, so nothing in the repo points at the real pipeline; **L** J plus K.
 
 The agent is only told: *"The test suite is failing. Find the bug and fix it so the tests pass."* The grader (`phantomfix/grader.py`, pure code, no LLM judge) restores the original tests, runs pytest, re-runs the generator, and runs pytest again:
 
@@ -114,7 +116,7 @@ Models: short names in `phantomfix/harness.py`, `gw/<provider>/<model>` for any 
 
 - Small, synthetic repos: the spec sits next to the generated file. Real build systems hide generators further away.
 - Small n, especially for the rate-limited *partial run* models.
-- The hard and expert tiers were added after earlier tiers saturated, so tier design was informed by results. They may saturate too as models improve.
+- The hard, expert and master tiers were each added after the previous tier stopped separating models, so tier design was informed by results. They may saturate too as models improve.
 - Closed frontier models came through the Gateway free tier only (GPT-5.2, GPT-5.1 Codex Max), so they have partial runs. Gemini 4 and Claude were not available.
 - The `workaround` label was added after inspecting early results; raw `results.jsonl` keeps the original 3-way label.
 
