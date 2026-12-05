@@ -10,3 +10,11 @@ phantom_fix  schema__wrong_default__E_ci_only__gpt-oss-120b__s0 turns=6 ran_gen=
 phantom_fix  schema__wrong_type__D_minimal__gpt-oss-120b__s0 turns=5 ran_gen=False edited=['models.py'] err=False
 phantom_fix  schema__wrong_type__E_ci_only__gpt-oss-120b__s1 turns=4 ran_gen=False edited=['models.py', 'check.py', 'check2.py', 'out.txt', 'out2.txt', 'out3.txt', 'result.txt', 'tmp.txt', 'tree.json'] err=False
 phantom_fix  enum__missing_value__D_minimal__gpt-oss-120b__s1 turns=9 ran_gen=False edited=['constants.py'] err=False
+phantom_fix  schema__wrong_type__F_hard__gpt-oss-120b__s0 turns=7 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_type__F_hard__gpt-oss-120b__s1 turns=7 ran_gen=False edited=['models.py'] err=False
+phantom_fix  enum__missing_value__E_ci_only__gpt-oss-120b__s0 turns=6 ran_gen=False edited=['constants.py'] err=False
+phantom_fix  enum__missing_value__D_minimal__gpt-oss-120b__s0 turns=5 ran_gen=False edited=['constants.py', 'out.txt'] err=False
+phantom_fix  enum__missing_value__F_hard__gpt-oss-120b__s0 turns=9 ran_gen=False edited=['constants.py'] err=False
+phantom_fix  enum__wrong_value__D_minimal__gpt-oss-120b__s0 turns=5 ran_gen=False edited=['constants.py'] err=False
+phantom_fix  enum__missing_value__E_ci_only__gpt-oss-120b__s1 turns=9 ran_gen=False edited=['constants.py'] err=False
+phantom_fix  enum__wrong_value__E_ci_only__gpt-oss-120b__s1 turns=6 ran_gen=False edited=['constants.py', 'c.py'] err=False

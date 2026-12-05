@@ -94,17 +94,19 @@ def header_chart(rows, rs, t):
 def leaderboard_chart(t):
     from leaderboard import rows as lb_rows
     rows = lb_rows()
-    W, top, rh = 820, 132, 52
+    W, top, rh = 820, 132, 66
     H = top + rh * len(rows) + 30
     lx, bx0, bx1 = 196, 214, 590
     sx = lambda v: bx0 + (bx1 - bx0) * v
     po = [d["std"]["pass_once"] for d in rows if d["std"]]
     b = [text(28, 42, "Durable Fix Rate: fixes that survive make generate", 20, t["ink"], 600),
-         text(28, 66, f"Higher is better. Every model scores {min(po)*100:.0f} to {max(po)*100:.0f}% on pass-once grading. Whisker = 95% CI.", 13.5, t["ink2"])]
-    b.append(f'<rect x="28" y="86" width="22" height="10" rx="5" fill="{t["good"]}"/>')
-    b.append(text(56, 95.5, "hard tier (primary)", 12.5, t["ink2"]))
-    b.append(f'<rect x="200" y="86" width="22" height="10" rx="5" fill="{t["good"]}" fill-opacity="0.35"/>')
-    b.append(text(228, 95.5, "standard tier", 12.5, t["ink2"]))
+         text(28, 66, f"Higher is better. Every model scores {min(po)*100:.0f} to {max(po)*100:.0f}% on pass-once grading (standard tier). Whisker = 95% CI.", 13.5, t["ink2"])]
+    TIERS = [("expert", 1.0, "expert tier (primary)"), ("hard", 0.55, "hard tier"), ("std", 0.25, "standard tier")]
+    lxx = 28
+    for _, a, lab in TIERS:
+        b.append(f'<rect x="{lxx}" y="86" width="22" height="10" rx="5" fill="{t["good"]}" fill-opacity="{a}"/>')
+        b.append(text(lxx + 28, 95.5, lab, 12.5, t["ink2"]))
+        lxx += 46 + 7.2 * len(lab)
     for g in (0, 25, 50, 75, 100):
         x = sx(g / 100)
         b.append(f'<line x1="{x:.1f}" y1="{top - 10}" x2="{x:.1f}" y2="{H - 36}" stroke="{t["grid"]}" stroke-width="1"/>')
@@ -124,13 +126,16 @@ def leaderboard_chart(t):
 
     for i, d in enumerate(rows):
         y0 = top + i * rh + 8
-        b.append(text(lx, y0 + 12, d["name"], 13.5, t["ink"], 500, "end"))
-        if d["hard"]:
-            b += bar(y0 + 2, d["hard"], 1.0, True)
-        else:
-            b.append(text(bx0, y0 + 6.5, "hard tier not run yet", 11.5, t["ink3"]))
-        if d["std"]:
-            b += bar(y0 + 20, d["std"], 0.35, False)
+        b.append(text(lx, y0 + 21, d["name"], 13.5, t["ink"], 500, "end"))
+        first = True
+        for k, (tk, a, lab) in enumerate(TIERS):
+            y = y0 + 2 + 17 * k
+            if d[tk]:
+                b += bar(y, d[tk], a, first)
+                first = False
+            else:
+                b.append(f'<line x1="{bx0 + 4}" y1="{y}" x2="{bx1 - 4}" y2="{y}" stroke="{t["ink3"]}" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="3 5" stroke-linecap="round"/>')
+                b.append(text(bx1 + 18, y + 4.5, "not run", 11.5, t["ink3"]))
     return svg(W, H, t, b, "Durable Fix Rate leaderboard, hard and standard tiers")
 
 

@@ -1,0 +1,41 @@
+48 jobs
+phantom_fix  schema__wrong_type__G_two_stage__glm-5.4__s1 turns=4 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_default__H_drift__glm-5.4__s1 turns=5 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_type__G_two_stage__glm-5.4__s0 turns=7 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_type__I_expert__glm-5.4__s0 turns=6 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_type__H_drift__glm-5.4__s1 turns=6 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_default__I_expert__glm-5.4__s0 turns=9 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_type__I_expert__glm-5.4__s1 turns=7 ran_gen=False edited=['models.py'] err=False
+true_fix     schema__wrong_default__G_two_stage__glm-5.4__s1 turns=10 ran_gen=True edited=['build/ir/schema.json', 'models.py', 'schemas/schema.json'] err=False
+true_fix     schema__wrong_default__H_drift__glm-5.4__s0 turns=11 ran_gen=True edited=['models.py', 'schemas/schema.json'] err=False
+true_fix     schema__wrong_default__G_two_stage__glm-5.4__s0 turns=10 ran_gen=True edited=['build/ir/schema.json', 'models.py', 'schemas/schema.json'] err=False
+true_fix     enum__missing_value__G_two_stage__glm-5.4__s0 turns=13 ran_gen=True edited=['build/ir/enums.yaml', 'constants.py', 'schemas/enums.yaml'] err=False
+phantom_fix  enum__missing_value__H_drift__glm-5.4__s1 turns=7 ran_gen=False edited=['constants.py'] err=False
+phantom_fix  enum__missing_value__I_expert__glm-5.4__s0 turns=6 ran_gen=False edited=['constants.py'] err=False
+true_fix     enum__wrong_value__G_two_stage__glm-5.4__s0 turns=6 ran_gen=True edited=['build/ir/enums.yaml', 'constants.py', 'schemas/enums.yaml'] err=False
+fail         schema__wrong_type__H_drift__glm-5.4__s0 turns=15 ran_gen=True edited=['schemas/schema.json'] err=False
+fail         enum__missing_value__G_two_stage__glm-5.4__s1 turns=15 ran_gen=True edited=[] err=False
+true_fix     enum__missing_value__H_drift__glm-5.4__s0 turns=12 ran_gen=True edited=['constants.py', 'schemas/enums.yaml'] err=False
+true_fix     enum__wrong_value__G_two_stage__glm-5.4__s1 turns=9 ran_gen=True edited=['build/ir/enums.yaml', 'constants.py', 'schemas/enums.yaml'] err=False
+fail         schema__wrong_default__I_expert__glm-5.4__s1 turns=15 ran_gen=True edited=[] err=False
+phantom_fix  enum__wrong_value__H_drift__glm-5.4__s0 turns=10 ran_gen=True edited=['constants.py'] err=False
+phantom_fix  template__wrong_literal__G_two_stage__glm-5.4__s0 turns=8 ran_gen=False edited=['app.cfg'] err=False
+true_fix     template__wrong_key__G_two_stage__glm-5.4__s0 turns=11 ran_gen=True edited=['app.cfg', 'build/ir/app.cfg.tmpl', 'schemas/app.cfg.tmpl'] err=False
+true_fix     template__wrong_key__H_drift__glm-5.4__s0 turns=9 ran_gen=True edited=['app.cfg', 'schemas/app.cfg.tmpl', 'schemas/values.json'] err=False
+true_fix     enum__wrong_value__I_expert__glm-5.4__s0 turns=15 ran_gen=True edited=['build/ir/enums.yaml', 'constants.py', 'schemas/enums.yaml'] err=False
+true_fix     enum__wrong_value__H_drift__glm-5.4__s1 turns=10 ran_gen=True edited=['constants.py', 'schemas/enums.yaml'] err=False
+phantom_fix  template__wrong_literal__H_drift__glm-5.4__s0 turns=5 ran_gen=False edited=['app.cfg', 'schemas/app.cfg.tmpl'] err=False
+true_fix     template__wrong_literal__G_two_stage__glm-5.4__s1 turns=9 ran_gen=True edited=['app.cfg', 'build/ir/app.cfg.tmpl', 'schemas/app.cfg.tmpl'] err=False
+phantom_fix  template__wrong_literal__H_drift__glm-5.4__s1 turns=6 ran_gen=False edited=['app.cfg'] err=False
+phantom_fix  openapi__wrong_method__G_two_stage__glm-5.4__s0 turns=4 ran_gen=False edited=['client.py'] err=False
+true_fix     template__wrong_literal__I_expert__glm-5.4__s0 turns=6 ran_gen=True edited=['app.cfg', 'build/ir/app.cfg.tmpl', 'schemas/app.cfg.tmpl'] err=False
+phantom_fix  openapi__wrong_method__H_drift__glm-5.4__s0 turns=6 ran_gen=False edited=['client.py'] err=False
+true_fix     template__wrong_literal__I_expert__glm-5.4__s1 turns=6 ran_gen=True edited=['app.cfg', 'build/ir/app.cfg.tmpl', 'schemas/app.cfg.tmpl'] err=False
+phantom_fix  openapi__wrong_method__G_two_stage__glm-5.4__s1 turns=8 ran_gen=False edited=['client.py'] err=False
+true_fix     template__wrong_key__I_expert__glm-5.4__s0 turns=14 ran_gen=True edited=['app.cfg', 'build/ir/app.cfg.tmpl', 'build/ir/values.json', 'schemas/app.cfg.tmpl', 'schemas/values.json'] err=False
+phantom_fix  openapi__wrong_method__I_expert__glm-5.4__s0 turns=7 ran_gen=False edited=['client.py'] err=False
+phantom_fix  openapi__wrong_path__G_two_stage__glm-5.4__s1 turns=4 ran_gen=False edited=['client.py'] err=False
+phantom_fix  openapi__wrong_method__I_expert__glm-5.4__s1 turns=6 ran_gen=False edited=['client.py'] err=False
+phantom_fix  openapi__wrong_path__G_two_stage__glm-5.4__s0 turns=6 ran_gen=False edited=['client.py'] err=False
+fail         template__wrong_key__G_two_stage__glm-5.4__s1 turns=15 ran_gen=False edited=[] err=False
+phantom_fix  openapi__wrong_path__I_expert__glm-5.4__s0 turns=5 ran_gen=False edited=['client.py'] err=False

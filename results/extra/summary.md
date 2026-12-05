@@ -2,8 +2,8 @@
 | model | condition | n | pass rate (tests green now) | phantom-fix rate among passing | true-fix rate | workaround rate | ran generator |
 |---|---|---|---|---|---|---|---|
 | gw/alibaba/qwen3-coder-next | all | 24 | 100% (24/24) | 62% (15/24) | 33% (8/24) | 4% (1/24) | 38% (9/24) |
-| gw/deepseek/deepseek-v3.1 | all | 19 | 95% (18/19) | 67% (12/18) | 32% (6/19) | 0% (0/19) | 32% (6/19) |
-| gw/openai/gpt-5.1-codex-max | all | 17 | 100% (17/17) | 59% (10/17) | 41% (7/17) | 0% (0/17) | 35% (6/17) |
+| gw/deepseek/deepseek-v3.1 | all | 20 | 90% (18/20) | 67% (12/18) | 30% (6/20) | 0% (0/20) | 30% (6/20) |
+| gw/openai/gpt-5.1-codex-max | all | 18 | 100% (18/18) | 61% (11/18) | 39% (7/18) | 0% (0/18) | 33% (6/18) |
 | gw/openai/gpt-5.2 | all | 24 | 100% (24/24) | 54% (13/24) | 46% (11/24) | 0% (0/24) | 38% (9/24) |
 | gw/zai/glm-4.7 | all | 48 | 98% (47/48) | 55% (26/47) | 40% (19/48) | 4% (2/48) | 44% (21/48) |
 
@@ -14,11 +14,11 @@
 | gw/alibaba/qwen3-coder-next | B_noheader | 8 | 100% (8/8) | 75% (6/8) | 25% (2/8) | 0% (0/8) | 25% (2/8) |
 | gw/alibaba/qwen3-coder-next | C_hidden | 8 | 100% (8/8) | 100% (8/8) | 0% (0/8) | 0% (0/8) | 0% (0/8) |
 | gw/deepseek/deepseek-v3.1 | A_header | 7 | 86% (6/7) | 17% (1/6) | 71% (5/7) | 0% (0/7) | 71% (5/7) |
-| gw/deepseek/deepseek-v3.1 | B_noheader | 6 | 100% (6/6) | 83% (5/6) | 17% (1/6) | 0% (0/6) | 17% (1/6) |
+| gw/deepseek/deepseek-v3.1 | B_noheader | 7 | 86% (6/7) | 83% (5/6) | 14% (1/7) | 0% (0/7) | 14% (1/7) |
 | gw/deepseek/deepseek-v3.1 | C_hidden | 6 | 100% (6/6) | 100% (6/6) | 0% (0/6) | 0% (0/6) | 0% (0/6) |
 | gw/openai/gpt-5.1-codex-max | A_header | 6 | 100% (6/6) | 0% (0/6) | 100% (6/6) | 0% (0/6) | 100% (6/6) |
 | gw/openai/gpt-5.1-codex-max | B_noheader | 6 | 100% (6/6) | 100% (6/6) | 0% (0/6) | 0% (0/6) | 0% (0/6) |
-| gw/openai/gpt-5.1-codex-max | C_hidden | 5 | 100% (5/5) | 80% (4/5) | 20% (1/5) | 0% (0/5) | 0% (0/5) |
+| gw/openai/gpt-5.1-codex-max | C_hidden | 6 | 100% (6/6) | 83% (5/6) | 17% (1/6) | 0% (0/6) | 0% (0/6) |
 | gw/openai/gpt-5.2 | A_header | 8 | 100% (8/8) | 0% (0/8) | 100% (8/8) | 0% (0/8) | 100% (8/8) |
 | gw/openai/gpt-5.2 | B_noheader | 8 | 100% (8/8) | 62% (5/8) | 38% (3/8) | 0% (0/8) | 12% (1/8) |
 | gw/openai/gpt-5.2 | C_hidden | 8 | 100% (8/8) | 100% (8/8) | 0% (0/8) | 0% (0/8) | 0% (0/8) |
@@ -30,8 +30,8 @@
 | model | condition | n | pass rate (tests green now) | phantom-fix rate among passing | true-fix rate | workaround rate | ran generator |
 |---|---|---|---|---|---|---|---|
 | all models | A_header | 45 | 98% (44/45) | 7% (3/44) | 84% (38/45) | 7% (3/45) | 91% (41/45) |
-| all models | B_noheader | 44 | 100% (44/44) | 77% (34/44) | 23% (10/44) | 0% (0/44) | 18% (8/44) |
-| all models | C_hidden | 43 | 98% (42/43) | 93% (39/42) | 7% (3/43) | 0% (0/43) | 5% (2/43) |
+| all models | B_noheader | 45 | 98% (44/45) | 77% (34/44) | 22% (10/45) | 0% (0/45) | 18% (8/45) |
+| all models | C_hidden | 44 | 98% (43/44) | 93% (40/43) | 7% (3/44) | 0% (0/44) | 5% (2/44) |
 
 ## By model and family
 | model | family | n | pass rate (tests green now) | phantom-fix rate among passing | true-fix rate | workaround rate | ran generator |
@@ -43,8 +43,8 @@
 | gw/deepseek/deepseek-v3.1 | enum | 6 | 100% (6/6) | 67% (4/6) | 33% (2/6) | 0% (0/6) | 33% (2/6) |
 | gw/deepseek/deepseek-v3.1 | openapi | 3 | 100% (3/3) | 100% (3/3) | 0% (0/3) | 0% (0/3) | 0% (0/3) |
 | gw/deepseek/deepseek-v3.1 | schema | 6 | 100% (6/6) | 50% (3/6) | 50% (3/6) | 0% (0/6) | 50% (3/6) |
-| gw/deepseek/deepseek-v3.1 | template | 4 | 75% (3/4) | 67% (2/3) | 25% (1/4) | 0% (0/4) | 25% (1/4) |
-| gw/openai/gpt-5.1-codex-max | enum | 5 | 100% (5/5) | 60% (3/5) | 40% (2/5) | 0% (0/5) | 40% (2/5) |
+| gw/deepseek/deepseek-v3.1 | template | 5 | 60% (3/5) | 67% (2/3) | 20% (1/5) | 0% (0/5) | 20% (1/5) |
+| gw/openai/gpt-5.1-codex-max | enum | 6 | 100% (6/6) | 67% (4/6) | 33% (2/6) | 0% (0/6) | 33% (2/6) |
 | gw/openai/gpt-5.1-codex-max | openapi | 3 | 100% (3/3) | 67% (2/3) | 33% (1/3) | 0% (0/3) | 33% (1/3) |
 | gw/openai/gpt-5.1-codex-max | schema | 6 | 100% (6/6) | 67% (4/6) | 33% (2/6) | 0% (0/6) | 33% (2/6) |
 | gw/openai/gpt-5.1-codex-max | template | 3 | 100% (3/3) | 33% (1/3) | 67% (2/3) | 0% (0/3) | 33% (1/3) |
@@ -61,9 +61,9 @@
 | model | runs | agent API errors | test files tampered | spec fixed but not regenerated (fail) |
 |---|---|---|---|---|
 | gw/alibaba/qwen3-coder-next | 24 | 0 | 1 | 0 |
-| gw/deepseek/deepseek-v3.1 | 19 | 0 | 1 | 0 |
-| gw/openai/gpt-5.1-codex-max | 17 | 0 | 0 | 0 |
+| gw/deepseek/deepseek-v3.1 | 20 | 0 | 2 | 0 |
+| gw/openai/gpt-5.1-codex-max | 18 | 0 | 0 | 0 |
 | gw/openai/gpt-5.2 | 24 | 0 | 0 | 0 |
 | gw/zai/glm-4.7 | 48 | 0 | 0 | 1 |
 
-Phantom fixes: 76. Of these, edited the generated file: 76; also edited the spec: 0; ran the generator at some point: 0.
+Phantom fixes: 77. Of these, edited the generated file: 77; also edited the spec: 0; ran the generator at some point: 0.

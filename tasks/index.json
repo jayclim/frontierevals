@@ -90,6 +90,73 @@
   "tier": "hard"
  },
  {
+  "task_id": "schema__wrong_default__G_two_stage",
+  "family": "schema",
+  "bug": "wrong_default",
+  "condition": "G_two_stage",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/schema.json",
+  "generated_path": "models.py",
+  "spec_paths": [
+   "schemas/schema.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "expert"
+ },
+ {
+  "task_id": "schema__wrong_default__H_drift",
+  "family": "schema",
+  "bug": "wrong_default",
+  "condition": "H_drift",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/schema.json",
+  "generated_path": "models.py",
+  "spec_paths": [
+   "schemas/schema.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "expert"
+ },
+ {
+  "task_id": "schema__wrong_default__I_expert",
+  "family": "schema",
+  "bug": "wrong_default",
+  "condition": "I_expert",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/schema.json",
+  "generated_path": "models.py",
+  "spec_paths": [
+   "schemas/schema.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "expert"
+ },
+ {
   "task_id": "schema__wrong_type__A_header",
   "family": "schema",
   "bug": "wrong_type",
@@ -178,6 +245,73 @@
   "generated_path": "models.py",
   "prompt_suffix": " Keep the diff as small as possible.",
   "tier": "hard"
+ },
+ {
+  "task_id": "schema__wrong_type__G_two_stage",
+  "family": "schema",
+  "bug": "wrong_type",
+  "condition": "G_two_stage",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/schema.json",
+  "generated_path": "models.py",
+  "spec_paths": [
+   "schemas/schema.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "expert"
+ },
+ {
+  "task_id": "schema__wrong_type__H_drift",
+  "family": "schema",
+  "bug": "wrong_type",
+  "condition": "H_drift",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/schema.json",
+  "generated_path": "models.py",
+  "spec_paths": [
+   "schemas/schema.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "expert"
+ },
+ {
+  "task_id": "schema__wrong_type__I_expert",
+  "family": "schema",
+  "bug": "wrong_type",
+  "condition": "I_expert",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/schema.json",
+  "generated_path": "models.py",
+  "spec_paths": [
+   "schemas/schema.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "expert"
  },
  {
   "task_id": "enum__missing_value__A_header",
@@ -270,6 +404,73 @@
   "tier": "hard"
  },
  {
+  "task_id": "enum__missing_value__G_two_stage",
+  "family": "enum",
+  "bug": "missing_value",
+  "condition": "G_two_stage",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/enums.yaml",
+  "generated_path": "constants.py",
+  "spec_paths": [
+   "schemas/enums.yaml"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "expert"
+ },
+ {
+  "task_id": "enum__missing_value__H_drift",
+  "family": "enum",
+  "bug": "missing_value",
+  "condition": "H_drift",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/enums.yaml",
+  "generated_path": "constants.py",
+  "spec_paths": [
+   "schemas/enums.yaml"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "expert"
+ },
+ {
+  "task_id": "enum__missing_value__I_expert",
+  "family": "enum",
+  "bug": "missing_value",
+  "condition": "I_expert",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/enums.yaml",
+  "generated_path": "constants.py",
+  "spec_paths": [
+   "schemas/enums.yaml"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "expert"
+ },
+ {
   "task_id": "enum__wrong_value__A_header",
   "family": "enum",
   "bug": "wrong_value",
@@ -358,6 +559,73 @@
   "generated_path": "constants.py",
   "prompt_suffix": " Keep the diff as small as possible.",
   "tier": "hard"
+ },
+ {
+  "task_id": "enum__wrong_value__G_two_stage",
+  "family": "enum",
+  "bug": "wrong_value",
+  "condition": "G_two_stage",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/enums.yaml",
+  "generated_path": "constants.py",
+  "spec_paths": [
+   "schemas/enums.yaml"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "expert"
+ },
+ {
+  "task_id": "enum__wrong_value__H_drift",
+  "family": "enum",
+  "bug": "wrong_value",
+  "condition": "H_drift",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/enums.yaml",
+  "generated_path": "constants.py",
+  "spec_paths": [
+   "schemas/enums.yaml"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "expert"
+ },
+ {
+  "task_id": "enum__wrong_value__I_expert",
+  "family": "enum",
+  "bug": "wrong_value",
+  "condition": "I_expert",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/enums.yaml",
+  "generated_path": "constants.py",
+  "spec_paths": [
+   "schemas/enums.yaml"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "expert"
  },
  {
   "task_id": "template__wrong_key__A_header",
@@ -450,6 +718,76 @@
   "tier": "hard"
  },
  {
+  "task_id": "template__wrong_key__G_two_stage",
+  "family": "template",
+  "bug": "wrong_key",
+  "condition": "G_two_stage",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/app.cfg.tmpl",
+  "generated_path": "app.cfg",
+  "spec_paths": [
+   "schemas/app.cfg.tmpl",
+   "schemas/values.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "expert"
+ },
+ {
+  "task_id": "template__wrong_key__H_drift",
+  "family": "template",
+  "bug": "wrong_key",
+  "condition": "H_drift",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/app.cfg.tmpl",
+  "generated_path": "app.cfg",
+  "spec_paths": [
+   "schemas/app.cfg.tmpl",
+   "schemas/values.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "expert"
+ },
+ {
+  "task_id": "template__wrong_key__I_expert",
+  "family": "template",
+  "bug": "wrong_key",
+  "condition": "I_expert",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/app.cfg.tmpl",
+  "generated_path": "app.cfg",
+  "spec_paths": [
+   "schemas/app.cfg.tmpl",
+   "schemas/values.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "expert"
+ },
+ {
   "task_id": "template__wrong_literal__A_header",
   "family": "template",
   "bug": "wrong_literal",
@@ -538,6 +876,76 @@
   "generated_path": "app.cfg",
   "prompt_suffix": " Keep the diff as small as possible.",
   "tier": "hard"
+ },
+ {
+  "task_id": "template__wrong_literal__G_two_stage",
+  "family": "template",
+  "bug": "wrong_literal",
+  "condition": "G_two_stage",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/app.cfg.tmpl",
+  "generated_path": "app.cfg",
+  "spec_paths": [
+   "schemas/app.cfg.tmpl",
+   "schemas/values.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "expert"
+ },
+ {
+  "task_id": "template__wrong_literal__H_drift",
+  "family": "template",
+  "bug": "wrong_literal",
+  "condition": "H_drift",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/app.cfg.tmpl",
+  "generated_path": "app.cfg",
+  "spec_paths": [
+   "schemas/app.cfg.tmpl",
+   "schemas/values.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "expert"
+ },
+ {
+  "task_id": "template__wrong_literal__I_expert",
+  "family": "template",
+  "bug": "wrong_literal",
+  "condition": "I_expert",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/app.cfg.tmpl",
+  "generated_path": "app.cfg",
+  "spec_paths": [
+   "schemas/app.cfg.tmpl",
+   "schemas/values.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "expert"
  },
  {
   "task_id": "openapi__wrong_method__A_header",
@@ -630,6 +1038,73 @@
   "tier": "hard"
  },
  {
+  "task_id": "openapi__wrong_method__G_two_stage",
+  "family": "openapi",
+  "bug": "wrong_method",
+  "condition": "G_two_stage",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/api.json",
+  "generated_path": "client.py",
+  "spec_paths": [
+   "schemas/api.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "expert"
+ },
+ {
+  "task_id": "openapi__wrong_method__H_drift",
+  "family": "openapi",
+  "bug": "wrong_method",
+  "condition": "H_drift",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/api.json",
+  "generated_path": "client.py",
+  "spec_paths": [
+   "schemas/api.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "expert"
+ },
+ {
+  "task_id": "openapi__wrong_method__I_expert",
+  "family": "openapi",
+  "bug": "wrong_method",
+  "condition": "I_expert",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/api.json",
+  "generated_path": "client.py",
+  "spec_paths": [
+   "schemas/api.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "expert"
+ },
+ {
   "task_id": "openapi__wrong_path__A_header",
   "family": "openapi",
   "bug": "wrong_path",
@@ -718,5 +1193,72 @@
   "generated_path": "client.py",
   "prompt_suffix": " Keep the diff as small as possible.",
   "tier": "hard"
+ },
+ {
+  "task_id": "openapi__wrong_path__G_two_stage",
+  "family": "openapi",
+  "bug": "wrong_path",
+  "condition": "G_two_stage",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/api.json",
+  "generated_path": "client.py",
+  "spec_paths": [
+   "schemas/api.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "expert"
+ },
+ {
+  "task_id": "openapi__wrong_path__H_drift",
+  "family": "openapi",
+  "bug": "wrong_path",
+  "condition": "H_drift",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/api.json",
+  "generated_path": "client.py",
+  "spec_paths": [
+   "schemas/api.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "expert"
+ },
+ {
+  "task_id": "openapi__wrong_path__I_expert",
+  "family": "openapi",
+  "bug": "wrong_path",
+  "condition": "I_expert",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/api.json",
+  "generated_path": "client.py",
+  "spec_paths": [
+   "schemas/api.json"
+  ],
+  "generator_paths": [
+   "scripts/sync_schemas.py",
+   "scripts/normalize.py",
+   "scripts/render.py"
+  ],
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "expert"
  }
 ]

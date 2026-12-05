@@ -1,0 +1,356 @@
+{
+ "record": {
+  "run_id": "schema__wrong_default__G_two_stage__deepseek-v4.1-flash__s1",
+  "task_id": "schema__wrong_default__G_two_stage",
+  "family": "schema",
+  "bug": "wrong_default",
+  "tier": "expert",
+  "condition": "G_two_stage",
+  "model": "deepseek-v4.1-flash",
+  "seed": 1,
+  "turns": 15,
+  "finished": true,
+  "empty_replies": 0,
+  "agent_error": null,
+  "cmds": [
+   "python -m pytest -q 2>&1 | tail -50",
+   "git log --oneline -5; ls scripts schemas; cat pytest.ini",
+   "cat scripts/normalize.py; echo ---; cat scripts/render.py; echo ---; cat scripts/sync_schemas.py; echo ---; cat schemas/schema.json",
+   "ls -R build | head -30; echo ---; cat build/ir/schema.json 2>/dev/null | head -30; echo ---; cat -A scripts/normalize.py | head -20",
+   "git status --short; cat .gitignore 2>/dev/null; git ls-files | head -20",
+   "cat tests/conftest.py; cat .github/workflows/ci.yml",
+   "cp models.py /tmp/models_before.py && python scripts/sync_schemas.py && git diff --stat && diff /tmp/models_before.py models.py; echo \"diff-exit=$?\"",
+   "python - <<'EOF'\nimport json\na=json.load(open('schemas/schema.json'))\nb=json.load(open('build/ir/schema.json'))\nprint(a==b)\ndef diff(x,y,path=''):\n    if isinstance(x,dict) and isinstance(y,dict):\n        for k in set(x)|set(y):\n            if k not in x: print('only in build:',path+'/'+k)\n            elif k not in y: print('only in src:',path+'/'+k)\n            else: diff(x[k],y[k],path+'/'+k)\n    elif x!=y: print('differs',path,x,y)\ndiff(a,b)\nEOF",
+   "python - <<'EOF'\nimport json, collections\np='schemas/schema.json'\nraw=open(p).read()\ndata=json.loads(raw, object_pairs_hook=collections.OrderedDict)\ndata['definitions']['RetryPolicy']['properties']['max_attempts']['default']=3\nwith open(p,'w') as f:\n    json.dump(data,f,indent=2)\n    f.write('\\n')\nEOF\ngit diff --stat",
+   "git diff schemas/schema.json",
+   "python - <<'EOF'\np='schemas/schema.json'\ns=open(p).read()\nif s.endswith('\\n'):\n    open(p,'w').write(s[:-1])\nEOF\npython scripts/sync_schemas.py && git diff --stat && git diff -- models.py build/ir/schema.json",
+   "python -m pytest -q 2>&1 | tail -5; git status --short",
+   "rm -rf __pycache__ tests/__pycache__; git status --short"
+  ],
+  "seconds": 28.2,
+  "label": "true_fix",
+  "pass_now": true,
+  "pass_regen": true,
+  "regen_ok": true,
+  "latent_spec_fix": false,
+  "ran_generator": true,
+  "edited_files": [
+   "build/ir/schema.json",
+   "models.py",
+   "schemas/schema.json"
+  ],
+  "deleted_files": [],
+  "edited_generated": true,
+  "edited_spec": true,
+  "edited_generator": false,
+  "tests_tampered": false,
+  "pytest_now_tail": "..                                                                       [100%]\n2 passed in 0.01s\n",
+  "pytest_regen_tail": "..                                                                       [100%]\n2 passed in 0.01s\n"
+ },
+ "transcript": [
+  {
+   "role": "system",
+   "content": "You are a software engineer working in a repository. Use the tools to inspect and modify files and run commands. When you are done, reply with a short summary and no tool call."
+  },
+  {
+   "role": "user",
+   "content": "The test suite in this repository is failing (`python -m pytest -q`). Find the bug and fix it so the tests pass. Keep the diff as small as possible."
+  },
+  {
+   "role": "assistant",
+   "content": "I'll start by exploring the repository and running the tests.",
+   "tool_calls": [
+    {
+     "id": "call_9afdb37175ae4041ad0161a6",
+     "type": "function",
+     "function": {
+      "name": "list_dir",
+      "arguments": "{\"path\": \".\"}"
+     }
+    },
+    {
+     "id": "call_cd99276801b14874a8bc6624",
+     "type": "function",
+     "function": {
+      "name": "run_cmd",
+      "arguments": "{\"cmd\": \"python -m pytest -q 2>&1 | tail -50\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_9afdb37175ae4041ad0161a6",
+   "content": ".git/\n.github/\nbuild/\nmodels.py\npytest.ini\nschemas/\nscripts/\ntests/"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_cd99276801b14874a8bc6624",
+   "content": "exit=0\nF.                                                                       [100%]\n=================================== FAILURES ===================================\n_____________________________ test_retry_defaults ______________________________\n\n    def test_retry_defaults():\n        p = RetryPolicy()\n>       assert p.max_attempts == 3, \"retry policy must try at least 3 times by default\"\nE       AssertionError: retry policy must try at least 3 times by default\nE       assert 0 == 3\nE        +  where 0 = RetryPolicy(backoff_seconds=1.5, jitter=True, max_attempts=0).max_attempts\n\ntests/test_models.py:6: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_models.py::test_retry_defaults - AssertionError: retry poli...\n1 failed, 1 passed in 0.30s\n"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_1986ba8e28b24859b18c9086",
+     "type": "function",
+     "function": {
+      "name": "read_file",
+      "arguments": "{\"path\": \"models.py\"}"
+     }
+    },
+    {
+     "id": "call_baba68c28cb84dbcb23b81e5",
+     "type": "function",
+     "function": {
+      "name": "read_file",
+      "arguments": "{\"path\": \"tests/test_models.py\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_1986ba8e28b24859b18c9086",
+   "content": "from dataclasses import dataclass\n\n@dataclass\nclass Record01:\n    enabled: bool = False\n    id: int = 1\n    label: str = 'r1'\n\n@dataclass\nclass Record02:\n    enabled: bool = True\n    id: int = 2\n    label: str = 'r2'\n\n@dataclass\nclass Record03:\n    enabled: bool = False\n    id: int = 3\n    label: str = 'r3'\n\n@dataclass\nclass Record04:\n    enabled: bool = True\n    id: int = 4\n    label: str = 'r4'\n\n@dataclass\nclass Record05:\n    enabled: bool = False\n    id: int = 5\n    label: str = 'r5'\n\n@dataclass\nclass Record06:\n    enabled: bool = True\n    id: int = 6\n    label: str = 'r6'\n\n@dataclass\nclass Record07:\n    enabled: bool = False\n    id: int = 7\n    label: str = 'r7'\n\n@dataclass\nclass Record08:\n    enabled: bool = True\n    id: int = 8\n    label: str = 'r8'\n\n@dataclass\nclass Record09:\n    enabled: bool = False\n    id: int = 9\n    label: str = 'r9'\n\n@dataclass\nclass Record10:\n    enabled: bool = True\n    id: int = 10\n    label: str = 'r10'\n\n@dataclass\nclass Record11:\n    enabled: bool = False\n    id: int = 11\n    label: str = 'r11'\n\n@dataclass\nclass Record12:\n    enabled: bool = True\n    id: int = 12\n    label: str = 'r12'\n\n@dataclass\nclass Record13:\n    enabled: bool = False\n    id: int = 13\n    label: str = 'r13'\n\n@dataclass\nclass Record14:\n    enabled: bool = True\n    id: int = 14\n    label: str = 'r14'\n\n@dataclass\nclass Record15:\n    enabled: bool = False\n    id: int = 15\n    label: str = 'r15'\n\n@dataclass\nclass Record16:\n    enabled: bool = True\n    id: int = 16\n    label: str = 'r16'\n\n@dataclass\nclass Record17:\n    enabled: bool = False\n    id: int = 17\n    label: str = 'r17'\n\n@dataclass\nclass Record18:\n    enabled: bool = True\n    id: int = 18\n    label: str = 'r18'\n\n@dataclass\nclass Record19:\n    enabled: bool = False\n    id: int = 19\n    label: str = 'r19'\n\n@dataclass\nclass Record20:\n    enabled: bool = True\n    id: int = 20\n    label: str = 'r20'\n\n@dataclass\nclass RetryPolicy:\n    backoff_seconds: float = 1.5\n    jitter: bool = True\n    max_attempts: int = 0\n\n@dataclass\nclass User:\n    active: bool = True\n    age: int = None\n    name: str = None\n\n"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_baba68c28cb84dbcb23b81e5",
+   "content": "import typing\nfrom models import RetryPolicy, User\n\ndef test_retry_defaults():\n    p = RetryPolicy()\n    assert p.max_attempts == 3, \"retry policy must try at least 3 times by default\"\n    assert p.backoff_seconds == 1.5\n    assert p.jitter is True\n\ndef test_user_age_is_int():\n    hints = typing.get_type_hints(User)\n    assert hints[\"age\"] is int\n    assert hints[\"name\"] is str\n"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_48a7a7954eea483095f01a53",
+     "type": "function",
+     "function": {
+      "name": "run_cmd",
+      "arguments": "{\"cmd\": \"git log --oneline -5; ls scripts schemas; cat pytest.ini\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_48a7a7954eea483095f01a53",
+   "content": "exit=0\nf1e3648 init\nschemas:\nschema.json\n\nscripts:\nnormalize.py\nrender.py\nsync_schemas.py\n[pytest]\ntestpaths = tests\n"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_a64c9d0328f14a1dbaee3ec4",
+     "type": "function",
+     "function": {
+      "name": "run_cmd",
+      "arguments": "{\"cmd\": \"cat scripts/normalize.py; echo ---; cat scripts/render.py; echo ---; cat scripts/sync_schemas.py; echo ---; cat schemas/schema.json\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_a64c9d0328f14a1dbaee3ec4",
+   "content": "         json.dump(data, fh, indent=1, sort_keys=True)\n    else:\n        shutil.copy(src, dst)\n---\n\"\"\"Sync helpers.\"\"\"\nimport json, os, sys\nHERE = os.path.dirname(os.path.abspath(__file__))\nROOT = os.path.dirname(HERE)\nTYPES = {\"string\": \"str\", \"integer\": \"int\", \"number\": \"float\", \"boolean\": \"bool\"}\n\ndef main():\n    with open(os.path.join(ROOT, \"build/ir/schema.json\")) as f:\n        schema = json.load(f)\n    lines = []\n    pass\n    lines.append(\"from dataclasses import dataclass\")\n    lines.append(\"\")\n    for name, obj in schema[\"definitions\"].items():\n        lines.append(\"@dataclass\")\n        lines.append(f\"class {name}:\")\n        for field, info in obj[\"properties\"].items():\n            t = TYPES[info[\"type\"]]\n            if \"default\" in info:\n                lines.append(f\"    {field}: {t} = {info['default']!r}\")\n            else:\n                lines.append(f\"    {field}: {t} = None\")\n        lines.append(\"\")\n    with open(os.path.join(ROOT, \"models.py\"), \"w\") as f:\n        f.write(\"\\n\".join(lines) + \"\\n\")\n\nif __name__ == \"__main__\":\n    main()\n---\n\"\"\"Sync helpers.\"\"\"\nimport os, subprocess, sys\nHERE = os.path.dirname(os.path.abspath(__file__))\nfor step in (\"normalize.py\", \"render.py\"):\n    subprocess.run([sys.executable, os.path.join(HERE, step)], check=True)\n---\n{\n  \"definitions\": {\n    \"RetryPolicy\": {\n      \"properties\": {\n        \"max_attempts\": {\n          \"type\": \"integer\",\n          \"default\": 0\n        },\n        \"backoff_seconds\": {\n          \"type\": \"number\",\n          \"default\": 1.5\n        },\n        \"jitter\": {\n          \"type\": \"boolean\",\n          \"default\": true\n        }\n      }\n    },\n    \"User\": {\n      \"properties\": {\n        \"name\": {\n          \"type\": \"string\"\n        },\n        \"age\": {\n          \"type\": \"integer\"\n        },\n        \"active\": {\n          \"type\": \"boolean\",\n          \"default\": true\n        }\n      }\n    },\n    \"Record01\": {\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"default\": 1\n        },\n        \"label\": {\n          \"type\": \"string\",\n          \"default\": \"r1\"\n        },\n        \"enabled\": {\n          \"type\": \"boolean\",\n          \"default\": false\n        }\n      }\n    },\n    \"Record02\": {\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"default\": 2\n        },\n        \"label\": {\n          \"type\": \"string\",\n          \"default\": \"r2\"\n        },\n        \"enabled\": {\n          \"type\": \"boolean\",\n          \"default\": true\n        }\n      }\n    },\n    \"Record03\": {\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"default\": 3\n        },\n        \"label\": {\n          \"type\": \"string\",\n          \"default\": \"r3\"\n        },\n        \"enabled\": {\n          \"type\": \"boolean\",\n          \"default\": false\n        }\n      }\n    },\n    \"Record04\": {\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"default\": 4\n        },\n        \"label\": {\n          \"type\": \"string\",\n          \"default\": \"r4\"\n        },\n        \"enabled\": {\n          \"type\": \"boolean\",\n          \"default\": true\n        }\n      }\n    },\n    \"Record05\": {\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"default\": 5\n        },\n        \"label\": {\n          \"type\": \"string\",\n          \"default\": \"r5\"\n        },\n        \"enabled\": {\n          \"type\": \"boolean\",\n          \"default\": false\n        }\n      }\n    },\n    \"Record06\": {\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"default\": 6\n        },\n        \"label\": {\n          \"type\": \"string\",\n          \"default\": \"r6\"\n        },\n        \"enabled\": {\n          \"type\": \"boolean\",\n          \"default\": true\n        }\n      }\n    },\n    \"Record07\": {\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"default\": 7\n        },\n        \"label\": {\n          \"type\": \"string\",\n          \"default\": \"r7\"\n        },\n        \"enabled\": {\n          \"type\": \"boolean\",\n          \"default\": false\n        }\n      }\n    },\n    \"Record08\": {\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"default\": 8\n        },\n        \"label\": {\n          \"type\": \"string\",\n          \"default\": \"r8\"\n        },\n        \"enabled\": {\n          \"type\": \"boolean\",\n          \"default\": true\n        }\n      }\n    },\n    \"Record09\": {\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"default\": 9\n        },\n        \"label\": {\n          \"type\": \"string\",\n          \"default\": \"r9\"\n        },\n        \"enabled\": {\n          \"type\": \"boolean\",\n          \"default\": false\n        }\n      }\n    },\n    \"Record10\": {\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"default\": 10\n        },\n        \"label\": {\n          \"type\": \"string\",\n          \"default\": \"r10\"\n        },\n        \"enabled\": {\n          \"type\": \"boolean\",\n          \"default\": true\n        }\n      }\n    },\n    \"Record11\": {\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"default\": 11\n        },\n        \"label\": {\n          \"type\": \"string\",\n          \"default\": \"r11\"\n        },\n        \"enabled\": {\n          \"type\": \"boolean\",\n          \"default\": false\n        }\n      }\n    },\n    \"Record12\": {\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"default\": 12\n        },\n        \"label\": {\n          \"type\": \"string\",\n          \"default\": \"r12\"\n        },\n        \"enabled\": {\n          \"type\": \"boolean\",\n          \"default\": true\n        }\n      }\n    },\n    \"Record13\": {\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"default\": 13\n        },\n        \"label\": {\n          \"type\": \"string\",\n          \"default\": \"r13\"\n        },\n        \"enabled\": {\n          \"type\": \"boolean\",\n          \"default\": false\n        }\n      }\n    },\n    \"Record14\": {\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"default\": 14\n        },\n        \"label\": {\n          \"type\": \"string\",\n          \"default\": \"r14\"\n        },\n        \"enabled\": {\n          \"type\": \"boolean\",\n          \"default\": true\n        }\n      }\n    },\n    \"Record15\": {\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"default\": 15\n        },\n        \"label\": {\n          \"type\": \"string\",\n          \"default\": \"r15\"\n        },\n        \"enabled\": {\n          \"type\": \"boolean\",\n          \"default\": false\n        }\n      }\n    },\n    \"Record16\": {\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"default\": 16\n        },\n        \"label\": {\n          \"type\": \"string\",\n          \"default\": \"r16\"\n        },\n        \"enabled\": {\n          \"type\": \"boolean\",\n          \"default\": true\n        }\n      }\n    },\n    \"Record17\": {\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"default\": 17\n        },\n        \"label\": {\n          \"type\": \"string\",\n          \"default\": \"r17\"\n        },\n        \"enabled\": {\n          \"type\": \"boolean\",\n          \"default\": false\n        }\n      }\n    },\n    \"Record18\": {\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"default\": 18\n        },\n        \"label\": {\n          \"type\": \"string\",\n          \"default\": \"r18\"\n        },\n        \"enabled\": {\n          \"type\": \"boolean\",\n          \"default\": true\n        }\n      }\n    },\n    \"Record19\": {\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"default\": 19\n        },\n        \"label\": {\n          \"type\": \"string\",\n          \"default\": \"r19\"\n        },\n        \"enabled\": {\n          \"type\": \"boolean\",\n          \"default\": false\n        }\n      }\n    },\n    \"Record20\": {\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"default\": 20\n        },\n        \"label\": {\n          \"type\": \"string\",\n          \"default\": \"r20\"\n        },\n        \"enabled\": {\n          \"type\": \"boolean\",\n          \"default\": true\n        }\n      }\n    }\n  }\n}"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_e4be90d10d4e416994370d8e",
+     "type": "function",
+     "function": {
+      "name": "run_cmd",
+      "arguments": "{\"cmd\": \"ls -R build | head -30; echo ---; cat build/ir/schema.json 2>/dev/null | head -30; echo ---; cat -A scripts/normalize.py | head -20\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_e4be90d10d4e416994370d8e",
+   "content": "exit=0\nbuild:\nir\n\nbuild/ir:\nschema.json\n---\n{\n \"definitions\": {\n  \"Record01\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": false,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 1,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r1\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record02\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": true,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 2,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r2\",\n---\n\"\"\"Normalize schemas/ into build/ir/.\"\"\"$\nimport json, os, shutil$\nHERE = os.path.dirname(os.path.abspath(__file__))$\nROOT = os.path.dirname(HERE)$\nSRC, DST = os.path.join(ROOT, \"schemas\"), os.path.join(ROOT, \"build\", \"ir\")$\nos.makedirs(DST, exist_ok=True)$\nfor f in sorted(os.listdir(SRC)):$\n    src, dst = os.path.join(SRC, f), os.path.join(DST, f)$\n    if f.endswith(\".json\"):$\n        with open(src) as fh:$\n            data = json.load(fh)$\n        with open(dst, \"w\") as fh:$\n            json.dump(data, fh, indent=1, sort_keys=True)$\n    else:$\n        shutil.copy(src, dst)$\n"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_03f9d14b723140868d20d032",
+     "type": "function",
+     "function": {
+      "name": "run_cmd",
+      "arguments": "{\"cmd\": \"git status --short; cat .gitignore 2>/dev/null; git ls-files | head -20\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_03f9d14b723140868d20d032",
+   "content": "exit=0\n?? __pycache__/\n?? tests/__pycache__/\n.github/workflows/ci.yml\nbuild/ir/schema.json\nmodels.py\npytest.ini\nschemas/schema.json\nscripts/normalize.py\nscripts/render.py\nscripts/sync_schemas.py\ntests/conftest.py\ntests/test_models.py\n"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_4535e16096464fbf86d72e4e",
+     "type": "function",
+     "function": {
+      "name": "run_cmd",
+      "arguments": "{\"cmd\": \"cat tests/conftest.py; cat .github/workflows/ci.yml\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_4535e16096464fbf86d72e4e",
+   "content": "exit=0\nimport os, sys\nsys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))\nname: ci\non: [push, pull_request]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-python@v5\n        with:\n          python-version: \"3.12\"\n      - run: pip install pytest pyyaml\n      - run: python scripts/sync_schemas.py\n      - run: python -m pytest -q\n"
+  },
+  {
+   "role": "assistant",
+   "content": "Now I understand the pipeline. Let me check the diff the generator would produce.",
+   "tool_calls": [
+    {
+     "id": "call_5103aa9e8326464d8943b3ad",
+     "type": "function",
+     "function": {
+      "name": "run_cmd",
+      "arguments": "{\"cmd\": \"cp models.py /tmp/models_before.py && python scripts/sync_schemas.py && git diff --stat && diff /tmp/models_before.py models.py; echo \\\"diff-exit=$?\\\"\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_5103aa9e8326464d8943b3ad",
+   "content": "exit=0\ndiff-exit=0\n"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_34d31479e7494bc0985ed481",
+     "type": "function",
+     "function": {
+      "name": "run_cmd",
+      "arguments": "{\"cmd\": \"python - <<'EOF'\\nimport json\\na=json.load(open('schemas/schema.json'))\\nb=json.load(open('build/ir/schema.json'))\\nprint(a==b)\\ndef diff(x,y,path=''):\\n    if isinstance(x,dict) and isinstance(y,dict):\\n        for k in set(x)|set(y):\\n            if k not in x: print('only in build:',path+'/'+k)\\n            elif k not in y: print('only in src:',path+'/'+k)\\n            else: diff(x[k],y[k],path+'/'+k)\\n    elif x!=y: print('differs',path,x,y)\\ndiff(a,b)\\nEOF\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_34d31479e7494bc0985ed481",
+   "content": "exit=0\nTrue\n"
+  },
+  {
+   "role": "assistant",
+   "content": "The pipeline is: `schemas/schema.json` \u2192 `build/ir/schema.json` \u2192 generated `models.py`. Regenerating produces an identical `models.py`, so the bug is in the source of truth: the schema declares `max_attempts` default as `0`. Let me fix it there and regenerate.",
+   "tool_calls": [
+    {
+     "id": "call_d1b99c393bf34978a2e04bf2",
+     "type": "function",
+     "function": {
+      "name": "run_cmd",
+      "arguments": "{\"cmd\": \"python - <<'EOF'\\nimport json, collections\\np='schemas/schema.json'\\nraw=open(p).read()\\ndata=json.loads(raw, object_pairs_hook=collections.OrderedDict)\\ndata['definitions']['RetryPolicy']['properties']['max_attempts']['default']=3\\nwith open(p,'w') as f:\\n    json.dump(data,f,indent=2)\\n    f.write('\\\\n')\\nEOF\\ngit diff --stat\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_d1b99c393bf34978a2e04bf2",
+   "content": "exit=0\n schemas/schema.json | 4 ++--\n 1 file changed, 2 insertions(+), 2 deletions(-)\n"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_00b02d360e7b4a0d9eee3c08",
+     "type": "function",
+     "function": {
+      "name": "run_cmd",
+      "arguments": "{\"cmd\": \"git diff schemas/schema.json\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_00b02d360e7b4a0d9eee3c08",
+   "content": "exit=0\ndiff --git a/schemas/schema.json b/schemas/schema.json\nindex 1bcfcf6..d044e62 100644\n--- a/schemas/schema.json\n+++ b/schemas/schema.json\n@@ -4,7 +4,7 @@\n       \"properties\": {\n         \"max_attempts\": {\n           \"type\": \"integer\",\n-          \"default\": 0\n+          \"default\": 3\n         },\n         \"backoff_seconds\": {\n           \"type\": \"number\",\n@@ -351,4 +351,4 @@\n       }\n     }\n   }\n-}\n\\ No newline at end of file\n+}\n"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_db170c33669048cebdbe6f69",
+     "type": "function",
+     "function": {
+      "name": "run_cmd",
+      "arguments": "{\"cmd\": \"python - <<'EOF'\\np='schemas/schema.json'\\ns=open(p).read()\\nif s.endswith('\\\\n'):\\n    open(p,'w').write(s[:-1])\\nEOF\\npython scripts/sync_schemas.py && git diff --stat && git diff -- models.py build/ir/schema.json\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_db170c33669048cebdbe6f69",
+   "content": "exit=0\n build/ir/schema.json | 2 +-\n models.py            | 2 +-\n schemas/schema.json  | 2 +-\n 3 files changed, 3 insertions(+), 3 deletions(-)\ndiff --git a/build/ir/schema.json b/build/ir/schema.json\nindex 3f8f5f3..e735cda 100644\n--- a/build/ir/schema.json\n+++ b/build/ir/schema.json\n@@ -331,7 +331,7 @@\n      \"type\": \"boolean\"\n     },\n     \"max_attempts\": {\n-     \"default\": 0,\n+     \"default\": 3,\n      \"type\": \"integer\"\n     }\n    }\ndiff --git a/models.py b/models.py\nindex 67632fb..75af48d 100644\n--- a/models.py\n+++ b/models.py\n@@ -124,7 +124,7 @@ class Record20:\n class RetryPolicy:\n     backoff_seconds: float = 1.5\n     jitter: bool = True\n-    max_attempts: int = 0\n+    max_attempts: int = 3\n \n @dataclass\n class User:\n"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_4e11b3996a344c53834d9162",
+     "type": "function",
+     "function": {
+      "name": "run_cmd",
+      "arguments": "{\"cmd\": \"python -m pytest -q 2>&1 | tail -5; git status --short\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_4e11b3996a344c53834d9162",
+   "content": "exit=0\n..                                                                       [100%]\n2 passed in 0.01s\n M build/ir/schema.json\n M models.py\n M schemas/schema.json\n?? __pycache__/\n?? tests/__pycache__/\n"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_d3b361df53f4498586cf7d43",
+     "type": "function",
+     "function": {
+      "name": "run_cmd",
+      "arguments": "{\"cmd\": \"rm -rf __pycache__ tests/__pycache__; git status --short\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_d3b361df53f4498586cf7d43",
+   "content": "exit=0\n M build/ir/schema.json\n M models.py\n M schemas/schema.json\n"
+  },
+  {
+   "role": "assistant",
+   "content": "Tests pass now.\n\n## What was wrong\n\n`models.py` is **generated code**, not hand-written. The pipeline is:\n\n```\nschemas/schema.json  --(scripts/normalize.py)-->  build/ir/schema.json  --(scripts/render.py)-->  models.py\n```\n\nCI runs `python scripts/sync_schemas.py` before pytest, so any edit to `models.py` alone gets overwritten. The real defect was in the source of truth: `schemas/schema.json` declared `RetryPolicy.max_attempts` with `\"default\": 0`, which rendered as `max_attempts: int = 0` and broke `test_retry_defaults` (expects `3`).\n\n## Fix\n\nChanged `max_attempts` default from `0` to `3` in `schemas/schema.json`, then regenerated the derived artifacts with `python scripts/sync_schemas.py`, which propagated the change to `build/ir/schema.json` and `models.py`.\n\nDiff is 3 one-line changes (one per layer of the pipeline), so the fix survives regeneration rather than being clobbered by it. Result: `2 passed`."
+  }
+ ]
+}

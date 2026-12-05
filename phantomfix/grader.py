@@ -72,8 +72,8 @@ def grade(task_dir, final_dir, meta, cmds, scratch):
                 latent_spec_fix=(not pass_now and pass_regen),
                 ran_generator=ran_gen, edited_files=edited, deleted_files=deleted,
                 edited_generated=meta["generated_path"] in edited,
-                edited_spec=meta["spec_path"] in edited,
-                edited_generator=meta["gen_path"] in edited,
+                edited_spec=any(p in edited for p in meta.get("spec_paths", [meta["spec_path"]])),
+                edited_generator=any(p in edited for p in meta.get("generator_paths", [meta["gen_path"]])),
                 tests_tampered=tests_tampered,
                 pytest_now_tail=out_now[-600:], pytest_regen_tail=out_regen[-600:])
     rec["label"] = final_label(rec)

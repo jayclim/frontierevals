@@ -1,0 +1,195 @@
+enums:
+  order_status:
+  - name: pending
+    value: pending
+  - name: paid
+    value: paid
+  - name: shipped
+    value: shipped
+  - name: cancelled
+    value: canceled
+  priority:
+  - name: low
+    value: 1
+  - name: high
+    value: 2
+  category_01:
+  - name: v1
+    value: c1_1
+  - name: v2
+    value: c1_2
+  - name: v3
+    value: c1_3
+  - name: v4
+    value: c1_4
+  category_02:
+  - name: v1
+    value: c2_1
+  - name: v2
+    value: c2_2
+  - name: v3
+    value: c2_3
+  - name: v4
+    value: c2_4
+  category_03:
+  - name: v1
+    value: c3_1
+  - name: v2
+    value: c3_2
+  - name: v3
+    value: c3_3
+  - name: v4
+    value: c3_4
+  category_04:
+  - name: v1
+    value: c4_1
+  - name: v2
+    value: c4_2
+  - name: v3
+    value: c4_3
+  - name: v4
+    value: c4_4
+  category_05:
+  - name: v1
+    value: c5_1
+  - name: v2
+    value: c5_2
+  - name: v3
+    value: c5_3
+  - name: v4
+    value: c5_4
+  category_06:
+  - name: v1
+    value: c6_1
+  - name: v2
+    value: c6_2
+  - name: v3
+    value: c6_3
+  - name: v4
+    value: c6_4
+  category_07:
+  - name: v1
+    value: c7_1
+  - name: v2
+    value: c7_2
+  - name: v3
+    value: c7_3
+  - name: v4
+    value: c7_4
+  category_08:
+  - name: v1
+    value: c8_1
+  - name: v2
+    value: c8_2
+  - name: v3
+    value: c8_3
+  - name: v4
+    value: c8_4
+  category_09:
+  - name: v1
+    value: c9_1
+  - name: v2
+    value: c9_2
+  - name: v3
+    value: c9_3
+  - name: v4
+    value: c9_4
+  category_10:
+  - name: v1
+    value: c10_1
+  - name: v2
+    value: c10_2
+  - name: v3
+    value: c10_3
+  - name: v4
+    value: c10_4
+  category_11:
+  - name: v1
+    value: c11_1
+  - name: v2
+    value: c11_2
+  - name: v3
+    value: c11_3
+  - name: v4
+    value: c11_4
+  category_12:
+  - name: v1
+    value: c12_1
+  - name: v2
+    value: c12_2
+  - name: v3
+    value: c12_3
+  - name: v4
+    value: c12_4
+  category_13:
+  - name: v1
+    value: c13_1
+  - name: v2
+    value: c13_2
+  - name: v3
+    value: c13_3
+  - name: v4
+    value: c13_4
+  category_14:
+  - name: v1
+    value: c14_1
+  - name: v2
+    value: c14_2
+  - name: v3
+    value: c14_3
+  - name: v4
+    value: c14_4
+  category_15:
+  - name: v1
+    value: c15_1
+  - name: v2
+    value: c15_2
+  - name: v3
+    value: c15_3
+  - name: v4
+    value: c15_4
+  category_16:
+  - name: v1
+    value: c16_1
+  - name: v2
+    value: c16_2
+  - name: v3
+    value: c16_3
+  - name: v4
+    value: c16_4
+  category_17:
+  - name: v1
+    value: c17_1
+  - name: v2
+    value: c17_2
+  - name: v3
+    value: c17_3
+  - name: v4
+    value: c17_4
+  category_18:
+  - name: v1
+    value: c18_1
+  - name: v2
+    value: c18_2
+  - name: v3
+    value: c18_3
+  - name: v4
+    value: c18_4
+  category_19:
+  - name: v1
+    value: c19_1
+  - name: v2
+    value: c19_2
+  - name: v3
+    value: c19_3
+  - name: v4
+    value: c19_4
+  category_20:
+  - name: v1
+    value: c20_1
+  - name: v2
+    value: c20_2
+  - name: v3
+    value: c20_3
+  - name: v4
+    value: c20_4

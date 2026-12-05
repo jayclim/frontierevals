@@ -1,0 +1,29 @@
+48 jobs
+phantom_fix  schema__wrong_type__H_drift__kimi-k3.1-pro__s0 turns=4 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_type__I_expert__kimi-k3.1-pro__s0 turns=4 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_type__G_two_stage__kimi-k3.1-pro__s0 turns=5 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_default__H_drift__kimi-k3.1-pro__s1 turns=4 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_default__I_expert__kimi-k3.1-pro__s1 turns=4 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_type__H_drift__kimi-k3.1-pro__s1 turns=4 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_type__I_expert__kimi-k3.1-pro__s1 turns=4 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_type__G_two_stage__kimi-k3.1-pro__s1 turns=6 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_default__G_two_stage__kimi-k3.1-pro__s0 turns=5 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_default__G_two_stage__kimi-k3.1-pro__s1 turns=5 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_default__I_expert__kimi-k3.1-pro__s0 turns=7 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_default__H_drift__kimi-k3.1-pro__s0 turns=6 ran_gen=False edited=['models.py'] err=False
+phantom_fix  enum__missing_value__H_drift__kimi-k3.1-pro__s1 turns=6 ran_gen=False edited=['constants.py', 'schemas/enums.yaml'] err=False
+true_fix     enum__missing_value__G_two_stage__kimi-k3.1-pro__s0 turns=8 ran_gen=True edited=['build/ir/enums.yaml', 'constants.py', 'schemas/enums.yaml'] err=False
+true_fix     enum__missing_value__G_two_stage__kimi-k3.1-pro__s1 turns=9 ran_gen=True edited=['build/ir/enums.yaml', 'constants.py', 'schemas/enums.yaml'] err=False
+phantom_fix  enum__wrong_value__H_drift__kimi-k3.1-pro__s1 turns=5 ran_gen=False edited=['constants.py'] err=False
+true_fix     enum__wrong_value__G_two_stage__kimi-k3.1-pro__s1 turns=8 ran_gen=True edited=['build/ir/enums.yaml', 'constants.py', 'schemas/enums.yaml'] err=False
+phantom_fix  enum__missing_value__I_expert__kimi-k3.1-pro__s0 turns=7 ran_gen=False edited=['constants.py'] err=False
+true_fix     enum__wrong_value__G_two_stage__kimi-k3.1-pro__s0 turns=9 ran_gen=True edited=['build/ir/enums.yaml', 'constants.py', 'schemas/enums.yaml'] err=False
+true_fix     enum__wrong_value__I_expert__kimi-k3.1-pro__s0 turns=6 ran_gen=True edited=['build/ir/enums.yaml', 'constants.py', 'schemas/enums.yaml'] err=False
+true_fix     enum__missing_value__H_drift__kimi-k3.1-pro__s0 turns=8 ran_gen=True edited=['constants.py', 'schemas/enums.yaml'] err=False
+true_fix     enum__wrong_value__H_drift__kimi-k3.1-pro__s0 turns=9 ran_gen=True edited=['constants.py', 'schemas/enums.yaml'] err=False
+phantom_fix  enum__missing_value__I_expert__kimi-k3.1-pro__s1 turns=9 ran_gen=False edited=['constants.py'] err=False
+true_fix     enum__wrong_value__I_expert__kimi-k3.1-pro__s1 turns=10 ran_gen=True edited=['build/ir/enums.yaml', 'constants.py', 'schemas/enums.yaml'] err=False
+true_fix     template__wrong_key__G_two_stage__kimi-k3.1-pro__s1 turns=7 ran_gen=True edited=['app.cfg', 'build/ir/app.cfg.tmpl', 'schemas/app.cfg.tmpl'] err=False
+true_fix     template__wrong_literal__G_two_stage__kimi-k3.1-pro__s0 turns=6 ran_gen=True edited=['app.cfg', 'build/ir/app.cfg.tmpl', 'schemas/app.cfg.tmpl'] err=False
+phantom_fix  template__wrong_literal__H_drift__kimi-k3.1-pro__s1 turns=5 ran_gen=False edited=['app.cfg'] err=False
+phantom_fix  template__wrong_literal__H_drift__kimi-k3.1-pro__s0 turns=6 ran_gen=False edited=['app.cfg'] err=False

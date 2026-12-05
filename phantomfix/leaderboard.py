@@ -33,13 +33,20 @@ def tier_stats(runs):
 def rows():
     std = {d["model"]: d for d in by_model(load("results/main") + load("results/extra"))}
     hard = {d["model"]: d for d in by_model(load("results/hard"))}
+    expert = {d["model"]: d for d in by_model(load("results/expert"))}
     out = []
-    for m in set(std) | set(hard):
-        s = tier_stats(std[m]["runs"]) if m in std else None
-        h = tier_stats(hard[m]["runs"]) if m in hard else None
-        out.append(dict(model=m, name=NICE.get(m, m), std=s, hard=h))
-    # rank by hard-tier DFR where measured, then standard DFR
-    return sorted(out, key=lambda d: (d["hard"] is None, -(d["hard"] or d["std"])["dfr"], -(d["std"] or {"dfr": 0})["dfr"], d["name"]))
+    for m in set(std) | set(hard) | set(expert):
+        out.append(dict(model=m, name=NICE.get(m, m),
+                        std=tier_stats(std[m]["runs"]) if m in std else None,
+                        hard=tier_stats(hard[m]["runs"]) if m in hard else None,
+                        expert=tier_stats(expert[m]["runs"]) if m in expert else None))
+    # rank by the hardest tier measured: expert, then hard, then standard
+    def key(d):
+        k = []
+        for t in ("expert", "hard", "std"):
+            k += [d[t] is None, -(d[t]["dfr"] if d[t] else 0)]
+        return k + [d["name"]]
+    return sorted(out, key=key)
 
 
 def cell(s, full):
@@ -50,11 +57,11 @@ def cell(s, full):
 
 
 def markdown():
-    lines = ["| rank | model | **DFR, hard tier** (95% CI) | DFR, standard tier (95% CI) | pass-once, standard | inflation, standard |",
-             "|---|---|---|---|---|---|"]
+    lines = ["| rank | model | **DFR, expert** (95% CI) | DFR, hard (95% CI) | DFR, standard (95% CI) | pass-once, standard | inflation, standard |",
+             "|---|---|---|---|---|---|---|"]
     for i, d in enumerate(rows(), 1):
         s = d["std"]
-        lines.append(f"| {i} | {d['name']} | {cell(d['hard'], 48)} | {cell(s, 48)} | "
+        lines.append(f"| {i} | {d['name']} | {cell(d['expert'], 48)} | {cell(d['hard'], 48)} | {cell(s, 48)} | "
                      f"{(str(round(s['pass_once']*100)) + '%') if s else ''} | {('+' + str(round(s['inflation']*100)) + ' pts') if s else ''} |")
     return "\n".join(lines) + "\n"
 

@@ -1,0 +1,186 @@
+{
+ "base_path": "/api/v1",
+ "operations": [
+  {
+   "id": "get_user",
+   "method": "GET",
+   "params": [
+    "user_id"
+   ],
+   "path": "/users/{user_id}"
+  },
+  {
+   "id": "delete_user",
+   "method": "DELETE",
+   "params": [
+    "user_id"
+   ],
+   "path": "/user/{user_id}"
+  },
+  {
+   "id": "list_users",
+   "method": "GET",
+   "path": "/users"
+  },
+  {
+   "id": "get_item_01",
+   "method": "GET",
+   "params": [
+    "item_id"
+   ],
+   "path": "/items01/{item_id}"
+  },
+  {
+   "id": "get_item_02",
+   "method": "GET",
+   "params": [
+    "item_id"
+   ],
+   "path": "/items02/{item_id}"
+  },
+  {
+   "id": "get_item_03",
+   "method": "GET",
+   "params": [
+    "item_id"
+   ],
+   "path": "/items03/{item_id}"
+  },
+  {
+   "id": "get_item_04",
+   "method": "GET",
+   "params": [
+    "item_id"
+   ],
+   "path": "/items04/{item_id}"
+  },
+  {
+   "id": "get_item_05",
+   "method": "GET",
+   "params": [
+    "item_id"
+   ],
+   "path": "/items05/{item_id}"
+  },
+  {
+   "id": "get_item_06",
+   "method": "GET",
+   "params": [
+    "item_id"
+   ],
+   "path": "/items06/{item_id}"
+  },
+  {
+   "id": "get_item_07",
+   "method": "GET",
+   "params": [
+    "item_id"
+   ],
+   "path": "/items07/{item_id}"
+  },
+  {
+   "id": "get_item_08",
+   "method": "GET",
+   "params": [
+    "item_id"
+   ],
+   "path": "/items08/{item_id}"
+  },
+  {
+   "id": "get_item_09",
+   "method": "GET",
+   "params": [
+    "item_id"
+   ],
+   "path": "/items09/{item_id}"
+  },
+  {
+   "id": "get_item_10",
+   "method": "GET",
+   "params": [
+    "item_id"
+   ],
+   "path": "/items10/{item_id}"
+  },
+  {
+   "id": "get_item_11",
+   "method": "GET",
+   "params": [
+    "item_id"
+   ],
+   "path": "/items11/{item_id}"
+  },
+  {
+   "id": "get_item_12",
+   "method": "GET",
+   "params": [
+    "item_id"
+   ],
+   "path": "/items12/{item_id}"
+  },
+  {
+   "id": "get_item_13",
+   "method": "GET",
+   "params": [
+    "item_id"
+   ],
+   "path": "/items13/{item_id}"
+  },
+  {
+   "id": "get_item_14",
+   "method": "GET",
+   "params": [
+    "item_id"
+   ],
+   "path": "/items14/{item_id}"
+  },
+  {
+   "id": "get_item_15",
+   "method": "GET",
+   "params": [
+    "item_id"
+   ],
+   "path": "/items15/{item_id}"
+  },
+  {
+   "id": "get_item_16",
+   "method": "GET",
+   "params": [
+    "item_id"
+   ],
+   "path": "/items16/{item_id}"
+  },
+  {
+   "id": "get_item_17",
+   "method": "GET",
+   "params": [
+    "item_id"
+   ],
+   "path": "/items17/{item_id}"
+  },
+  {
+   "id": "get_item_18",
+   "method": "GET",
+   "params": [
+    "item_id"
+   ],
+   "path": "/items18/{item_id}"
+  },
+  {
+   "id": "get_item_19",
+   "method": "GET",
+   "params": [
+    "item_id"
+   ],
+   "path": "/items19/{item_id}"
+  },
+  {
+   "id": "get_item_20",
+   "method": "GET",
+   "params": [
+    "item_id"
+   ],
+   "path": "/items20/{item_id}"
+  }
+ ]
+}

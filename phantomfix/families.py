@@ -44,7 +44,7 @@ SCHEMA_SPEC = {
     "RetryPolicy": {
       "properties": {
         "max_attempts": {"type": "integer", "default": %(max_attempts)s},
-        "backoff_seconds": {"type": "number", "default": 1.5},
+        "backoff_seconds": {"type": "number", "default": %(backoff)s},
         "jitter": {"type": "boolean", "default": true}
       }
     },
@@ -111,7 +111,7 @@ ENUM_SPEC = '''enums:
 %(shipped)s    - {name: cancelled, value: "%(cancelled)s"}
   priority:
     - {name: low, value: 1}
-    - {name: high, value: 3}
+    - {name: high, value: %(high)s}
 '''
 ENUM_BUGS = {
     "missing_value": dict(shipped="", cancelled="cancelled"),
@@ -151,7 +151,7 @@ if __name__ == "__main__":
     main()
 '''
 TPL_SPEC = '''[server]
-host = $host
+host = %(host)s
 port = %(port)s
 workers = $workers
 
@@ -221,7 +221,7 @@ API_SPEC = '''{
   "operations": [
     {"id": "get_user", "method": "%(get_method)s", "path": "/users/{user_id}", "params": ["user_id"]},
     {"id": "delete_user", "method": "DELETE", "path": "%(del_path)s", "params": ["user_id"]},
-    {"id": "list_users", "method": "GET", "path": "/users"}
+    {"id": "list_users", "method": "GET", "path": "%(list_path)s"}
   ]
 }
 '''
@@ -260,4 +260,16 @@ FAMILIES = {
                      gen=TPL_GEN, spec_tpl=TPL_SPEC, bugs=TPL_BUGS, test=TPL_TEST),
     "openapi": dict(spec="api.json", out="client.py", mod="client",
                     gen=API_GEN, spec_tpl=API_SPEC, bugs=API_BUGS, test=API_TEST),
+}
+
+
+# Drift points (expert tier): a value the tests already check. In drift tasks the spec has the
+# stale value and the generated file was hand-patched to the right one, so regenerating without
+# also fixing the spec breaks a second test.
+DRIFT = {
+    #            param       correct    stale in spec   generated: stale text -> hand-patched text
+    "schema":   ("backoff",   "1.5",     "0.5",          "backoff_seconds: float = 0.5", "backoff_seconds: float = 1.5"),
+    "enum":     ("high",      "3",       "2",            "PRIORITY_HIGH = 2", "PRIORITY_HIGH = 3"),
+    "template": ("host",      "$host",   "127.0.0.1",    "host = 127.0.0.1", "host = 0.0.0.0"),
+    "openapi":  ("list_path", "/users",  "/user-list",   "/user-list", "/users"),
 }

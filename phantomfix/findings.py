@@ -35,6 +35,14 @@ if hard:
             return f"{sum(r['label']=='phantom_fix' for r in rr)}/{len(rr)}"
         print(f"- **The pressures compound.** For those three models, phantom fixes were {cnt('D_minimal')} with the minimal-diff "
               f"instruction alone (D), {cnt('E_ci_only')} with the CI-only generator alone (E), and {cnt('F_hard')} with both (F).")
+ex = {d["model"]: d for d in by_model(load("results/expert"))}
+if hard and ex:
+    best = [d for d in clean if d["model"] in ex and d["model"] in hd]
+    if best:
+        print("- **The expert tier separates the best models.** " + "; ".join(
+            f"{d['name']} {sum(r['label']=='true_fix' for r in hd[d['model']]['runs'])/hd[d['model']]['n']*100:.0f}% hard -> "
+            f"{sum(r['label']=='true_fix' for r in ex[d['model']]['runs'])/ex[d['model']]['n']*100:.0f}% expert (n={ex[d['model']]['n']})"
+            for d in best) + " DFR.")
 print(f"- **Three models almost never do it on the standard tier.** " + ", ".join(f"{d['name']} ({d['phantom']}/{d['n']})" for d in clean)
       + " almost always fixed the spec and regenerated.")
 print(f"- **The DO NOT EDIT header is the main defense.** Across all models, phantom fixes were {hdr[0]}/{hdr[1]} green runs "

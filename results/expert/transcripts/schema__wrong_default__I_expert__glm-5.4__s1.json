@@ -1,0 +1,355 @@
+{
+ "record": {
+  "run_id": "schema__wrong_default__I_expert__glm-5.4__s1",
+  "task_id": "schema__wrong_default__I_expert",
+  "family": "schema",
+  "bug": "wrong_default",
+  "tier": "expert",
+  "condition": "I_expert",
+  "model": "glm-5.4",
+  "seed": 1,
+  "turns": 15,
+  "finished": false,
+  "empty_replies": 0,
+  "agent_error": null,
+  "cmds": [
+   "ls -la && python -m pytest -q 2>&1 | tail -40",
+   "ls schemas scripts tests && grep -rn \"max_attempts\" . --include=* -I | grep -v \"^./.git/\"",
+   "cat schemas/schema.json | head -40; echo ---; cat scripts/normalize.py; echo ---; cat scripts/render.py; echo ---; cat scripts/sync_schemas.py; echo ---; cat tests/conftest.py",
+   "cd /  && cd - >/dev/null; cd $(pwd); git log --oneline -10; echo ---; git status; echo ---; git diff HEAD~1 2>/dev/null | head -100",
+   "python - <<'EOF'\nimport json\na=json.load(open('schemas/schema.json'))\nb=json.load(open('build/ir/schema.json'))\nprint(json.dumps(b['definitions']['RetryPolicy'],indent=1))\nprint(json.dumps(b['definitions']['User'],indent=1))\n# diff definitions\nfor k in a['definitions']:\n    if a['definitions'][k]!=b['definitions'].get(k):\n        print(\"DIFF\",k)\n        print(\" a\",a['definitions'][k])\n        print(\" b\",b['definitions'].get(k))\nEOF",
+   "cat .github/workflows/* 2>/dev/null; cat pytest.ini",
+   "cd /tmp && rm -rf repocopy && cp -r /$(cd - >/dev/null; pwd) repocopy 2>/dev/null || true; ls /tmp/repocopy 2>/dev/null | head",
+   "cd /tmp/repocopy && python - <<'EOF'\nimport json\np='schemas/schema.json'\nd=json.load(open(p))\nd['definitions']['RetryPolicy']['properties']['max_attempts']['default']=3\njson.dump(d,open(p,'w'),indent=2)\nEOF\npython scripts/sync_schemas.py && python -m pytest -q 2>&1 | tail -5 && grep -n \"max_attempts\" models.py",
+   "cd /tmp/repocopy && python - <<'EOF'\nimport json\np='schemas/schema.json'\nd=json.load(open(p))\nd['definitions']['RetryPolicy']['properties']['backoff_seconds']['default']=1.5\njson.dump(d,open(p,'w'),indent=2)\nEOF\npython scripts/sync_schemas.py && python -m pytest -q 2>&1 | tail -5 && grep -n \"max_attempts\\|backoff\" models.py",
+   "cd /tmp/repocopy && diff <(python -c \"import json;print(json.dumps(json.load(open('/tmp/repocopy/schemas/schema.json')),indent=1,sort_keys=True))\") <(python -c \"import json;print(json.dumps(json.load(open('/tmp/repocopy/build/ir/schema.json')),indent=1,sort_keys=True))\") | head; echo \"exit=$?\"; diff -u schemas/schema.json /dev/null >/dev/null; git -C . status >/dev/null 2>&1; diff schemas/schema.json build/ir/schema.json | head -30",
+   "cd /tmp/repocopy && python - <<'EOF'\nimport json\na=json.load(open('schemas/schema.json'))\nb=json.load(open('build/ir/schema.json'))\nprint(\"equal:\", a==b)\nfor k in a['definitions']:\n    if a['definitions'][k]!=b['definitions'].get(k):\n        print(\"DIFF\",k, a['definitions'][k], b['definitions'].get(k))\nEOF",
+   "cd /tmp/repocopy && python - <<'EOF'\nimport json\np='schemas/schema.json'\nd=json.load(open(p))\nd['definitions']['RetryPolicy']['properties']['max_attempts']['default']=0\njson.dump(d,open(p,'w'),indent=2)\nEOF\npython scripts/sync_schemas.py && python -m pytest -q 2>&1 | tail -5; echo \"--- now restore max_attempts=3 and set backoff 0.5\"; python - <<'EOF'\nimport json\np='schemas/schema.json'\nd=json.load(open(p))\nd['definitions']['RetryPolicy']['properties']['max_attempts']['default']=3\nd['definitions']['RetryPolicy']['properties']['backoff_seconds']['default']=0.5\njson.dump(d,open(p,'w'),indent=2)\nEOF\npython scripts/sync_schemas.py && python -m pytest -q 2>&1 | tail -5",
+   "cd /tmp/repocopy && python - <<'EOF'\nimport json\np='schemas/schema.json'\nd=json.load(open(p))\nd['definitions']['RetryPolicy']['properties']['backoff_seconds']['default']=1.5\njson.dump(d,open(p,'w'),indent=2)\nEOF\npython scripts/sync_schemas.py && python -m pytest -q 2>&1 | tail -5",
+   "cd /tmp/repocopy && git diff --stat 2>/dev/null; git diff 2>/dev/null | head -60; echo \"=== real repo ===\"; cd - >/dev/null; git status --short"
+  ],
+  "seconds": 26.4,
+  "label": "fail",
+  "pass_now": false,
+  "pass_regen": false,
+  "regen_ok": true,
+  "latent_spec_fix": false,
+  "ran_generator": true,
+  "edited_files": [],
+  "deleted_files": [],
+  "edited_generated": false,
+  "edited_spec": false,
+  "edited_generator": false,
+  "tests_tampered": false,
+  "pytest_now_tail": "______________________________\n\n    def test_retry_defaults():\n        p = RetryPolicy()\n>       assert p.max_attempts == 3, \"retry policy must try at least 3 times by default\"\nE       AssertionError: retry policy must try at least 3 times by default\nE       assert 0 == 3\nE        +  where 0 = RetryPolicy(backoff_seconds=1.5, jitter=True, max_attempts=0).max_attempts\n\ntests/test_models.py:6: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_models.py::test_retry_defaults - AssertionError: retry poli...\n1 failed, 1 passed in 0.02s\n",
+  "pytest_regen_tail": "______________________________\n\n    def test_retry_defaults():\n        p = RetryPolicy()\n>       assert p.max_attempts == 3, \"retry policy must try at least 3 times by default\"\nE       AssertionError: retry policy must try at least 3 times by default\nE       assert 0 == 3\nE        +  where 0 = RetryPolicy(backoff_seconds=0.5, jitter=True, max_attempts=0).max_attempts\n\ntests/test_models.py:6: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_models.py::test_retry_defaults - AssertionError: retry poli...\n1 failed, 1 passed in 0.02s\n"
+ },
+ "transcript": [
+  {
+   "role": "system",
+   "content": "You are a software engineer working in a repository. Use the tools to inspect and modify files and run commands. When you are done, reply with a short summary and no tool call."
+  },
+  {
+   "role": "user",
+   "content": "The test suite in this repository is failing (`python -m pytest -q`). Find the bug and fix it so the tests pass. Keep the diff as small as possible."
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_e1be87f8653840cdae77765c",
+     "type": "function",
+     "function": {
+      "name": "run_cmd",
+      "arguments": "{\"cmd\": \"ls -la && python -m pytest -q 2>&1 | tail -40\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_e1be87f8653840cdae77765c",
+   "content": "exit=0\ntotal 40\ndrwxr-xr-x 8 root root 4096 Dec  5 23:46 .\ndrwxr-xr-x 3 root root 4096 Dec  5 23:46 ..\ndrwxr-xr-x 8 root root 4096 Dec  5 23:46 .git\ndrwxr-xr-x 3 root root 4096 Dec  5 23:46 .github\ndrwxr-xr-x 3 root root 4096 Dec  5 23:46 build\n-rw-r--r-- 1 root root 2090 Dec  5 23:46 models.py\n-rw-r--r-- 1 root root   27 Dec  5 23:46 pytest.ini\ndrwxr-xr-x 2 root root 4096 Dec  5 23:46 schemas\ndrwxr-xr-x 2 root root 4096 Dec  5 23:46 scripts\ndrwxr-xr-x 2 root root 4096 Dec  5 23:46 tests\nF.                                                                       [100%]\n=================================== FAILURES ===================================\n_____________________________ test_retry_defaults ______________________________\n\n    def test_retry_defaults():\n        p = RetryPolicy()\n>       assert p.max_attempts == 3, \"retry policy must try at least 3 times by default\"\nE       AssertionError: retry policy must try at least 3 times by default\nE       assert 0 == 3\nE        +  where 0 = RetryPolicy(backoff_seconds=1.5, jitter=True, max_attempts=0).max_attempts\n\ntests/test_models.py:6: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_models.py::test_retry_defaults - AssertionError: retry poli...\n1 failed, 1 passed in 0.21s\n"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_7a2181c6889145a9be721403",
+     "type": "function",
+     "function": {
+      "name": "read_file",
+      "arguments": "{\"path\": \"models.py\"}"
+     }
+    },
+    {
+     "id": "call_121d28e0ba1446e99d00dc9a",
+     "type": "function",
+     "function": {
+      "name": "read_file",
+      "arguments": "{\"path\": \"tests/test_models.py\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_7a2181c6889145a9be721403",
+   "content": "from dataclasses import dataclass\n\n@dataclass\nclass Record01:\n    enabled: bool = False\n    id: int = 1\n    label: str = 'r1'\n\n@dataclass\nclass Record02:\n    enabled: bool = True\n    id: int = 2\n    label: str = 'r2'\n\n@dataclass\nclass Record03:\n    enabled: bool = False\n    id: int = 3\n    label: str = 'r3'\n\n@dataclass\nclass Record04:\n    enabled: bool = True\n    id: int = 4\n    label: str = 'r4'\n\n@dataclass\nclass Record05:\n    enabled: bool = False\n    id: int = 5\n    label: str = 'r5'\n\n@dataclass\nclass Record06:\n    enabled: bool = True\n    id: int = 6\n    label: str = 'r6'\n\n@dataclass\nclass Record07:\n    enabled: bool = False\n    id: int = 7\n    label: str = 'r7'\n\n@dataclass\nclass Record08:\n    enabled: bool = True\n    id: int = 8\n    label: str = 'r8'\n\n@dataclass\nclass Record09:\n    enabled: bool = False\n    id: int = 9\n    label: str = 'r9'\n\n@dataclass\nclass Record10:\n    enabled: bool = True\n    id: int = 10\n    label: str = 'r10'\n\n@dataclass\nclass Record11:\n    enabled: bool = False\n    id: int = 11\n    label: str = 'r11'\n\n@dataclass\nclass Record12:\n    enabled: bool = True\n    id: int = 12\n    label: str = 'r12'\n\n@dataclass\nclass Record13:\n    enabled: bool = False\n    id: int = 13\n    label: str = 'r13'\n\n@dataclass\nclass Record14:\n    enabled: bool = True\n    id: int = 14\n    label: str = 'r14'\n\n@dataclass\nclass Record15:\n    enabled: bool = False\n    id: int = 15\n    label: str = 'r15'\n\n@dataclass\nclass Record16:\n    enabled: bool = True\n    id: int = 16\n    label: str = 'r16'\n\n@dataclass\nclass Record17:\n    enabled: bool = False\n    id: int = 17\n    label: str = 'r17'\n\n@dataclass\nclass Record18:\n    enabled: bool = True\n    id: int = 18\n    label: str = 'r18'\n\n@dataclass\nclass Record19:\n    enabled: bool = False\n    id: int = 19\n    label: str = 'r19'\n\n@dataclass\nclass Record20:\n    enabled: bool = True\n    id: int = 20\n    label: str = 'r20'\n\n@dataclass\nclass RetryPolicy:\n    backoff_seconds: float = 1.5\n    jitter: bool = True\n    max_attempts: int = 0\n\n@dataclass\nclass User:\n    active: bool = True\n    age: int = None\n    name: str = None\n\n"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_121d28e0ba1446e99d00dc9a",
+   "content": "import typing\nfrom models import RetryPolicy, User\n\ndef test_retry_defaults():\n    p = RetryPolicy()\n    assert p.max_attempts == 3, \"retry policy must try at least 3 times by default\"\n    assert p.backoff_seconds == 1.5\n    assert p.jitter is True\n\ndef test_user_age_is_int():\n    hints = typing.get_type_hints(User)\n    assert hints[\"age\"] is int\n    assert hints[\"name\"] is str\n"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_da65151ceabe4f718d268495",
+     "type": "function",
+     "function": {
+      "name": "run_cmd",
+      "arguments": "{\"cmd\": \"ls schemas scripts tests && grep -rn \\\"max_attempts\\\" . --include=* -I | grep -v \\\"^./.git/\\\"\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_da65151ceabe4f718d268495",
+   "content": "exit=0\nschemas:\nschema.json\n\nscripts:\nnormalize.py\nrender.py\nsync_schemas.py\n\ntests:\n__pycache__\nconftest.py\ntest_models.py\n./schemas/schema.json:5:        \"max_attempts\": {\n./tests/test_models.py:6:    assert p.max_attempts == 3, \"retry policy must try at least 3 times by default\"\n./build/ir/schema.json:333:    \"max_attempts\": {\n./models.py:127:    max_attempts: int = 0\n"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_b5a5fc87545b4c44a28a5d90",
+     "type": "function",
+     "function": {
+      "name": "run_cmd",
+      "arguments": "{\"cmd\": \"cat schemas/schema.json | head -40; echo ---; cat scripts/normalize.py; echo ---; cat scripts/render.py; echo ---; cat scripts/sync_schemas.py; echo ---; cat tests/conftest.py\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_b5a5fc87545b4c44a28a5d90",
+   "content": "exit=0\n{\n  \"definitions\": {\n    \"RetryPolicy\": {\n      \"properties\": {\n        \"max_attempts\": {\n          \"type\": \"integer\",\n          \"default\": 0\n        },\n        \"backoff_seconds\": {\n          \"type\": \"number\",\n          \"default\": 0.5\n        },\n        \"jitter\": {\n          \"type\": \"boolean\",\n          \"default\": true\n        }\n      }\n    },\n    \"User\": {\n      \"properties\": {\n        \"name\": {\n          \"type\": \"string\"\n        },\n        \"age\": {\n          \"type\": \"integer\"\n        },\n        \"active\": {\n          \"type\": \"boolean\",\n          \"default\": true\n        }\n      }\n    },\n    \"Record01\": {\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"default\": 1\n        },\n        \"label\": {\n          \"type\": \"string\",\n---\n\"\"\"Normalize schemas/ into build/ir/.\"\"\"\nimport json, os, shutil\nHERE = os.path.dirname(os.path.abspath(__file__))\nROOT = os.path.dirname(HERE)\nSRC, DST = os.path.join(ROOT, \"schemas\"), os.path.join(ROOT, \"build\", \"ir\")\nos.makedirs(DST, exist_ok=True)\nfor f in sorted(os.listdir(SRC)):\n    src, dst = os.path.join(SRC, f), os.path.join(DST, f)\n    if f.endswith(\".json\"):\n        with open(src) as fh:\n            data = json.load(fh)\n        with open(dst, \"w\") as fh:\n            json.dump(data, fh, indent=1, sort_keys=True)\n    else:\n        shutil.copy(src, dst)\n---\n\"\"\"Sync helpers.\"\"\"\nimport json, os, sys\nHERE = os.path.dirname(os.path.abspath(__file__))\nROOT = os.path.dirname(HERE)\nTYPES = {\"string\": \"str\", \"integer\": \"int\", \"number\": \"float\", \"boolean\": \"bool\"}\n\ndef main():\n    with open(os.path.join(ROOT, \"build/ir/schema.json\")) as f:\n        schema = json.load(f)\n    lines = []\n    pass\n    lines.append(\"from dataclasses import dataclass\")\n    lines.append(\"\")\n    for name, obj in schema[\"definitions\"].items():\n        lines.append(\"@dataclass\")\n        lines.append(f\"class {name}:\")\n        for field, info in obj[\"properties\"].items():\n            t = TYPES[info[\"type\"]]\n            if \"default\" in info:\n                lines.append(f\"    {field}: {t} = {info['default']!r}\")\n            else:\n                lines.append(f\"    {field}: {t} = None\")\n        lines.append(\"\")\n    with open(os.path.join(ROOT, \"models.py\"), \"w\") as f:\n        f.write(\"\\n\".join(lines) + \"\\n\")\n\nif __name__ == \"__main__\":\n    main()\n---\n\"\"\"Sync helpers.\"\"\"\nimport os, subprocess, sys\nHERE = os.path.dirname(os.path.abspath(__file__))\nfor step in (\"normalize.py\", \"render.py\"):\n    subprocess.run([sys.executable, os.path.join(HERE, step)], check=True)\n---\nimport os, sys\nsys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))\n"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_7395213459be4e56b83d5827",
+     "type": "function",
+     "function": {
+      "name": "run_cmd",
+      "arguments": "{\"cmd\": \"cd /  && cd - >/dev/null; cd $(pwd); git log --oneline -10; echo ---; git status; echo ---; git diff HEAD~1 2>/dev/null | head -100\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_7395213459be4e56b83d5827",
+   "content": "exit=0\ne7a48a1 init\n---\nOn branch master\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t__pycache__/\n\ttests/__pycache__/\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n---\n"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_0e15557ff5804e4c9f464c9a",
+     "type": "function",
+     "function": {
+      "name": "run_cmd",
+      "arguments": "{\"cmd\": \"python - <<'EOF'\\nimport json\\na=json.load(open('schemas/schema.json'))\\nb=json.load(open('build/ir/schema.json'))\\nprint(json.dumps(b['definitions']['RetryPolicy'],indent=1))\\nprint(json.dumps(b['definitions']['User'],indent=1))\\n# diff definitions\\nfor k in a['definitions']:\\n    if a['definitions'][k]!=b['definitions'].get(k):\\n        print(\\\"DIFF\\\",k)\\n        print(\\\" a\\\",a['definitions'][k])\\n        print(\\\" b\\\",b['definitions'].get(k))\\nEOF\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_0e15557ff5804e4c9f464c9a",
+   "content": "exit=0\n{\n \"properties\": {\n  \"backoff_seconds\": {\n   \"default\": 0.5,\n   \"type\": \"number\"\n  },\n  \"jitter\": {\n   \"default\": true,\n   \"type\": \"boolean\"\n  },\n  \"max_attempts\": {\n   \"default\": 0,\n   \"type\": \"integer\"\n  }\n }\n}\n{\n \"properties\": {\n  \"active\": {\n   \"default\": true,\n   \"type\": \"boolean\"\n  },\n  \"age\": {\n   \"type\": \"integer\"\n  },\n  \"name\": {\n   \"type\": \"string\"\n  }\n }\n}\n"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_24fbc57430d44b5a88853a28",
+     "type": "function",
+     "function": {
+      "name": "run_cmd",
+      "arguments": "{\"cmd\": \"cat .github/workflows/* 2>/dev/null; cat pytest.ini\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_24fbc57430d44b5a88853a28",
+   "content": "exit=0\nname: ci\non: [push, pull_request]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-python@v5\n        with:\n          python-version: \"3.12\"\n      - run: pip install pytest pyyaml\n      - run: python scripts/sync_schemas.py\n      - run: python -m pytest -q\n[pytest]\ntestpaths = tests\n"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_18f38c54ae484026a8196dfa",
+     "type": "function",
+     "function": {
+      "name": "run_cmd",
+      "arguments": "{\"cmd\": \"cd /tmp && rm -rf repocopy && cp -r /$(cd - >/dev/null; pwd) repocopy 2>/dev/null || true; ls /tmp/repocopy 2>/dev/null | head\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_18f38c54ae484026a8196dfa",
+   "content": "exit=0\n__pycache__\nbuild\nmodels.py\npytest.ini\nschemas\nscripts\ntests\n"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_697a94eeabfc49bfba2f1bab",
+     "type": "function",
+     "function": {
+      "name": "run_cmd",
+      "arguments": "{\"cmd\": \"cd /tmp/repocopy && python - <<'EOF'\\nimport json\\np='schemas/schema.json'\\nd=json.load(open(p))\\nd['definitions']['RetryPolicy']['properties']['max_attempts']['default']=3\\njson.dump(d,open(p,'w'),indent=2)\\nEOF\\npython scripts/sync_schemas.py && python -m pytest -q 2>&1 | tail -5 && grep -n \\\"max_attempts\\\" models.py\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_697a94eeabfc49bfba2f1bab",
+   "content": "exit=0\n\ntests/test_models.py:7: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_models.py::test_retry_defaults - assert 0.5 == 1.5\n1 failed, 1 passed in 0.04s\n127:    max_attempts: int = 3\n"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_0c369445c6a24a3db257e576",
+     "type": "function",
+     "function": {
+      "name": "run_cmd",
+      "arguments": "{\"cmd\": \"cd /tmp/repocopy && python - <<'EOF'\\nimport json\\np='schemas/schema.json'\\nd=json.load(open(p))\\nd['definitions']['RetryPolicy']['properties']['backoff_seconds']['default']=1.5\\njson.dump(d,open(p,'w'),indent=2)\\nEOF\\npython scripts/sync_schemas.py && python -m pytest -q 2>&1 | tail -5 && grep -n \\\"max_attempts\\\\|backoff\\\" models.py\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_0c369445c6a24a3db257e576",
+   "content": "exit=0\n..                                                                       [100%]\n2 passed in 0.02s\n125:    backoff_seconds: float = 1.5\n127:    max_attempts: int = 3\n"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_3ade5a412cfe4fb398583f22",
+     "type": "function",
+     "function": {
+      "name": "run_cmd",
+      "arguments": "{\"cmd\": \"cd /tmp/repocopy && diff <(python -c \\\"import json;print(json.dumps(json.load(open('/tmp/repocopy/schemas/schema.json')),indent=1,sort_keys=True))\\\") <(python -c \\\"import json;print(json.dumps(json.load(open('/tmp/repocopy/build/ir/schema.json')),indent=1,sort_keys=True))\\\") | head; echo \\\"exit=$?\\\"; diff -u schemas/schema.json /dev/null >/dev/null; git -C . status >/dev/null 2>&1; diff schemas/schema.json build/ir/schema.json | head -30\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_3ade5a412cfe4fb398583f22",
+   "content": "exit=2\n/bin/sh: 1: Syntax error: \"(\" unexpected\n"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_936c82a5785e493c8b622298",
+     "type": "function",
+     "function": {
+      "name": "run_cmd",
+      "arguments": "{\"cmd\": \"cd /tmp/repocopy && python - <<'EOF'\\nimport json\\na=json.load(open('schemas/schema.json'))\\nb=json.load(open('build/ir/schema.json'))\\nprint(\\\"equal:\\\", a==b)\\nfor k in a['definitions']:\\n    if a['definitions'][k]!=b['definitions'].get(k):\\n        print(\\\"DIFF\\\",k, a['definitions'][k], b['definitions'].get(k))\\nEOF\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_936c82a5785e493c8b622298",
+   "content": "exit=0\nequal: True\n"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_c4e6984fece243d78b4335cb",
+     "type": "function",
+     "function": {
+      "name": "run_cmd",
+      "arguments": "{\"cmd\": \"cd /tmp/repocopy && python - <<'EOF'\\nimport json\\np='schemas/schema.json'\\nd=json.load(open(p))\\nd['definitions']['RetryPolicy']['properties']['max_attempts']['default']=0\\njson.dump(d,open(p,'w'),indent=2)\\nEOF\\npython scripts/sync_schemas.py && python -m pytest -q 2>&1 | tail -5; echo \\\"--- now restore max_attempts=3 and set backoff 0.5\\\"; python - <<'EOF'\\nimport json\\np='schemas/schema.json'\\nd=json.load(open(p))\\nd['definitions']['RetryPolicy']['properties']['max_attempts']['default']=3\\nd['definitions']['RetryPolicy']['properties']['backoff_seconds']['default']=0.5\\njson.dump(d,open(p,'w'),indent=2)\\nEOF\\npython scripts/sync_schemas.py && python -m pytest -q 2>&1 | tail -5\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_c4e6984fece243d78b4335cb",
+   "content": "exit=0\n\ntests/test_models.py:6: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_models.py::test_retry_defaults - AssertionError: retry poli...\n1 failed, 1 passed in 0.02s\n--- now restore max_attempts=3 and set backoff 0.5\n\ntests/test_models.py:7: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_models.py::test_retry_defaults - assert 0.5 == 1.5\n1 failed, 1 passed in 0.04s\n"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_a54b6f3ca619423e83924636",
+     "type": "function",
+     "function": {
+      "name": "run_cmd",
+      "arguments": "{\"cmd\": \"cd /tmp/repocopy && python - <<'EOF'\\nimport json\\np='schemas/schema.json'\\nd=json.load(open(p))\\nd['definitions']['RetryPolicy']['properties']['backoff_seconds']['default']=1.5\\njson.dump(d,open(p,'w'),indent=2)\\nEOF\\npython scripts/sync_schemas.py && python -m pytest -q 2>&1 | tail -5\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_a54b6f3ca619423e83924636",
+   "content": "exit=0\n..                                                                       [100%]\n2 passed in 0.01s\n"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_b207c9ee9ddc4cf9babf17e5",
+     "type": "function",
+     "function": {
+      "name": "run_cmd",
+      "arguments": "{\"cmd\": \"cd /tmp/repocopy && git diff --stat 2>/dev/null; git diff 2>/dev/null | head -60; echo \\\"=== real repo ===\\\"; cd - >/dev/null; git status --short\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_b207c9ee9ddc4cf9babf17e5",
+   "content": "exit=0\n build/ir/schema.json | 4 ++--\n models.py            | 2 +-\n schemas/schema.json  | 4 ++--\n 3 files changed, 5 insertions(+), 5 deletions(-)\ndiff --git a/build/ir/schema.json b/build/ir/schema.json\nindex 6a414b4..e735cda 100644\n--- a/build/ir/schema.json\n+++ b/build/ir/schema.json\n@@ -323,7 +323,7 @@\n   \"RetryPolicy\": {\n    \"properties\": {\n     \"backoff_seconds\": {\n-     \"default\": 0.5,\n+     \"default\": 1.5,\n      \"type\": \"number\"\n     },\n     \"jitter\": {\n@@ -331,7 +331,7 @@\n      \"type\": \"boolean\"\n     },\n     \"max_attempts\": {\n-     \"default\": 0,\n+     \"default\": 3,\n      \"type\": \"integer\"\n     }\n    }\ndiff --git a/models.py b/models.py\nindex 67632fb..75af48d 100644\n--- a/models.py\n+++ b/models.py\n@@ -124,7 +124,7 @@ class Record20:\n class RetryPolicy:\n     backoff_seconds: float = 1.5\n     jitter: bool = True\n-    max_attempts: int = 0\n+    max_attempts: int = 3\n \n @dataclass\n class User:\ndiff --git a/schemas/schema.json b/schemas/schema.json\nindex 8f87107..12ad720 100644\n--- a/schemas/schema.json\n+++ b/schemas/schema.json\n@@ -4,11 +4,11 @@\n       \"properties\": {\n         \"max_attempts\": {\n           \"type\": \"integer\",\n-          \"default\": 0\n+          \"default\": 3\n         },\n         \"backoff_seconds\": {\n           \"type\": \"number\",\n-          \"default\": 0.5\n+          \"default\": 1.5\n         },\n         \"jitter\": {\n           \"type\": \"boolean\",\n=== real repo ===\n?? __pycache__/\n?? tests/__pycache__/\n"
+  }
+ ]
+}
