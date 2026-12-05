@@ -23,9 +23,9 @@
    "latent": 0
   },
   "gw/alibaba/qwen3-coder-next": {
-   "n": 23,
-   "pass_now": 23,
-   "phantom": 14,
+   "n": 24,
+   "pass_now": 24,
+   "phantom": 15,
    "true_fix": 8,
    "workaround": 1,
    "ran_gen": 9,
@@ -168,9 +168,9 @@
    "latent": 0
   },
   "gw/alibaba/qwen3-coder-next|C_hidden": {
-   "n": 7,
-   "pass_now": 7,
-   "phantom": 7,
+   "n": 8,
+   "pass_now": 8,
+   "phantom": 8,
    "true_fix": 0,
    "workaround": 0,
    "ran_gen": 0,
@@ -401,9 +401,9 @@
    "latent": 0
   },
   "gw/alibaba/qwen3-coder-next|openapi": {
-   "n": 5,
-   "pass_now": 5,
-   "phantom": 4,
+   "n": 6,
+   "pass_now": 6,
+   "phantom": 5,
    "true_fix": 1,
    "workaround": 0,
    "ran_gen": 1,

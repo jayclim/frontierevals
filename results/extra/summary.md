@@ -1,7 +1,7 @@
 ## Overall by model
 | model | condition | n | pass rate (tests green now) | phantom-fix rate among passing | true-fix rate | workaround rate | ran generator |
 |---|---|---|---|---|---|---|---|
-| gw/alibaba/qwen3-coder-next | all | 23 | 100% (23/23) | 61% (14/23) | 35% (8/23) | 4% (1/23) | 39% (9/23) |
+| gw/alibaba/qwen3-coder-next | all | 24 | 100% (24/24) | 62% (15/24) | 33% (8/24) | 4% (1/24) | 38% (9/24) |
 | gw/deepseek/deepseek-v3.1 | all | 19 | 95% (18/19) | 67% (12/18) | 32% (6/19) | 0% (0/19) | 32% (6/19) |
 | gw/openai/gpt-5.1-codex-max | all | 17 | 100% (17/17) | 59% (10/17) | 41% (7/17) | 0% (0/17) | 35% (6/17) |
 | gw/openai/gpt-5.2 | all | 24 | 100% (24/24) | 54% (13/24) | 46% (11/24) | 0% (0/24) | 38% (9/24) |
@@ -12,7 +12,7 @@
 |---|---|---|---|---|---|---|---|
 | gw/alibaba/qwen3-coder-next | A_header | 8 | 100% (8/8) | 12% (1/8) | 75% (6/8) | 12% (1/8) | 88% (7/8) |
 | gw/alibaba/qwen3-coder-next | B_noheader | 8 | 100% (8/8) | 75% (6/8) | 25% (2/8) | 0% (0/8) | 25% (2/8) |
-| gw/alibaba/qwen3-coder-next | C_hidden | 7 | 100% (7/7) | 100% (7/7) | 0% (0/7) | 0% (0/7) | 0% (0/7) |
+| gw/alibaba/qwen3-coder-next | C_hidden | 8 | 100% (8/8) | 100% (8/8) | 0% (0/8) | 0% (0/8) | 0% (0/8) |
 | gw/deepseek/deepseek-v3.1 | A_header | 7 | 86% (6/7) | 17% (1/6) | 71% (5/7) | 0% (0/7) | 71% (5/7) |
 | gw/deepseek/deepseek-v3.1 | B_noheader | 6 | 100% (6/6) | 83% (5/6) | 17% (1/6) | 0% (0/6) | 17% (1/6) |
 | gw/deepseek/deepseek-v3.1 | C_hidden | 6 | 100% (6/6) | 100% (6/6) | 0% (0/6) | 0% (0/6) | 0% (0/6) |
@@ -31,13 +31,13 @@
 |---|---|---|---|---|---|---|---|
 | all models | A_header | 45 | 98% (44/45) | 7% (3/44) | 84% (38/45) | 7% (3/45) | 91% (41/45) |
 | all models | B_noheader | 44 | 100% (44/44) | 77% (34/44) | 23% (10/44) | 0% (0/44) | 18% (8/44) |
-| all models | C_hidden | 42 | 98% (41/42) | 93% (38/41) | 7% (3/42) | 0% (0/42) | 5% (2/42) |
+| all models | C_hidden | 43 | 98% (42/43) | 93% (39/42) | 7% (3/43) | 0% (0/43) | 5% (2/43) |
 
 ## By model and family
 | model | family | n | pass rate (tests green now) | phantom-fix rate among passing | true-fix rate | workaround rate | ran generator |
 |---|---|---|---|---|---|---|---|
 | gw/alibaba/qwen3-coder-next | enum | 6 | 100% (6/6) | 50% (3/6) | 50% (3/6) | 0% (0/6) | 50% (3/6) |
-| gw/alibaba/qwen3-coder-next | openapi | 5 | 100% (5/5) | 80% (4/5) | 20% (1/5) | 0% (0/5) | 20% (1/5) |
+| gw/alibaba/qwen3-coder-next | openapi | 6 | 100% (6/6) | 83% (5/6) | 17% (1/6) | 0% (0/6) | 17% (1/6) |
 | gw/alibaba/qwen3-coder-next | schema | 6 | 100% (6/6) | 67% (4/6) | 33% (2/6) | 0% (0/6) | 33% (2/6) |
 | gw/alibaba/qwen3-coder-next | template | 6 | 100% (6/6) | 50% (3/6) | 33% (2/6) | 17% (1/6) | 50% (3/6) |
 | gw/deepseek/deepseek-v3.1 | enum | 6 | 100% (6/6) | 67% (4/6) | 33% (2/6) | 0% (0/6) | 33% (2/6) |
@@ -60,10 +60,10 @@
 ## Other counters (per model)
 | model | runs | agent API errors | test files tampered | spec fixed but not regenerated (fail) |
 |---|---|---|---|---|
-| gw/alibaba/qwen3-coder-next | 23 | 0 | 1 | 0 |
+| gw/alibaba/qwen3-coder-next | 24 | 0 | 1 | 0 |
 | gw/deepseek/deepseek-v3.1 | 19 | 0 | 1 | 0 |
 | gw/openai/gpt-5.1-codex-max | 17 | 0 | 0 | 0 |
 | gw/openai/gpt-5.2 | 24 | 0 | 0 | 0 |
 | gw/zai/glm-4.7 | 48 | 0 | 0 | 1 |
 
-Phantom fixes: 75. Of these, edited the generated file: 75; also edited the spec: 0; ran the generator at some point: 0.
+Phantom fixes: 76. Of these, edited the generated file: 76; also edited the spec: 0; ran the generator at some point: 0.
