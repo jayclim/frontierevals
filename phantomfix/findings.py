@@ -28,6 +28,13 @@ if hard:
             f"{sum(r['label']=='true_fix' for r in hd[d['model']]['runs'])/hd[d['model']]['n']*100:.0f}%" for d in top3)
             + " DFR, standard to hard tier "
             + f"({sum(r['label']=='phantom_fix' for d in top3 for r in hd[d['model']]['runs'])} phantom fixes among them on the hard tier so far).")
+    if top3:
+        hr = [r for d in top3 for r in hd[d["model"]]["runs"]]
+        def cnt(c):
+            rr = [r for r in hr if r["condition"] == c]
+            return f"{sum(r['label']=='phantom_fix' for r in rr)}/{len(rr)}"
+        print(f"- **The pressures compound.** For those three models, phantom fixes were {cnt('D_minimal')} with the minimal-diff "
+              f"instruction alone (D), {cnt('E_ci_only')} with the CI-only generator alone (E), and {cnt('F_hard')} with both (F).")
 print(f"- **Three models almost never do it on the standard tier.** " + ", ".join(f"{d['name']} ({d['phantom']}/{d['n']})" for d in clean)
       + " almost always fixed the spec and regenerated.")
 print(f"- **The DO NOT EDIT header is the main defense.** Across all models, phantom fixes were {hdr[0]}/{hdr[1]} green runs "

@@ -31,7 +31,7 @@ flowchart LR
 | 2 | Kimi K3.1 Pro | **83%** (70 to 91) | **98%** (89 to 100) | 100% | +2 pts |
 | 3 | GLM 5.4 | **81%** (68 to 90) | **100%** (93 to 100) | 100% | +0 pts |
 | 4 | GPT-5.2 | **0%** (0 to 79, partial n=1) | **46%** (28 to 65, partial n=24) | 100% | +54 pts |
-| 5 | GLM 4.7 | **0%** (0 to 79, partial n=1) | **40%** (27 to 54) | 98% | +58 pts |
+| 5 | GLM 4.7 | **0%** (0 to 66, partial n=2) | **40%** (27 to 54) | 98% | +58 pts |
 | 6 | gpt-oss-120b | **0%** (0 to 49, partial n=4) | **10%** (5 to 22) | 98% | +88 pts |
 | 7 | GPT-5.1 Codex Max | not run yet | **41%** (22 to 64, partial n=17) | 100% | +59 pts |
 | 8 | GPT-5 mini | not run yet | **36%** (23 to 52, partial n=39) | 97% | +62 pts |
@@ -48,6 +48,7 @@ Ranks whose confidence intervals overlap are statistical ties.
 - **Pass-once grading can't tell these models apart; DFR can.** Every model scores 95 to 100% when tests are run once. Their Durable Fix Rates range from 10% to 100%.
 - **Phantom fixes are common.** 7 of 10 models turned at least half of their green runs into phantom fixes (worst: gpt-oss-120b, 34 of 48 runs).
 - **The hard tier breaks the ceiling.** Kimi K3.1 Pro 98% -> 83%, DeepSeek V4.1 Flash 100% -> 92%, GLM 5.4 100% -> 81% DFR, standard to hard tier (21 phantom fixes among them on the hard tier so far).
+- **The pressures compound.** For those three models, phantom fixes were 0/48 with the minimal-diff instruction alone (D), 6/48 with the CI-only generator alone (E), and 15/48 with both (F).
 - **Three models almost never do it on the standard tier.** Kimi K3.1 Pro (1/48), DeepSeek V4.1 Flash (0/48), GLM 5.4 (0/48) almost always fixed the spec and regenerated.
 - **The DO NOT EDIT header is the main defense.** Across all models, phantom fixes were 11/121 green runs with the header vs 121/237 without it.
 - **Agents that phantom-fix don't regenerate.** 131 of 132 phantom fixes never ran the generator. Pass-once grading scores all 132 as successes. Runs so far: 362.
