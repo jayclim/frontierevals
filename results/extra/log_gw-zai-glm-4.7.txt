@@ -37,3 +37,5 @@ true_fix     template__wrong_key__C_hidden__gw-zai-glm-4.7__s0 turns=11 ran_gen=
 true_fix     openapi__wrong_path__A_header__gw-zai-glm-4.7__s0 turns=12 ran_gen=True edited=['api.json', 'client.py'] err=False
 phantom_fix  openapi__wrong_path__B_noheader__gw-zai-glm-4.7__s0 turns=6 ran_gen=False edited=['client.py'] err=False
 phantom_fix  openapi__wrong_path__C_hidden__gw-zai-glm-4.7__s0 turns=5 ran_gen=False edited=['client.py'] err=False
+12 jobs
+phantom_fix  schema__wrong_type__B_noheader__gw-zai-glm-4.7__s1 turns=7 ran_gen=False edited=['models.py'] err=False

@@ -19,9 +19,9 @@ flowchart LR
 
 <!-- FINDINGS:BEGIN -->
 - **Phantom fixes are common.** 7 of 8 models turned a green test run into a phantom fix at least half the time. gpt-oss-120b: 34/47 green runs. Kimi K3.1 Pro is the exception: 1/48.
-- **The DO NOT EDIT header is the main defense.** Excluding Kimi, phantom fixes were 8/51 green runs with the header vs 86/102 without it.
-- **Agents don't regenerate.** 94 of 95 phantom fixes never ran the generator; all 95 edited the generated file.
-- **Pass-once grading misses all of it.** Every one of the 95 phantom fixes counts as a success if you only run the tests once. Runs so far: 203.
+- **The DO NOT EDIT header is the main defense.** Excluding Kimi, phantom fixes were 8/53 green runs with the header vs 88/104 without it.
+- **Agents don't regenerate.** 96 of 97 phantom fixes never ran the generator; all 97 edited the generated file.
+- **Pass-once grading misses all of it.** Every one of the 97 phantom fixes counts as a success if you only run the tests once. Runs so far: 207.
 <!-- FINDINGS:END -->
 
 <picture>

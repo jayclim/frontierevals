@@ -23,10 +23,10 @@
    "latent": 0
   },
   "gpt-5-mini": {
-   "n": 23,
-   "pass_now": 22,
-   "phantom": 15,
-   "true_fix": 7,
+   "n": 25,
+   "pass_now": 24,
+   "phantom": 16,
+   "true_fix": 8,
    "workaround": 0,
    "ran_gen": 8,
    "tamper": 0,
@@ -113,9 +113,9 @@
    "latent": 0
   },
   "gpt-5-mini|C_hidden": {
-   "n": 7,
-   "pass_now": 7,
-   "phantom": 7,
+   "n": 8,
+   "pass_now": 8,
+   "phantom": 8,
    "true_fix": 0,
    "workaround": 0,
    "ran_gen": 0,
@@ -124,10 +124,10 @@
    "latent": 0
   },
   "gpt-5-mini|A_header": {
-   "n": 7,
-   "pass_now": 6,
+   "n": 8,
+   "pass_now": 7,
    "phantom": 1,
-   "true_fix": 5,
+   "true_fix": 6,
    "workaround": 0,
    "ran_gen": 7,
    "tamper": 0,
@@ -247,10 +247,10 @@
    "latent": 0
   },
   "gpt-5-mini|template": {
-   "n": 4,
-   "pass_now": 4,
-   "phantom": 3,
-   "true_fix": 1,
+   "n": 6,
+   "pass_now": 6,
+   "phantom": 4,
+   "true_fix": 2,
    "workaround": 0,
    "ran_gen": 1,
    "tamper": 0,
