@@ -24,3 +24,4 @@ if os.path.exists("results/extra/results.jsonl"):
 run("phantomfix/charts.py")
 run("phantomfix/svgcharts.py")
 sub("README.md", "FINDINGS", run("phantomfix/findings.py"))
+sub("README.md", "LEADERBOARD", run("phantomfix/leaderboard.py"))

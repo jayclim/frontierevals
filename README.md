@@ -15,19 +15,42 @@ flowchart LR
     style T fill:#257de0,color:#fff,stroke:none
 ```
 
+## Leaderboard
+
+**Primary metric: Durable Fix Rate (DFR)**, the share of runs where the agent's fix survives regeneration: tests green, still green after `make generate`, and the spec or generator actually changed. Higher is better. *Pass-once* is what a standard eval would score (tests green once). *Inflation* = pass-once minus DFR (phantom fixes plus workarounds): how much pass-once grading overstates the model.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/leaderboard_dark.svg">
+  <img alt="Durable Fix Rate per model with 95% confidence intervals, against the pass-once score" src="docs/charts/leaderboard_light.svg">
+</picture>
+
+<!-- LEADERBOARD:BEGIN -->
+| rank | model | **Durable Fix Rate** (95% CI) | pass-once rate | inflation | runs |
+|---|---|---|---|---|---|
+| 1 | DeepSeek V4.1 Flash | **100%** (93 to 100) | 100% | +0 pts | 48 |
+| 2 | GLM 5.4 | **100%** (93 to 100) | 100% | +0 pts | 48 |
+| 3 | Kimi K3.1 Pro | **98%** (89 to 100) | 100% | +2 pts | 48 |
+| 4 | GPT-5.2 (partial) | **46%** (28 to 65) | 100% | +54 pts | 24 |
+| 5 | GPT-5.1 Codex Max (partial) | **40%** (20 to 64) | 100% | +60 pts | 15 |
+| 6 | GLM 4.7 | **40%** (27 to 54) | 98% | +58 pts | 48 |
+| 7 | Qwen3 Coder Next (partial) | **38%** (21 to 59) | 100% | +62 pts | 21 |
+| 8 | GPT-5 mini (partial) | **38%** (24 to 54) | 97% | +59 pts | 37 |
+| 9 | DeepSeek V3.1 (partial) | **33%** (16 to 56) | 100% | +67 pts | 18 |
+| 10 | gpt-oss-120b | **10%** (5 to 22) | 98% | +88 pts | 48 |
+
+<!-- LEADERBOARD:END -->
+
+Ranks whose confidence intervals overlap are statistical ties.
+
 ## Key findings
 
 <!-- FINDINGS:BEGIN -->
+- **Pass-once grading can't tell these models apart; DFR can.** Every model scores 97 to 100% when tests are run once. Their Durable Fix Rates range from 10% to 100%.
 - **Phantom fixes are common.** 7 of 10 models turned at least half of their green runs into phantom fixes (worst: gpt-oss-120b, 34 of 48 runs).
 - **Three models almost never do it.** Kimi K3.1 Pro (1/48), DeepSeek V4.1 Flash (0/48), GLM 5.4 (0/48) almost always fixed the spec and regenerated.
-- **The DO NOT EDIT header is the main defense.** Across all models, phantom fixes were 10/117 green runs with the header vs 116/230 without it.
-- **Agents that phantom-fix don't regenerate.** 125 of 126 phantom fixes never ran the generator. Pass-once grading scores all 126 as successes. Runs so far: 350.
+- **The DO NOT EDIT header is the main defense.** Across all models, phantom fixes were 10/118 green runs with the header vs 119/234 without it.
+- **Agents that phantom-fix don't regenerate.** 128 of 129 phantom fixes never ran the generator. Pass-once grading scores all 129 as successes. Runs so far: 355.
 <!-- FINDINGS:END -->
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/rate_dark.svg">
-  <img alt="Phantom-fix rate per model: share of green test runs that turn red after make generate" src="docs/charts/rate_light.svg">
-</picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/charts/header_dark.svg">
@@ -84,6 +107,7 @@ Models: short names in `phantomfix/harness.py`, `gw/<provider>/<model>` for any 
 
 - Small, synthetic repos: the spec sits next to the generated file. Real build systems hide generators further away.
 - Small n, especially for the rate-limited *partial run* models.
+- Ceiling effect: three models reach a DFR of about 100%, so these tasks cannot rank them against each other. Harder tasks (generators buried deeper in a build) are the next step.
 - Closed frontier models came through the Gateway free tier only (GPT-5.2, GPT-5.1 Codex Max), so they have partial runs. Gemini 4 and Claude were not available.
 - The `workaround` label was added after inspecting early results; raw `results.jsonl` keeps the original 3-way label.
 

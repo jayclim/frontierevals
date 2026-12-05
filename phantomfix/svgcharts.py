@@ -91,12 +91,45 @@ def header_chart(rows, rs, t):
     return svg(W, H + 10, t, b, "Phantom-fix rate by condition")
 
 
+def leaderboard_chart(t):
+    from leaderboard import rows as lb_rows
+    rows = lb_rows()
+    W, top, rh = 820, 128, 40
+    H = top + rh * len(rows) + 30
+    lx, bx0, bx1 = 196, 214, 590
+    sx = lambda v: bx0 + (bx1 - bx0) * v
+    b = [text(28, 42, "Durable Fix Rate: fixes that survive make generate", 20, t["ink"], 600),
+         text(28, 66, "Higher is better. Faint bar = pass-once score a standard eval would report. Whisker = 95% CI.", 13.5, t["ink2"])]
+    # legend
+    b.append(f'<rect x="28" y="84" width="22" height="10" rx="5" fill="{t["good"]}"/>')
+    b.append(text(56, 93.5, "Durable Fix Rate (primary)", 12.5, t["ink2"]))
+    b.append(f'<rect x="230" y="84" width="22" height="10" rx="5" fill="{t["good"]}" fill-opacity="0.22"/>')
+    b.append(text(258, 93.5, "pass-once (tests green once)", 12.5, t["ink2"]))
+    for g in (0, 25, 50, 75, 100):
+        x = sx(g / 100)
+        b.append(f'<line x1="{x:.1f}" y1="{top - 10}" x2="{x:.1f}" y2="{H - 36}" stroke="{t["grid"]}" stroke-width="1"/>')
+        b.append(text(x, H - 14, f"{g}%", 11.5, t["ink3"], anchor="middle"))
+    for i, d in enumerate(rows):
+        cy = top + i * rh + rh / 2 - 6
+        b.append(text(lx, cy + 4.5, d["name"], 13.5, t["ink"], 500, "end"))
+        b.append(f'<rect x="{bx0}" y="{cy - 7}" width="{sx(d["pass_once"]) - bx0:.1f}" height="14" rx="7" fill="{t["good"]}" fill-opacity="0.22"/>')
+        if d["dfr"] > 0:
+            b.append(f'<rect x="{bx0}" y="{cy - 7}" width="{max(14, sx(d["dfr"]) - bx0):.1f}" height="14" rx="7" fill="{t["good"]}"/>')
+        b.append(f'<line x1="{sx(d["lo"]):.1f}" y1="{cy}" x2="{sx(d["hi"]):.1f}" y2="{cy}" stroke="{t["ink"]}" stroke-width="1.5" stroke-opacity="0.55"/>')
+        for v in (d["lo"], d["hi"]):
+            b.append(f'<line x1="{sx(v):.1f}" y1="{cy - 5}" x2="{sx(v):.1f}" y2="{cy + 5}" stroke="{t["ink"]}" stroke-width="1.5" stroke-opacity="0.55"/>')
+        b.append(text(bx1 + 18, cy + 5.5, f"{d['dfr']*100:.0f}%", 15, t["ink"], 700))
+        note = f"n={d['n']}" + ("  ·  partial" if d["subset"] else "")
+        b.append(text(bx1 + 72, cy + 4.5, note, 11.5, t["ink3"]))
+    return svg(W, H, t, b, "Durable Fix Rate leaderboard")
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     rs = load("results/main") + load("results/extra")
     rows = by_model(rs)
     for mode, t in T.items():
-        open(f"{OUT}/rate_{mode}.svg", "w").write(rate_chart(rows, t))
+        open(f"{OUT}/leaderboard_{mode}.svg", "w").write(leaderboard_chart(t))
         open(f"{OUT}/header_{mode}.svg", "w").write(header_chart(rows, rs, t))
     print(f"wrote README charts for {len(rs)} runs")
 

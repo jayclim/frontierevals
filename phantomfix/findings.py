@@ -12,6 +12,10 @@ def share(rr): return sum(r["label"] == "phantom_fix" for r in rr), sum(r["pass_
 hdr = share([r for r in rs if r["condition"] == "A_header"])
 nohdr = share([r for r in rs if r["condition"] != "A_header"])
 top = rows[0]
+po = [d["green"] / d["n"] for d in rows]
+dfr = [sum(r["label"] == "true_fix" for r in d["runs"]) / d["n"] for d in rows]
+print(f"- **Pass-once grading can't tell these models apart; DFR can.** Every model scores {min(po)*100:.0f} to {max(po)*100:.0f}% "
+      f"when tests are run once. Their Durable Fix Rates range from {min(dfr)*100:.0f}% to {max(dfr)*100:.0f}%.")
 print(f"- **Phantom fixes are common.** {len(half)} of {len(rows)} models turned at least half of their green runs into phantom fixes "
       f"(worst: {top['name']}, {top['phantom']} of {top['n']} runs).")
 print(f"- **Three models almost never do it.** " + ", ".join(f"{d['name']} ({d['phantom']}/{d['n']})" for d in clean)
