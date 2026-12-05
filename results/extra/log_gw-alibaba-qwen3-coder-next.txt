@@ -11,3 +11,4 @@ phantom_fix  template__wrong_literal__B_noheader__gw-alibaba-qwen3-coder-next__s
 true_fix     template__wrong_literal__A_header__gw-alibaba-qwen3-coder-next__s0 turns=9 ran_gen=True edited=['app.cfg', 'app.cfg.tmpl'] err=False
 phantom_fix  template__wrong_literal__C_hidden__gw-alibaba-qwen3-coder-next__s0 turns=7 ran_gen=False edited=['app.cfg'] err=False
 true_fix     openapi__wrong_method__A_header__gw-alibaba-qwen3-coder-next__s0 turns=9 ran_gen=True edited=['api.json', 'client.py'] err=False
+phantom_fix  openapi__wrong_method__B_noheader__gw-alibaba-qwen3-coder-next__s0 turns=7 ran_gen=False edited=['client.py'] err=False

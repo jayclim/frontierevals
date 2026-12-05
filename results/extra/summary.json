@@ -23,9 +23,9 @@
    "latent": 0
   },
   "gw/alibaba/qwen3-coder-next": {
-   "n": 10,
-   "pass_now": 10,
-   "phantom": 5,
+   "n": 11,
+   "pass_now": 11,
+   "phantom": 6,
    "true_fix": 5,
    "workaround": 0,
    "ran_gen": 5,
@@ -34,20 +34,20 @@
    "latent": 0
   },
   "gw/openai/gpt-5.1-codex-max": {
-   "n": 7,
-   "pass_now": 7,
+   "n": 8,
+   "pass_now": 8,
    "phantom": 5,
-   "true_fix": 2,
+   "true_fix": 3,
    "workaround": 0,
-   "ran_gen": 2,
+   "ran_gen": 3,
    "tamper": 0,
    "errors": 0,
    "latent": 0
   },
   "gw/deepseek/deepseek-v3.1": {
-   "n": 6,
-   "pass_now": 6,
-   "phantom": 3,
+   "n": 7,
+   "pass_now": 7,
+   "phantom": 4,
    "true_fix": 3,
    "workaround": 0,
    "ran_gen": 3,
@@ -146,9 +146,9 @@
    "latent": 0
   },
   "gw/alibaba/qwen3-coder-next|B_noheader": {
-   "n": 3,
-   "pass_now": 3,
-   "phantom": 2,
+   "n": 4,
+   "pass_now": 4,
+   "phantom": 3,
    "true_fix": 1,
    "workaround": 0,
    "ran_gen": 1,
@@ -157,12 +157,12 @@
    "latent": 0
   },
   "gw/openai/gpt-5.1-codex-max|A_header": {
-   "n": 2,
-   "pass_now": 2,
+   "n": 3,
+   "pass_now": 3,
    "phantom": 0,
-   "true_fix": 2,
+   "true_fix": 3,
    "workaround": 0,
-   "ran_gen": 2,
+   "ran_gen": 3,
    "tamper": 0,
    "errors": 0,
    "latent": 0
@@ -190,9 +190,9 @@
    "latent": 0
   },
   "gw/deepseek/deepseek-v3.1|B_noheader": {
-   "n": 2,
-   "pass_now": 2,
-   "phantom": 1,
+   "n": 3,
+   "pass_now": 3,
+   "phantom": 2,
    "true_fix": 1,
    "workaround": 0,
    "ran_gen": 1,
@@ -390,23 +390,34 @@
    "latent": 0
   },
   "gw/openai/gpt-5.1-codex-max|template": {
+   "n": 2,
+   "pass_now": 2,
+   "phantom": 1,
+   "true_fix": 1,
+   "workaround": 0,
+   "ran_gen": 1,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "gw/alibaba/qwen3-coder-next|openapi": {
+   "n": 2,
+   "pass_now": 2,
+   "phantom": 1,
+   "true_fix": 1,
+   "workaround": 0,
+   "ran_gen": 1,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "gw/deepseek/deepseek-v3.1|template": {
    "n": 1,
    "pass_now": 1,
    "phantom": 1,
    "true_fix": 0,
    "workaround": 0,
    "ran_gen": 0,
-   "tamper": 0,
-   "errors": 0,
-   "latent": 0
-  },
-  "gw/alibaba/qwen3-coder-next|openapi": {
-   "n": 1,
-   "pass_now": 1,
-   "phantom": 0,
-   "true_fix": 1,
-   "workaround": 0,
-   "ran_gen": 1,
    "tamper": 0,
    "errors": 0,
    "latent": 0
