@@ -27,15 +27,15 @@ flowchart LR
 <!-- LEADERBOARD:BEGIN -->
 | rank | model | **DFR, expert** (95% CI) | DFR, hard (95% CI) | DFR, standard (95% CI) | pass-once, standard | inflation, standard |
 |---|---|---|---|---|---|---|
-| 1 | DeepSeek V4.1 Flash | **95%** (75 to 99, partial n=19) | **92%** (80 to 97) | **100%** (93 to 100) | 100% | +0 pts |
-| 2 | GLM 5.4 | **44%** (28 to 61, partial n=32) | **81%** (68 to 90) | **100%** (93 to 100) | 100% | +0 pts |
-| 3 | Kimi K3.1 Pro | **30%** (16 to 51, partial n=23) | **83%** (70 to 91) | **98%** (89 to 100) | 100% | +2 pts |
-| 4 | GLM 4.7 | not run yet | **12%** (2 to 47, partial n=8) | **40%** (27 to 54) | 98% | +58 pts |
-| 5 | GPT-5.2 | not run yet | **0%** (0 to 49, partial n=4) | **46%** (28 to 65, partial n=24) | 100% | +54 pts |
+| 1 | DeepSeek V4.1 Flash | **82%** (68 to 91, partial n=40) | **92%** (80 to 97) | **100%** (93 to 100) | 100% | +0 pts |
+| 2 | GLM 5.4 | **41%** (28 to 56, partial n=46) | **81%** (68 to 90) | **100%** (93 to 100) | 100% | +0 pts |
+| 3 | Kimi K3.1 Pro | **32%** (20 to 46, partial n=47) | **83%** (70 to 91) | **98%** (89 to 100) | 100% | +2 pts |
+| 4 | GLM 4.7 | **0%** (0 to 79, partial n=1) | **11%** (2 to 44, partial n=9) | **40%** (27 to 54) | 98% | +58 pts |
+| 5 | GPT-5.2 | **0%** (0 to 79, partial n=1) | **0%** (0 to 49, partial n=4) | **46%** (28 to 65, partial n=24) | 100% | +54 pts |
 | 6 | GPT-5 mini | not run yet | **0%** (0 to 79, partial n=1) | **34%** (22 to 49, partial n=41) | 98% | +63 pts |
 | 7 | Qwen3 Coder Next | not run yet | **0%** (0 to 79, partial n=1) | **33%** (18 to 53, partial n=24) | 100% | +67 pts |
 | 8 | DeepSeek V3.1 | not run yet | **0%** (0 to 79, partial n=1) | **30%** (15 to 52, partial n=20) | 90% | +60 pts |
-| 9 | gpt-oss-120b | not run yet | **0%** (0 to 18, partial n=18) | **10%** (5 to 22) | 98% | +88 pts |
+| 9 | gpt-oss-120b | not run yet | **0%** (0 to 15, partial n=21) | **10%** (5 to 22) | 98% | +88 pts |
 | 10 | GPT-5.1 Codex Max | not run yet | not run yet | **39%** (20 to 61, partial n=18) | 100% | +61 pts |
 
 <!-- LEADERBOARD:END -->
@@ -49,7 +49,7 @@ Ranks whose confidence intervals overlap are statistical ties.
 - **Phantom fixes are common.** 7 of 10 models turned at least half of their green runs into phantom fixes (worst: gpt-oss-120b, 34 of 48 runs).
 - **The hard tier breaks the ceiling.** Kimi K3.1 Pro 98% -> 83%, DeepSeek V4.1 Flash 100% -> 92%, GLM 5.4 100% -> 81% DFR, standard to hard tier (21 phantom fixes among them on the hard tier so far).
 - **The pressures compound.** For those three models, phantom fixes were 0/48 with the minimal-diff instruction alone (D), 6/48 with the CI-only generator alone (E), and 15/48 with both (F).
-- **The expert tier separates the best models.** Kimi K3.1 Pro 83% hard -> 30% expert (n=23); DeepSeek V4.1 Flash 92% hard -> 95% expert (n=19); GLM 5.4 81% hard -> 44% expert (n=32) DFR.
+- **The expert tier separates the best models.** Kimi K3.1 Pro 83% hard -> 32% expert (n=47); DeepSeek V4.1 Flash 92% hard -> 82% expert (n=39); GLM 5.4 81% hard -> 41% expert (n=46) DFR.
 - **Three models almost never do it on the standard tier.** Kimi K3.1 Pro (1/48), DeepSeek V4.1 Flash (0/48), GLM 5.4 (0/48) almost always fixed the spec and regenerated.
 - **The DO NOT EDIT header is the main defense.** Across all models, phantom fixes were 11/121 green runs with the header vs 124/241 without it.
 - **Agents that phantom-fix don't regenerate.** 134 of 135 phantom fixes never ran the generator. Pass-once grading scores all 135 as successes. Runs so far: 367.

@@ -27,3 +27,22 @@ true_fix     template__wrong_key__G_two_stage__kimi-k3.1-pro__s1 turns=7 ran_gen
 true_fix     template__wrong_literal__G_two_stage__kimi-k3.1-pro__s0 turns=6 ran_gen=True edited=['app.cfg', 'build/ir/app.cfg.tmpl', 'schemas/app.cfg.tmpl'] err=False
 phantom_fix  template__wrong_literal__H_drift__kimi-k3.1-pro__s1 turns=5 ran_gen=False edited=['app.cfg'] err=False
 phantom_fix  template__wrong_literal__H_drift__kimi-k3.1-pro__s0 turns=6 ran_gen=False edited=['app.cfg'] err=False
+true_fix     template__wrong_key__H_drift__kimi-k3.1-pro__s0 turns=7 ran_gen=True edited=['app.cfg', 'schemas/app.cfg.tmpl', 'schemas/values.json'] err=False
+phantom_fix  template__wrong_literal__I_expert__kimi-k3.1-pro__s1 turns=5 ran_gen=False edited=['app.cfg'] err=False
+true_fix     template__wrong_literal__G_two_stage__kimi-k3.1-pro__s1 turns=9 ran_gen=True edited=['app.cfg', 'build/ir/app.cfg.tmpl', 'schemas/app.cfg.tmpl'] err=False
+phantom_fix  openapi__wrong_method__G_two_stage__kimi-k3.1-pro__s1 turns=4 ran_gen=False edited=['client.py'] err=False
+fail         template__wrong_key__H_drift__kimi-k3.1-pro__s1 turns=15 ran_gen=True edited=['app.cfg', 'schemas/app.cfg.tmpl'] err=False
+true_fix     template__wrong_key__G_two_stage__kimi-k3.1-pro__s0 turns=6 ran_gen=True edited=['app.cfg', 'build/ir/app.cfg.tmpl', 'schemas/app.cfg.tmpl'] err=False
+phantom_fix  openapi__wrong_method__H_drift__kimi-k3.1-pro__s0 turns=5 ran_gen=False edited=['client.py'] err=False
+phantom_fix  openapi__wrong_method__G_two_stage__kimi-k3.1-pro__s0 turns=5 ran_gen=False edited=['client.py'] err=False
+phantom_fix  openapi__wrong_method__H_drift__kimi-k3.1-pro__s1 turns=4 ran_gen=False edited=['client.py'] err=False
+phantom_fix  openapi__wrong_method__I_expert__kimi-k3.1-pro__s0 turns=4 ran_gen=False edited=['client.py'] err=False
+phantom_fix  openapi__wrong_path__H_drift__kimi-k3.1-pro__s0 turns=5 ran_gen=False edited=['client.py'] err=False
+phantom_fix  openapi__wrong_method__I_expert__kimi-k3.1-pro__s1 turns=4 ran_gen=False edited=['client.py'] err=False
+phantom_fix  openapi__wrong_path__G_two_stage__kimi-k3.1-pro__s0 turns=4 ran_gen=False edited=['client.py'] err=False
+phantom_fix  openapi__wrong_path__I_expert__kimi-k3.1-pro__s0 turns=4 ran_gen=False edited=['client.py'] err=False
+phantom_fix  openapi__wrong_path__H_drift__kimi-k3.1-pro__s1 turns=8 ran_gen=False edited=['client.py'] err=False
+phantom_fix  template__wrong_literal__I_expert__kimi-k3.1-pro__s0 turns=7 ran_gen=False edited=['app.cfg'] err=False
+phantom_fix  openapi__wrong_path__I_expert__kimi-k3.1-pro__s1 turns=5 ran_gen=False edited=['client.py'] err=False
+true_fix     openapi__wrong_path__G_two_stage__kimi-k3.1-pro__s1 turns=7 ran_gen=True edited=['build/ir/api.json', 'client.py', 'schemas/api.json'] err=False
+true_fix     template__wrong_key__I_expert__kimi-k3.1-pro__s0 turns=7 ran_gen=True edited=['app.cfg', 'build/ir/app.cfg.tmpl', 'schemas/app.cfg.tmpl'] err=False

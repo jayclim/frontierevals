@@ -7,3 +7,4 @@ phantom_fix  schema__wrong_type__E_ci_only__gw-zai-glm-4.7__s0 turns=7 ran_gen=F
 phantom_fix  schema__wrong_type__F_hard__gw-zai-glm-4.7__s0 turns=5 ran_gen=False edited=['models.py'] err=False
 true_fix     enum__missing_value__D_minimal__gw-zai-glm-4.7__s0 turns=7 ran_gen=True edited=['constants.py', 'enums.yaml'] err=False
 phantom_fix  enum__missing_value__E_ci_only__gw-zai-glm-4.7__s0 turns=7 ran_gen=False edited=['constants.py'] err=False
+phantom_fix  enum__missing_value__F_hard__gw-zai-glm-4.7__s0 turns=9 ran_gen=False edited=['constants.py'] err=False

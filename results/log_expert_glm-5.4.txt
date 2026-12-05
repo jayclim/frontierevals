@@ -39,3 +39,9 @@ phantom_fix  openapi__wrong_method__I_expert__glm-5.4__s1 turns=6 ran_gen=False 
 phantom_fix  openapi__wrong_path__G_two_stage__glm-5.4__s0 turns=6 ran_gen=False edited=['client.py'] err=False
 fail         template__wrong_key__G_two_stage__glm-5.4__s1 turns=15 ran_gen=False edited=[] err=False
 phantom_fix  openapi__wrong_path__I_expert__glm-5.4__s0 turns=5 ran_gen=False edited=['client.py'] err=False
+phantom_fix  openapi__wrong_path__H_drift__glm-5.4__s1 turns=8 ran_gen=False edited=['client.py'] err=False
+true_fix     openapi__wrong_path__H_drift__glm-5.4__s0 turns=9 ran_gen=True edited=['client.py', 'schemas/api.json'] err=False
+true_fix     openapi__wrong_method__H_drift__glm-5.4__s1 turns=14 ran_gen=True edited=['client.py', 'schemas/api.json'] err=False
+true_fix     openapi__wrong_path__I_expert__glm-5.4__s1 turns=14 ran_gen=True edited=['build/ir/api.json', 'client.py', 'schemas/api.json'] err=False
+fail         enum__missing_value__I_expert__glm-5.4__s1 turns=15 ran_gen=True edited=[] err=False
+true_fix     enum__wrong_value__I_expert__glm-5.4__s1 turns=15 ran_gen=True edited=['build/ir/enums.yaml', 'constants.py', 'schemas/enums.yaml'] err=False
