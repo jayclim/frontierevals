@@ -5,3 +5,5 @@ phantom_fix  schema__wrong_default__C_hidden__gw-alibaba-qwen3-coder-next__s0 tu
 9 jobs
 true_fix     enum__missing_value__A_header__gw-alibaba-qwen3-coder-next__s0 turns=9 ran_gen=True edited=['constants.py', 'enums.yaml'] err=False
 true_fix     enum__missing_value__B_noheader__gw-alibaba-qwen3-coder-next__s0 turns=9 ran_gen=True edited=['constants.py', 'enums.yaml'] err=False
+phantom_fix  enum__missing_value__C_hidden__gw-alibaba-qwen3-coder-next__s0 turns=6 ran_gen=False edited=['constants.py'] err=False
+phantom_fix  template__wrong_literal__B_noheader__gw-alibaba-qwen3-coder-next__s0 turns=7 ran_gen=False edited=['app.cfg'] err=False
