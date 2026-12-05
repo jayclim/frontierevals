@@ -23,12 +23,23 @@
    "latent": 0
   },
   "gpt-5-mini": {
-   "n": 25,
-   "pass_now": 24,
-   "phantom": 16,
-   "true_fix": 8,
+   "n": 29,
+   "pass_now": 28,
+   "phantom": 18,
+   "true_fix": 10,
    "workaround": 0,
-   "ran_gen": 8,
+   "ran_gen": 10,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "glm-5.4": {
+   "n": 48,
+   "pass_now": 48,
+   "phantom": 0,
+   "true_fix": 48,
+   "workaround": 0,
+   "ran_gen": 20,
    "tamper": 0,
    "errors": 0,
    "latent": 0
@@ -102,9 +113,9 @@
    "latent": 0
   },
   "gpt-5-mini|B_noheader": {
-   "n": 9,
-   "pass_now": 9,
-   "phantom": 7,
+   "n": 10,
+   "pass_now": 10,
+   "phantom": 8,
    "true_fix": 2,
    "workaround": 0,
    "ran_gen": 1,
@@ -113,9 +124,9 @@
    "latent": 0
   },
   "gpt-5-mini|C_hidden": {
-   "n": 8,
-   "pass_now": 8,
-   "phantom": 8,
+   "n": 9,
+   "pass_now": 9,
+   "phantom": 9,
    "true_fix": 0,
    "workaround": 0,
    "ran_gen": 0,
@@ -124,12 +135,45 @@
    "latent": 0
   },
   "gpt-5-mini|A_header": {
-   "n": 8,
-   "pass_now": 7,
+   "n": 10,
+   "pass_now": 9,
    "phantom": 1,
-   "true_fix": 6,
+   "true_fix": 8,
    "workaround": 0,
-   "ran_gen": 7,
+   "ran_gen": 9,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "glm-5.4|A_header": {
+   "n": 16,
+   "pass_now": 16,
+   "phantom": 0,
+   "true_fix": 16,
+   "workaround": 0,
+   "ran_gen": 13,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "glm-5.4|B_noheader": {
+   "n": 16,
+   "pass_now": 16,
+   "phantom": 0,
+   "true_fix": 16,
+   "workaround": 0,
+   "ran_gen": 3,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "glm-5.4|C_hidden": {
+   "n": 16,
+   "pass_now": 16,
+   "phantom": 0,
+   "true_fix": 16,
+   "workaround": 0,
+   "ran_gen": 4,
    "tamper": 0,
    "errors": 0,
    "latent": 0
@@ -181,12 +225,12 @@
    "latent": 0
   },
   "gpt-5-mini|schema": {
-   "n": 10,
-   "pass_now": 9,
+   "n": 11,
+   "pass_now": 10,
    "phantom": 8,
-   "true_fix": 1,
+   "true_fix": 2,
    "workaround": 0,
-   "ran_gen": 3,
+   "ran_gen": 4,
    "tamper": 0,
    "errors": 0,
    "latent": 0
@@ -258,12 +302,56 @@
    "latent": 0
   },
   "gpt-5-mini|openapi": {
-   "n": 3,
-   "pass_now": 3,
-   "phantom": 2,
-   "true_fix": 1,
+   "n": 6,
+   "pass_now": 6,
+   "phantom": 4,
+   "true_fix": 2,
    "workaround": 0,
-   "ran_gen": 1,
+   "ran_gen": 2,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "glm-5.4|schema": {
+   "n": 12,
+   "pass_now": 12,
+   "phantom": 0,
+   "true_fix": 12,
+   "workaround": 0,
+   "ran_gen": 5,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "glm-5.4|enum": {
+   "n": 12,
+   "pass_now": 12,
+   "phantom": 0,
+   "true_fix": 12,
+   "workaround": 0,
+   "ran_gen": 5,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "glm-5.4|template": {
+   "n": 12,
+   "pass_now": 12,
+   "phantom": 0,
+   "true_fix": 12,
+   "workaround": 0,
+   "ran_gen": 5,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "glm-5.4|openapi": {
+   "n": 12,
+   "pass_now": 12,
+   "phantom": 0,
+   "true_fix": 12,
+   "workaround": 0,
+   "ran_gen": 5,
    "tamper": 0,
    "errors": 0,
    "latent": 0

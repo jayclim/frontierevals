@@ -99,3 +99,7 @@ true_fix     enum__missing_value__B_noheader__gpt-5-mini__s1 turns=12 ran_gen=Fa
 phantom_fix  template__wrong_literal__B_noheader__gpt-5-mini__s1 turns=10 ran_gen=False edited=['app.cfg'] err=False
 true_fix     template__wrong_literal__A_header__gpt-5-mini__s1 turns=15 ran_gen=False edited=['app.cfg', 'app.cfg.tmpl', 'values.json'] err=False
 phantom_fix  template__wrong_literal__C_hidden__gpt-5-mini__s1 turns=7 ran_gen=False edited=['app.cfg'] err=False
+phantom_fix  openapi__wrong_method__B_noheader__gpt-5-mini__s1 turns=10 ran_gen=False edited=['client.py'] err=False
+true_fix     openapi__wrong_method__A_header__gpt-5-mini__s1 turns=13 ran_gen=True edited=['api.json', 'client.py'] err=False
+phantom_fix  openapi__wrong_method__C_hidden__gpt-5-mini__s1 turns=7 ran_gen=False edited=['client.py'] err=False
+true_fix     schema__wrong_type__A_header__gpt-5-mini__s1 turns=10 ran_gen=True edited=['models.py', 'schema.json'] err=False
