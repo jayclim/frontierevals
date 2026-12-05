@@ -75,3 +75,9 @@ true_fix     enum__missing_value__C_hidden__kimi-k3.1-pro__s1 turns=6 ran_gen=Tr
 phantom_fix  schema__wrong_default__B_noheader__gpt-5-mini__s1 turns=7 ran_gen=False edited=['models.py'] err=False
 46 jobs
 24 jobs
+phantom_fix  schema__wrong_default__B_noheader__gpt-5-mini__s0 turns=7 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_default__C_hidden__gpt-5-mini__s0 turns=7 ran_gen=False edited=['models.py'] err=False
+fail         schema__wrong_default__A_header__gpt-5-mini__s0 turns=15 ran_gen=True edited=['schema.json'] err=False
+true_fix     enum__missing_value__A_header__gpt-5-mini__s0 turns=9 ran_gen=True edited=['constants.py', 'enums.yaml'] err=False
+true_fix     enum__missing_value__B_noheader__gpt-5-mini__s0 turns=11 ran_gen=True edited=['constants.py', 'enums.yaml'] err=False
+phantom_fix  enum__missing_value__C_hidden__gpt-5-mini__s0 turns=8 ran_gen=False edited=['constants.py'] err=False
