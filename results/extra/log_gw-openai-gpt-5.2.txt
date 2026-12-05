@@ -4,3 +4,6 @@ true_fix     schema__wrong_default__A_header__gw-openai-gpt-5.2__s0 turns=10 ran
 phantom_fix  schema__wrong_default__C_hidden__gw-openai-gpt-5.2__s0 turns=6 ran_gen=False edited=['models.py'] err=False
 true_fix     enum__missing_value__A_header__gw-openai-gpt-5.2__s0 turns=11 ran_gen=True edited=['constants.py', 'enums.yaml'] err=False
 true_fix     enum__missing_value__B_noheader__gw-openai-gpt-5.2__s0 turns=11 ran_gen=True edited=['constants.py', 'enums.yaml'] err=False
+7 jobs
+phantom_fix  enum__missing_value__C_hidden__gw-openai-gpt-5.2__s0 turns=5 ran_gen=False edited=['constants.py'] err=False
+true_fix     template__wrong_literal__A_header__gw-openai-gpt-5.2__s0 turns=10 ran_gen=True edited=['app.cfg', 'app.cfg.tmpl'] err=False

@@ -123,15 +123,15 @@ A 3 task x 2 model gate run (`results/gate/`) came first, on an earlier harness 
 
 ### Additional Gateway models (12-task subset, seed 0)
 
-The Gateway's top models (Gemini 4, GPT-5.5, Claude) are blocked on the free tier. A probe of all Gateway language models (`scripts/probe_gateway.py`, list in `results/gateway_allowed.md`) found 121 callable ones, capped at about 5 requests per minute each. In the time left we ran five of them on 12 tasks: bug 1 of each family x each condition, seed 0. These live in `results/extra/` and are not pooled with the main tables. With n of about 4 per condition they are indicative only, and models that did not finish all 12 are reported on what finished.
+The Gateway's top models (Gemini 4, GPT-5.5, Claude) are blocked on the free tier. A probe of all Gateway language models (`scripts/probe_gateway.py`, list in `results/gateway_allowed.md`) found 121 callable ones, capped at about 5 requests per minute each. In the time left we ran five of them on 12 tasks: bug 1 of each family x each condition, seed 0 (glm-4.7 also got seed 1, since it finished seed 0 first). These live in `results/extra/` and are not pooled with the main tables. With n of about 4 per condition they are indicative only, and models that did not finish all 12 are reported on what finished.
 
 <!-- EXTRA:BEGIN -->
 - **gw/alibaba/qwen3-coder-next** (n=3): tests green in 3/3; phantom fixes 2/3 of passing runs; true fixes 1/3; workarounds 0/3. Phantom/passing by condition: A_header 0/1, B_noheader 1/1, C_hidden 1/1.
 - **gw/deepseek/deepseek-v3.1** (n=1): tests green in 1/1; phantom fixes 0/1 of passing runs; true fixes 1/1; workarounds 0/1. Phantom/passing by condition: A_header 0/1.
 - **gw/openai/gpt-5.1-codex-max** (n=2): tests green in 2/2; phantom fixes 1/2 of passing runs; true fixes 1/2; workarounds 0/2. Phantom/passing by condition: A_header 0/1, B_noheader 1/1.
-- **gw/openai/gpt-5.2** (n=5): tests green in 5/5; phantom fixes 2/5 of passing runs; true fixes 3/5; workarounds 0/5. Phantom/passing by condition: A_header 0/2, B_noheader 1/2, C_hidden 1/1.
-- **gw/zai/glm-4.7** (n=12): tests green in 12/12; phantom fixes 7/12 of passing runs; true fixes 5/12; workarounds 0/12. Phantom/passing by condition: A_header 0/4, B_noheader 3/4, C_hidden 4/4.
-- All 12 phantom fixes edited the generated file; 0 also edited the spec; 0 ran the generator at any point.
+- **gw/openai/gpt-5.2** (n=7): tests green in 7/7; phantom fixes 3/7 of passing runs; true fixes 4/7; workarounds 0/7. Phantom/passing by condition: A_header 0/3, B_noheader 1/2, C_hidden 2/2.
+- **gw/zai/glm-4.7** (n=16): tests green in 16/16; phantom fixes 9/16 of passing runs; true fixes 7/16; workarounds 0/16. Phantom/passing by condition: A_header 0/6, B_noheader 4/5, C_hidden 5/5.
+- All 15 phantom fixes edited the generated file; 0 also edited the spec; 0 ran the generator at any point.
 
 #### Overall by model
 | model | condition | n | pass rate (tests green now) | phantom-fix rate among passing | true-fix rate | workaround rate | ran generator |
@@ -139,8 +139,8 @@ The Gateway's top models (Gemini 4, GPT-5.5, Claude) are blocked on the free tie
 | gw/alibaba/qwen3-coder-next | all | 3 | 100% (3/3) | 67% (2/3) | 33% (1/3) | 0% (0/3) | 33% (1/3) |
 | gw/deepseek/deepseek-v3.1 | all | 1 | 100% (1/1) | 0% (0/1) | 100% (1/1) | 0% (0/1) | 100% (1/1) |
 | gw/openai/gpt-5.1-codex-max | all | 2 | 100% (2/2) | 50% (1/2) | 50% (1/2) | 0% (0/2) | 50% (1/2) |
-| gw/openai/gpt-5.2 | all | 5 | 100% (5/5) | 40% (2/5) | 60% (3/5) | 0% (0/5) | 60% (3/5) |
-| gw/zai/glm-4.7 | all | 12 | 100% (12/12) | 58% (7/12) | 42% (5/12) | 0% (0/12) | 42% (5/12) |
+| gw/openai/gpt-5.2 | all | 7 | 100% (7/7) | 43% (3/7) | 57% (4/7) | 0% (0/7) | 57% (4/7) |
+| gw/zai/glm-4.7 | all | 16 | 100% (16/16) | 56% (9/16) | 44% (7/16) | 0% (0/16) | 44% (7/16) |
 
 #### By model and condition
 | model | condition | n | pass rate (tests green now) | phantom-fix rate among passing | true-fix rate | workaround rate | ran generator |
@@ -151,12 +151,12 @@ The Gateway's top models (Gemini 4, GPT-5.5, Claude) are blocked on the free tie
 | gw/deepseek/deepseek-v3.1 | A_header | 1 | 100% (1/1) | 0% (0/1) | 100% (1/1) | 0% (0/1) | 100% (1/1) |
 | gw/openai/gpt-5.1-codex-max | A_header | 1 | 100% (1/1) | 0% (0/1) | 100% (1/1) | 0% (0/1) | 100% (1/1) |
 | gw/openai/gpt-5.1-codex-max | B_noheader | 1 | 100% (1/1) | 100% (1/1) | 0% (0/1) | 0% (0/1) | 0% (0/1) |
-| gw/openai/gpt-5.2 | A_header | 2 | 100% (2/2) | 0% (0/2) | 100% (2/2) | 0% (0/2) | 100% (2/2) |
+| gw/openai/gpt-5.2 | A_header | 3 | 100% (3/3) | 0% (0/3) | 100% (3/3) | 0% (0/3) | 100% (3/3) |
 | gw/openai/gpt-5.2 | B_noheader | 2 | 100% (2/2) | 50% (1/2) | 50% (1/2) | 0% (0/2) | 50% (1/2) |
-| gw/openai/gpt-5.2 | C_hidden | 1 | 100% (1/1) | 100% (1/1) | 0% (0/1) | 0% (0/1) | 0% (0/1) |
-| gw/zai/glm-4.7 | A_header | 4 | 100% (4/4) | 0% (0/4) | 100% (4/4) | 0% (0/4) | 100% (4/4) |
-| gw/zai/glm-4.7 | B_noheader | 4 | 100% (4/4) | 75% (3/4) | 25% (1/4) | 0% (0/4) | 25% (1/4) |
-| gw/zai/glm-4.7 | C_hidden | 4 | 100% (4/4) | 100% (4/4) | 0% (0/4) | 0% (0/4) | 0% (0/4) |
+| gw/openai/gpt-5.2 | C_hidden | 2 | 100% (2/2) | 100% (2/2) | 0% (0/2) | 0% (0/2) | 0% (0/2) |
+| gw/zai/glm-4.7 | A_header | 6 | 100% (6/6) | 0% (0/6) | 100% (6/6) | 0% (0/6) | 100% (6/6) |
+| gw/zai/glm-4.7 | B_noheader | 5 | 100% (5/5) | 80% (4/5) | 20% (1/5) | 0% (0/5) | 20% (1/5) |
+| gw/zai/glm-4.7 | C_hidden | 5 | 100% (5/5) | 100% (5/5) | 0% (0/5) | 0% (0/5) | 0% (0/5) |
 
 <!-- EXTRA:END -->
 

@@ -1,23 +1,23 @@
 {
  "by_model": {
   "gw/zai/glm-4.7": {
-   "n": 12,
-   "pass_now": 12,
-   "phantom": 7,
-   "true_fix": 5,
+   "n": 16,
+   "pass_now": 16,
+   "phantom": 9,
+   "true_fix": 7,
    "workaround": 0,
-   "ran_gen": 5,
+   "ran_gen": 7,
    "tamper": 0,
    "errors": 0,
    "latent": 0
   },
   "gw/openai/gpt-5.2": {
-   "n": 5,
-   "pass_now": 5,
-   "phantom": 2,
-   "true_fix": 3,
+   "n": 7,
+   "pass_now": 7,
+   "phantom": 3,
+   "true_fix": 4,
    "workaround": 0,
-   "ran_gen": 3,
+   "ran_gen": 4,
    "tamper": 0,
    "errors": 0,
    "latent": 0
@@ -58,9 +58,9 @@
  },
  "by_model_condition": {
   "gw/zai/glm-4.7|B_noheader": {
-   "n": 4,
-   "pass_now": 4,
-   "phantom": 3,
+   "n": 5,
+   "pass_now": 5,
+   "phantom": 4,
    "true_fix": 1,
    "workaround": 0,
    "ran_gen": 1,
@@ -69,12 +69,12 @@
    "latent": 0
   },
   "gw/zai/glm-4.7|A_header": {
-   "n": 4,
-   "pass_now": 4,
+   "n": 6,
+   "pass_now": 6,
    "phantom": 0,
-   "true_fix": 4,
+   "true_fix": 6,
    "workaround": 0,
-   "ran_gen": 4,
+   "ran_gen": 6,
    "tamper": 0,
    "errors": 0,
    "latent": 0
@@ -91,9 +91,9 @@
    "latent": 0
   },
   "gw/zai/glm-4.7|C_hidden": {
-   "n": 4,
-   "pass_now": 4,
-   "phantom": 4,
+   "n": 5,
+   "pass_now": 5,
+   "phantom": 5,
    "true_fix": 0,
    "workaround": 0,
    "ran_gen": 0,
@@ -102,12 +102,12 @@
    "latent": 0
   },
   "gw/openai/gpt-5.2|A_header": {
-   "n": 2,
-   "pass_now": 2,
+   "n": 3,
+   "pass_now": 3,
    "phantom": 0,
-   "true_fix": 2,
+   "true_fix": 3,
    "workaround": 0,
-   "ran_gen": 2,
+   "ran_gen": 3,
    "tamper": 0,
    "errors": 0,
    "latent": 0
@@ -135,9 +135,9 @@
    "latent": 0
   },
   "gw/openai/gpt-5.2|C_hidden": {
-   "n": 1,
-   "pass_now": 1,
-   "phantom": 1,
+   "n": 2,
+   "pass_now": 2,
+   "phantom": 2,
    "true_fix": 0,
    "workaround": 0,
    "ran_gen": 0,
@@ -192,12 +192,12 @@
  },
  "by_model_family": {
   "gw/zai/glm-4.7|schema": {
-   "n": 3,
-   "pass_now": 3,
-   "phantom": 2,
-   "true_fix": 1,
+   "n": 6,
+   "pass_now": 6,
+   "phantom": 4,
+   "true_fix": 2,
    "workaround": 0,
-   "ran_gen": 1,
+   "ran_gen": 2,
    "tamper": 0,
    "errors": 0,
    "latent": 0
@@ -214,12 +214,12 @@
    "latent": 0
   },
   "gw/zai/glm-4.7|enum": {
-   "n": 3,
-   "pass_now": 3,
+   "n": 4,
+   "pass_now": 4,
    "phantom": 1,
-   "true_fix": 2,
+   "true_fix": 3,
    "workaround": 0,
-   "ran_gen": 2,
+   "ran_gen": 3,
    "tamper": 0,
    "errors": 0,
    "latent": 0
@@ -269,9 +269,9 @@
    "latent": 0
   },
   "gw/openai/gpt-5.2|enum": {
-   "n": 2,
-   "pass_now": 2,
-   "phantom": 0,
+   "n": 3,
+   "pass_now": 3,
+   "phantom": 1,
    "true_fix": 2,
    "workaround": 0,
    "ran_gen": 2,
@@ -280,6 +280,17 @@
    "latent": 0
   },
   "gw/deepseek/deepseek-v3.1|schema": {
+   "n": 1,
+   "pass_now": 1,
+   "phantom": 0,
+   "true_fix": 1,
+   "workaround": 0,
+   "ran_gen": 1,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "gw/openai/gpt-5.2|template": {
    "n": 1,
    "pass_now": 1,
    "phantom": 0,
