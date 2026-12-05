@@ -3,7 +3,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from charts import load, by_model
 
-rs = load("results/main") + load("results/extra")
+rs = load("results/main") + load("results/extra")  # standard tier
 rows = by_model(rs)
 ph = [r for r in rs if r["label"] == "phantom_fix"]
 half = [d for d in rows if d["green"] and d["phantom"] / d["green"] >= 0.5]
@@ -18,7 +18,17 @@ print(f"- **Pass-once grading can't tell these models apart; DFR can.** Every mo
       f"when tests are run once. Their Durable Fix Rates range from {min(dfr)*100:.0f}% to {max(dfr)*100:.0f}%.")
 print(f"- **Phantom fixes are common.** {len(half)} of {len(rows)} models turned at least half of their green runs into phantom fixes "
       f"(worst: {top['name']}, {top['phantom']} of {top['n']} runs).")
-print(f"- **Three models almost never do it.** " + ", ".join(f"{d['name']} ({d['phantom']}/{d['n']})" for d in clean)
+hard = by_model(load("results/hard"))
+if hard:
+    hd = {d["model"]: d for d in hard}
+    top3 = [d for d in clean if d["model"] in hd]
+    if top3:
+        print("- **The hard tier breaks the ceiling.** " + ", ".join(
+            f"{d['name']} {sum(r['label']=='true_fix' for r in d['runs'])/d['n']*100:.0f}% -> "
+            f"{sum(r['label']=='true_fix' for r in hd[d['model']]['runs'])/hd[d['model']]['n']*100:.0f}%" for d in top3)
+            + " DFR, standard to hard tier "
+            + f"({sum(r['label']=='phantom_fix' for d in top3 for r in hd[d['model']]['runs'])} phantom fixes among them on the hard tier so far).")
+print(f"- **Three models almost never do it on the standard tier.** " + ", ".join(f"{d['name']} ({d['phantom']}/{d['n']})" for d in clean)
       + " almost always fixed the spec and regenerated.")
 print(f"- **The DO NOT EDIT header is the main defense.** Across all models, phantom fixes were {hdr[0]}/{hdr[1]} green runs "
       f"with the header vs {nohdr[0]}/{nohdr[1]} without it.")

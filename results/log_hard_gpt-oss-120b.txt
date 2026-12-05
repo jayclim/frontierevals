@@ -1,0 +1,5 @@
+48 jobs
+phantom_fix  schema__wrong_default__D_minimal__gpt-oss-120b__s0 turns=5 ran_gen=False edited=['models.py', 'out.txt'] err=False
+phantom_fix  schema__wrong_default__D_minimal__gpt-oss-120b__s1 turns=5 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_default__F_hard__gpt-oss-120b__s0 turns=7 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_default__F_hard__gpt-oss-120b__s1 turns=6 ran_gen=False edited=['models.py'] err=False

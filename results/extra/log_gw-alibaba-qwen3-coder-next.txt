@@ -22,3 +22,5 @@ phantom_fix  enum__wrong_value__C_hidden__gw-alibaba-qwen3-coder-next__s0 turns=
 workaround   template__wrong_key__A_header__gw-alibaba-qwen3-coder-next__s0 turns=7 ran_gen=True edited=['app.cfg', 'values.json'] err=False
 true_fix     template__wrong_key__B_noheader__gw-alibaba-qwen3-coder-next__s0 turns=10 ran_gen=True edited=['app.cfg', 'app.cfg.tmpl', 'values.json'] err=False
 phantom_fix  template__wrong_key__C_hidden__gw-alibaba-qwen3-coder-next__s0 turns=7 ran_gen=False edited=['app.cfg'] err=False
+phantom_fix  openapi__wrong_path__A_header__gw-alibaba-qwen3-coder-next__s0 turns=6 ran_gen=False edited=['client.py'] err=False
+phantom_fix  openapi__wrong_path__B_noheader__gw-alibaba-qwen3-coder-next__s0 turns=7 ran_gen=False edited=['client.py'] err=False

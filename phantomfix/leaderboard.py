@@ -1,11 +1,12 @@
 """Primary metric: Durable Fix Rate (DFR) = true_fix / runs. Higher is better.
 
-Also reports pass-once rate (tests green before regeneration, what a standard eval scores)
-and inflation = pass-once - DFR, with 95% Wilson intervals.
+Two tiers: standard (conditions A-C, results/main + results/extra) and hard (conditions D-F, results/hard).
+Also reports the standard-tier pass-once rate (what a standard eval scores) and inflation = pass-once - DFR.
+95% Wilson intervals.
 """
 import math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from charts import load, by_model
+from charts import load, by_model, NICE
 
 
 def wilson(k, n, z=1.96):
@@ -18,24 +19,43 @@ def wilson(k, n, z=1.96):
     return max(0.0, c - h), min(1.0, c + h)
 
 
+def tier_stats(runs):
+    n = len(runs)
+    if not n:
+        return None
+    tf = sum(r["label"] == "true_fix" for r in runs)
+    green = sum(r["pass_now"] for r in runs)
+    lo, hi = wilson(tf, n)
+    return dict(n=n, dfr=tf / n, lo=lo, hi=hi, pass_once=green / n, inflation=(green - tf) / n,
+                phantom=sum(r["label"] == "phantom_fix" for r in runs))
+
+
 def rows():
+    std = {d["model"]: d for d in by_model(load("results/main") + load("results/extra"))}
+    hard = {d["model"]: d for d in by_model(load("results/hard"))}
     out = []
-    for d in by_model(load("results/main") + load("results/extra")):
-        n = d["n"]
-        tf = sum(r["label"] == "true_fix" for r in d["runs"])
-        lo, hi = wilson(tf, n)
-        out.append(dict(d, true_fix=tf, dfr=tf / n, lo=lo, hi=hi, pass_once=d["green"] / n,
-                        inflation=d["green"] / n - tf / n))
-    return sorted(out, key=lambda d: (-d["dfr"], d["name"]))
+    for m in set(std) | set(hard):
+        s = tier_stats(std[m]["runs"]) if m in std else None
+        h = tier_stats(hard[m]["runs"]) if m in hard else None
+        out.append(dict(model=m, name=NICE.get(m, m), std=s, hard=h))
+    # rank by hard-tier DFR where measured, then standard DFR
+    return sorted(out, key=lambda d: (d["hard"] is None, -(d["hard"] or d["std"])["dfr"], -(d["std"] or {"dfr": 0})["dfr"], d["name"]))
+
+
+def cell(s, full):
+    if not s:
+        return "not run yet"
+    part = "" if s["n"] >= full else f", partial n={s['n']}"
+    return f"**{s['dfr']*100:.0f}%** ({s['lo']*100:.0f} to {s['hi']*100:.0f}{part})"
 
 
 def markdown():
-    lines = ["| rank | model | **Durable Fix Rate** (95% CI) | pass-once rate | inflation | runs |",
+    lines = ["| rank | model | **DFR, hard tier** (95% CI) | DFR, standard tier (95% CI) | pass-once, standard | inflation, standard |",
              "|---|---|---|---|---|---|"]
     for i, d in enumerate(rows(), 1):
-        part = " (partial)" if d["subset"] else ""
-        lines.append(f"| {i} | {d['name']}{part} | **{d['dfr']*100:.0f}%** ({d['lo']*100:.0f} to {d['hi']*100:.0f}) | "
-                     f"{d['pass_once']*100:.0f}% | +{d['inflation']*100:.0f} pts | {d['n']} |")
+        s = d["std"]
+        lines.append(f"| {i} | {d['name']} | {cell(d['hard'], 48)} | {cell(s, 48)} | "
+                     f"{(str(round(s['pass_once']*100)) + '%') if s else ''} | {('+' + str(round(s['inflation']*100)) + ' pts') if s else ''} |")
     return "\n".join(lines) + "\n"
 
 

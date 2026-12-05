@@ -24,11 +24,11 @@ def one(task_root, meta, model, seed, out):
                    shell=True, cwd=repo, check=True)
     t0 = time.time()
     try:
-        log = run_agent(repo, model, seed=seed)
+        log = run_agent(repo, model, seed=seed, prompt_suffix=meta.get("prompt_suffix", ""))
     except Exception:
         log = {"error": traceback.format_exc(), "writes": [], "cmds": [], "turns": 0, "finished": False, "transcript": []}
     g = grade(os.path.join(task_root, meta["task_id"]), repo, meta, log["cmds"], work)
-    rec = dict(run_id=rid, task_id=meta["task_id"], family=meta["family"], bug=meta["bug"],
+    rec = dict(run_id=rid, task_id=meta["task_id"], family=meta["family"], bug=meta["bug"], tier=meta.get("tier", "standard"),
                condition=meta["condition"], model=model, seed=seed, turns=log["turns"],
                finished=log["finished"], empty_replies=log.get("empty_replies", 0), agent_error=log.get("error"), cmds=log["cmds"],
                seconds=round(time.time() - t0, 1), **g)

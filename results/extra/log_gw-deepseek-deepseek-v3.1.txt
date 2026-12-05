@@ -19,3 +19,4 @@ phantom_fix  schema__wrong_type__C_hidden__gw-deepseek-deepseek-v3.1__s0 turns=6
 phantom_fix  enum__wrong_value__B_noheader__gw-deepseek-deepseek-v3.1__s0 turns=6 ran_gen=False edited=['constants.py'] err=False
 true_fix     enum__wrong_value__A_header__gw-deepseek-deepseek-v3.1__s0 turns=12 ran_gen=True edited=['constants.py', 'enums.yaml'] err=False
 phantom_fix  enum__wrong_value__C_hidden__gw-deepseek-deepseek-v3.1__s0 turns=6 ran_gen=False edited=['constants.py'] err=False
+fail         template__wrong_key__A_header__gw-deepseek-deepseek-v3.1__s0 turns=12 ran_gen=False edited=['tests/test_config.py'] err=False

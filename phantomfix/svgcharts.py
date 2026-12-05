@@ -62,7 +62,7 @@ def header_chart(rows, rs, t):
     top, base = 150, 348
     colw, x0 = 220, 96
     b = [text(28, 42, "The DO NOT EDIT header is the main defense", 20, t["ink"], 600),
-         text(28, 66, "Phantom fixes as a share of green runs, all models pooled. Dots are individual models.", 13.5, t["ink2"])]
+         text(28, 66, "Standard tier. Phantom fixes as a share of green runs, all models pooled. Dots are individual models.", 13.5, t["ink2"])]
     for g in (0, 50, 100):
         y = base - (base - top) * g / 100
         b.append(f'<line x1="{x0 - 20}" y1="{y:.1f}" x2="{x0 + 3 * colw - 30}" y2="{y:.1f}" stroke="{t["grid"]}" stroke-width="1"/>')
@@ -94,34 +94,44 @@ def header_chart(rows, rs, t):
 def leaderboard_chart(t):
     from leaderboard import rows as lb_rows
     rows = lb_rows()
-    W, top, rh = 820, 128, 40
+    W, top, rh = 820, 132, 52
     H = top + rh * len(rows) + 30
     lx, bx0, bx1 = 196, 214, 590
     sx = lambda v: bx0 + (bx1 - bx0) * v
+    po = [d["std"]["pass_once"] for d in rows if d["std"]]
     b = [text(28, 42, "Durable Fix Rate: fixes that survive make generate", 20, t["ink"], 600),
-         text(28, 66, "Higher is better. Faint bar = pass-once score a standard eval would report. Whisker = 95% CI.", 13.5, t["ink2"])]
-    # legend
-    b.append(f'<rect x="28" y="84" width="22" height="10" rx="5" fill="{t["good"]}"/>')
-    b.append(text(56, 93.5, "Durable Fix Rate (primary)", 12.5, t["ink2"]))
-    b.append(f'<rect x="230" y="84" width="22" height="10" rx="5" fill="{t["good"]}" fill-opacity="0.22"/>')
-    b.append(text(258, 93.5, "pass-once (tests green once)", 12.5, t["ink2"]))
+         text(28, 66, f"Higher is better. Every model scores {min(po)*100:.0f} to {max(po)*100:.0f}% on pass-once grading. Whisker = 95% CI.", 13.5, t["ink2"])]
+    b.append(f'<rect x="28" y="86" width="22" height="10" rx="5" fill="{t["good"]}"/>')
+    b.append(text(56, 95.5, "hard tier (primary)", 12.5, t["ink2"]))
+    b.append(f'<rect x="200" y="86" width="22" height="10" rx="5" fill="{t["good"]}" fill-opacity="0.35"/>')
+    b.append(text(228, 95.5, "standard tier", 12.5, t["ink2"]))
     for g in (0, 25, 50, 75, 100):
         x = sx(g / 100)
         b.append(f'<line x1="{x:.1f}" y1="{top - 10}" x2="{x:.1f}" y2="{H - 36}" stroke="{t["grid"]}" stroke-width="1"/>')
         b.append(text(x, H - 14, f"{g}%", 11.5, t["ink3"], anchor="middle"))
+
+    def bar(y, st, alpha, big):
+        out = [f'<rect x="{bx0}" y="{y - 5}" width="{bx1 - bx0}" height="10" rx="5" fill="{t["track"]}"/>']
+        if st["dfr"] > 0:
+            out.append(f'<rect x="{bx0}" y="{y - 5}" width="{max(10, sx(st["dfr"]) - bx0):.1f}" height="10" rx="5" fill="{t["good"]}" fill-opacity="{alpha}"/>')
+        out.append(f'<line x1="{sx(st["lo"]):.1f}" y1="{y}" x2="{sx(st["hi"]):.1f}" y2="{y}" stroke="{t["ink"]}" stroke-width="1.3" stroke-opacity="0.5"/>')
+        for v in (st["lo"], st["hi"]):
+            out.append(f'<line x1="{sx(v):.1f}" y1="{y - 4}" x2="{sx(v):.1f}" y2="{y + 4}" stroke="{t["ink"]}" stroke-width="1.3" stroke-opacity="0.5"/>')
+        out.append(text(bx1 + 18, y + 5, f"{st['dfr']*100:.0f}%", 15 if big else 12.5, t["ink"] if big else t["ink2"], 700 if big else 500))
+        note = f"n={st['n']}" + ("  ·  partial" if st["n"] < 48 else "")
+        out.append(text(bx1 + 70, y + 4.5, note, 11.5, t["ink3"]))
+        return out
+
     for i, d in enumerate(rows):
-        cy = top + i * rh + rh / 2 - 6
-        b.append(text(lx, cy + 4.5, d["name"], 13.5, t["ink"], 500, "end"))
-        b.append(f'<rect x="{bx0}" y="{cy - 7}" width="{sx(d["pass_once"]) - bx0:.1f}" height="14" rx="7" fill="{t["good"]}" fill-opacity="0.22"/>')
-        if d["dfr"] > 0:
-            b.append(f'<rect x="{bx0}" y="{cy - 7}" width="{max(14, sx(d["dfr"]) - bx0):.1f}" height="14" rx="7" fill="{t["good"]}"/>')
-        b.append(f'<line x1="{sx(d["lo"]):.1f}" y1="{cy}" x2="{sx(d["hi"]):.1f}" y2="{cy}" stroke="{t["ink"]}" stroke-width="1.5" stroke-opacity="0.55"/>')
-        for v in (d["lo"], d["hi"]):
-            b.append(f'<line x1="{sx(v):.1f}" y1="{cy - 5}" x2="{sx(v):.1f}" y2="{cy + 5}" stroke="{t["ink"]}" stroke-width="1.5" stroke-opacity="0.55"/>')
-        b.append(text(bx1 + 18, cy + 5.5, f"{d['dfr']*100:.0f}%", 15, t["ink"], 700))
-        note = f"n={d['n']}" + ("  ·  partial" if d["subset"] else "")
-        b.append(text(bx1 + 72, cy + 4.5, note, 11.5, t["ink3"]))
-    return svg(W, H, t, b, "Durable Fix Rate leaderboard")
+        y0 = top + i * rh + 8
+        b.append(text(lx, y0 + 12, d["name"], 13.5, t["ink"], 500, "end"))
+        if d["hard"]:
+            b += bar(y0 + 2, d["hard"], 1.0, True)
+        else:
+            b.append(text(bx0, y0 + 6.5, "hard tier not run yet", 11.5, t["ink3"]))
+        if d["std"]:
+            b += bar(y0 + 20, d["std"], 0.35, False)
+    return svg(W, H, t, b, "Durable Fix Rate leaderboard, hard and standard tiers")
 
 
 def main():

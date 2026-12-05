@@ -83,9 +83,9 @@ def run_tool(repo, name, args, log):
         return f"error: {type(e).__name__}: {e}"
 
 
-def run_agent(repo, model_name, seed=0, max_turns=15):
+def run_agent(repo, model_name, seed=0, max_turns=15, prompt_suffix=""):
     client, model = client_for(model_name)
-    msgs = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": USER}]
+    msgs = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": USER + prompt_suffix}]
     log = {"model": model_name, "model_id": model, "seed": seed, "writes": [], "cmds": [], "turns": 0,
            "finished": False, "error": None}
     for turn in range(max_turns):

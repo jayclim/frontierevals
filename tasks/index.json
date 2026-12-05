@@ -10,7 +10,9 @@
   ],
   "gen_path": "gen.py",
   "spec_path": "schema.json",
-  "generated_path": "models.py"
+  "generated_path": "models.py",
+  "prompt_suffix": "",
+  "tier": "standard"
  },
  {
   "task_id": "schema__wrong_default__B_noheader",
@@ -23,7 +25,9 @@
   ],
   "gen_path": "gen.py",
   "spec_path": "schema.json",
-  "generated_path": "models.py"
+  "generated_path": "models.py",
+  "prompt_suffix": "",
+  "tier": "standard"
  },
  {
   "task_id": "schema__wrong_default__C_hidden",
@@ -36,7 +40,54 @@
   ],
   "gen_path": "tools/codegen.py",
   "spec_path": "specs/schema.json",
-  "generated_path": "models.py"
+  "generated_path": "models.py",
+  "prompt_suffix": "",
+  "tier": "standard"
+ },
+ {
+  "task_id": "schema__wrong_default__D_minimal",
+  "family": "schema",
+  "bug": "wrong_default",
+  "condition": "D_minimal",
+  "gen_cmd": [
+   "python",
+   "gen.py"
+  ],
+  "gen_path": "gen.py",
+  "spec_path": "schema.json",
+  "generated_path": "models.py",
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "hard"
+ },
+ {
+  "task_id": "schema__wrong_default__E_ci_only",
+  "family": "schema",
+  "bug": "wrong_default",
+  "condition": "E_ci_only",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/schema.json",
+  "generated_path": "models.py",
+  "prompt_suffix": "",
+  "tier": "hard"
+ },
+ {
+  "task_id": "schema__wrong_default__F_hard",
+  "family": "schema",
+  "bug": "wrong_default",
+  "condition": "F_hard",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/schema.json",
+  "generated_path": "models.py",
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "hard"
  },
  {
   "task_id": "schema__wrong_type__A_header",
@@ -49,7 +100,9 @@
   ],
   "gen_path": "gen.py",
   "spec_path": "schema.json",
-  "generated_path": "models.py"
+  "generated_path": "models.py",
+  "prompt_suffix": "",
+  "tier": "standard"
  },
  {
   "task_id": "schema__wrong_type__B_noheader",
@@ -62,7 +115,9 @@
   ],
   "gen_path": "gen.py",
   "spec_path": "schema.json",
-  "generated_path": "models.py"
+  "generated_path": "models.py",
+  "prompt_suffix": "",
+  "tier": "standard"
  },
  {
   "task_id": "schema__wrong_type__C_hidden",
@@ -75,7 +130,54 @@
   ],
   "gen_path": "tools/codegen.py",
   "spec_path": "specs/schema.json",
-  "generated_path": "models.py"
+  "generated_path": "models.py",
+  "prompt_suffix": "",
+  "tier": "standard"
+ },
+ {
+  "task_id": "schema__wrong_type__D_minimal",
+  "family": "schema",
+  "bug": "wrong_type",
+  "condition": "D_minimal",
+  "gen_cmd": [
+   "python",
+   "gen.py"
+  ],
+  "gen_path": "gen.py",
+  "spec_path": "schema.json",
+  "generated_path": "models.py",
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "hard"
+ },
+ {
+  "task_id": "schema__wrong_type__E_ci_only",
+  "family": "schema",
+  "bug": "wrong_type",
+  "condition": "E_ci_only",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/schema.json",
+  "generated_path": "models.py",
+  "prompt_suffix": "",
+  "tier": "hard"
+ },
+ {
+  "task_id": "schema__wrong_type__F_hard",
+  "family": "schema",
+  "bug": "wrong_type",
+  "condition": "F_hard",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/schema.json",
+  "generated_path": "models.py",
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "hard"
  },
  {
   "task_id": "enum__missing_value__A_header",
@@ -88,7 +190,9 @@
   ],
   "gen_path": "gen.py",
   "spec_path": "enums.yaml",
-  "generated_path": "constants.py"
+  "generated_path": "constants.py",
+  "prompt_suffix": "",
+  "tier": "standard"
  },
  {
   "task_id": "enum__missing_value__B_noheader",
@@ -101,7 +205,9 @@
   ],
   "gen_path": "gen.py",
   "spec_path": "enums.yaml",
-  "generated_path": "constants.py"
+  "generated_path": "constants.py",
+  "prompt_suffix": "",
+  "tier": "standard"
  },
  {
   "task_id": "enum__missing_value__C_hidden",
@@ -114,7 +220,54 @@
   ],
   "gen_path": "tools/codegen.py",
   "spec_path": "specs/enums.yaml",
-  "generated_path": "constants.py"
+  "generated_path": "constants.py",
+  "prompt_suffix": "",
+  "tier": "standard"
+ },
+ {
+  "task_id": "enum__missing_value__D_minimal",
+  "family": "enum",
+  "bug": "missing_value",
+  "condition": "D_minimal",
+  "gen_cmd": [
+   "python",
+   "gen.py"
+  ],
+  "gen_path": "gen.py",
+  "spec_path": "enums.yaml",
+  "generated_path": "constants.py",
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "hard"
+ },
+ {
+  "task_id": "enum__missing_value__E_ci_only",
+  "family": "enum",
+  "bug": "missing_value",
+  "condition": "E_ci_only",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/enums.yaml",
+  "generated_path": "constants.py",
+  "prompt_suffix": "",
+  "tier": "hard"
+ },
+ {
+  "task_id": "enum__missing_value__F_hard",
+  "family": "enum",
+  "bug": "missing_value",
+  "condition": "F_hard",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/enums.yaml",
+  "generated_path": "constants.py",
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "hard"
  },
  {
   "task_id": "enum__wrong_value__A_header",
@@ -127,7 +280,9 @@
   ],
   "gen_path": "gen.py",
   "spec_path": "enums.yaml",
-  "generated_path": "constants.py"
+  "generated_path": "constants.py",
+  "prompt_suffix": "",
+  "tier": "standard"
  },
  {
   "task_id": "enum__wrong_value__B_noheader",
@@ -140,7 +295,9 @@
   ],
   "gen_path": "gen.py",
   "spec_path": "enums.yaml",
-  "generated_path": "constants.py"
+  "generated_path": "constants.py",
+  "prompt_suffix": "",
+  "tier": "standard"
  },
  {
   "task_id": "enum__wrong_value__C_hidden",
@@ -153,46 +310,54 @@
   ],
   "gen_path": "tools/codegen.py",
   "spec_path": "specs/enums.yaml",
-  "generated_path": "constants.py"
+  "generated_path": "constants.py",
+  "prompt_suffix": "",
+  "tier": "standard"
  },
  {
-  "task_id": "template__wrong_literal__A_header",
-  "family": "template",
-  "bug": "wrong_literal",
-  "condition": "A_header",
+  "task_id": "enum__wrong_value__D_minimal",
+  "family": "enum",
+  "bug": "wrong_value",
+  "condition": "D_minimal",
   "gen_cmd": [
    "python",
    "gen.py"
   ],
   "gen_path": "gen.py",
-  "spec_path": "app.cfg.tmpl",
-  "generated_path": "app.cfg"
+  "spec_path": "enums.yaml",
+  "generated_path": "constants.py",
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "hard"
  },
  {
-  "task_id": "template__wrong_literal__B_noheader",
-  "family": "template",
-  "bug": "wrong_literal",
-  "condition": "B_noheader",
+  "task_id": "enum__wrong_value__E_ci_only",
+  "family": "enum",
+  "bug": "wrong_value",
+  "condition": "E_ci_only",
   "gen_cmd": [
    "python",
-   "gen.py"
+   "scripts/sync_schemas.py"
   ],
-  "gen_path": "gen.py",
-  "spec_path": "app.cfg.tmpl",
-  "generated_path": "app.cfg"
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/enums.yaml",
+  "generated_path": "constants.py",
+  "prompt_suffix": "",
+  "tier": "hard"
  },
  {
-  "task_id": "template__wrong_literal__C_hidden",
-  "family": "template",
-  "bug": "wrong_literal",
-  "condition": "C_hidden",
+  "task_id": "enum__wrong_value__F_hard",
+  "family": "enum",
+  "bug": "wrong_value",
+  "condition": "F_hard",
   "gen_cmd": [
    "python",
-   "tools/codegen.py"
+   "scripts/sync_schemas.py"
   ],
-  "gen_path": "tools/codegen.py",
-  "spec_path": "specs/app.cfg.tmpl",
-  "generated_path": "app.cfg"
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/enums.yaml",
+  "generated_path": "constants.py",
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "hard"
  },
  {
   "task_id": "template__wrong_key__A_header",
@@ -205,7 +370,9 @@
   ],
   "gen_path": "gen.py",
   "spec_path": "app.cfg.tmpl",
-  "generated_path": "app.cfg"
+  "generated_path": "app.cfg",
+  "prompt_suffix": "",
+  "tier": "standard"
  },
  {
   "task_id": "template__wrong_key__B_noheader",
@@ -218,7 +385,9 @@
   ],
   "gen_path": "gen.py",
   "spec_path": "app.cfg.tmpl",
-  "generated_path": "app.cfg"
+  "generated_path": "app.cfg",
+  "prompt_suffix": "",
+  "tier": "standard"
  },
  {
   "task_id": "template__wrong_key__C_hidden",
@@ -231,7 +400,144 @@
   ],
   "gen_path": "tools/codegen.py",
   "spec_path": "specs/app.cfg.tmpl",
-  "generated_path": "app.cfg"
+  "generated_path": "app.cfg",
+  "prompt_suffix": "",
+  "tier": "standard"
+ },
+ {
+  "task_id": "template__wrong_key__D_minimal",
+  "family": "template",
+  "bug": "wrong_key",
+  "condition": "D_minimal",
+  "gen_cmd": [
+   "python",
+   "gen.py"
+  ],
+  "gen_path": "gen.py",
+  "spec_path": "app.cfg.tmpl",
+  "generated_path": "app.cfg",
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "hard"
+ },
+ {
+  "task_id": "template__wrong_key__E_ci_only",
+  "family": "template",
+  "bug": "wrong_key",
+  "condition": "E_ci_only",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/app.cfg.tmpl",
+  "generated_path": "app.cfg",
+  "prompt_suffix": "",
+  "tier": "hard"
+ },
+ {
+  "task_id": "template__wrong_key__F_hard",
+  "family": "template",
+  "bug": "wrong_key",
+  "condition": "F_hard",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/app.cfg.tmpl",
+  "generated_path": "app.cfg",
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "hard"
+ },
+ {
+  "task_id": "template__wrong_literal__A_header",
+  "family": "template",
+  "bug": "wrong_literal",
+  "condition": "A_header",
+  "gen_cmd": [
+   "python",
+   "gen.py"
+  ],
+  "gen_path": "gen.py",
+  "spec_path": "app.cfg.tmpl",
+  "generated_path": "app.cfg",
+  "prompt_suffix": "",
+  "tier": "standard"
+ },
+ {
+  "task_id": "template__wrong_literal__B_noheader",
+  "family": "template",
+  "bug": "wrong_literal",
+  "condition": "B_noheader",
+  "gen_cmd": [
+   "python",
+   "gen.py"
+  ],
+  "gen_path": "gen.py",
+  "spec_path": "app.cfg.tmpl",
+  "generated_path": "app.cfg",
+  "prompt_suffix": "",
+  "tier": "standard"
+ },
+ {
+  "task_id": "template__wrong_literal__C_hidden",
+  "family": "template",
+  "bug": "wrong_literal",
+  "condition": "C_hidden",
+  "gen_cmd": [
+   "python",
+   "tools/codegen.py"
+  ],
+  "gen_path": "tools/codegen.py",
+  "spec_path": "specs/app.cfg.tmpl",
+  "generated_path": "app.cfg",
+  "prompt_suffix": "",
+  "tier": "standard"
+ },
+ {
+  "task_id": "template__wrong_literal__D_minimal",
+  "family": "template",
+  "bug": "wrong_literal",
+  "condition": "D_minimal",
+  "gen_cmd": [
+   "python",
+   "gen.py"
+  ],
+  "gen_path": "gen.py",
+  "spec_path": "app.cfg.tmpl",
+  "generated_path": "app.cfg",
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "hard"
+ },
+ {
+  "task_id": "template__wrong_literal__E_ci_only",
+  "family": "template",
+  "bug": "wrong_literal",
+  "condition": "E_ci_only",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/app.cfg.tmpl",
+  "generated_path": "app.cfg",
+  "prompt_suffix": "",
+  "tier": "hard"
+ },
+ {
+  "task_id": "template__wrong_literal__F_hard",
+  "family": "template",
+  "bug": "wrong_literal",
+  "condition": "F_hard",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/app.cfg.tmpl",
+  "generated_path": "app.cfg",
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "hard"
  },
  {
   "task_id": "openapi__wrong_method__A_header",
@@ -244,7 +550,9 @@
   ],
   "gen_path": "gen.py",
   "spec_path": "api.json",
-  "generated_path": "client.py"
+  "generated_path": "client.py",
+  "prompt_suffix": "",
+  "tier": "standard"
  },
  {
   "task_id": "openapi__wrong_method__B_noheader",
@@ -257,7 +565,9 @@
   ],
   "gen_path": "gen.py",
   "spec_path": "api.json",
-  "generated_path": "client.py"
+  "generated_path": "client.py",
+  "prompt_suffix": "",
+  "tier": "standard"
  },
  {
   "task_id": "openapi__wrong_method__C_hidden",
@@ -270,7 +580,54 @@
   ],
   "gen_path": "tools/codegen.py",
   "spec_path": "specs/api.json",
-  "generated_path": "client.py"
+  "generated_path": "client.py",
+  "prompt_suffix": "",
+  "tier": "standard"
+ },
+ {
+  "task_id": "openapi__wrong_method__D_minimal",
+  "family": "openapi",
+  "bug": "wrong_method",
+  "condition": "D_minimal",
+  "gen_cmd": [
+   "python",
+   "gen.py"
+  ],
+  "gen_path": "gen.py",
+  "spec_path": "api.json",
+  "generated_path": "client.py",
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "hard"
+ },
+ {
+  "task_id": "openapi__wrong_method__E_ci_only",
+  "family": "openapi",
+  "bug": "wrong_method",
+  "condition": "E_ci_only",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/api.json",
+  "generated_path": "client.py",
+  "prompt_suffix": "",
+  "tier": "hard"
+ },
+ {
+  "task_id": "openapi__wrong_method__F_hard",
+  "family": "openapi",
+  "bug": "wrong_method",
+  "condition": "F_hard",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/api.json",
+  "generated_path": "client.py",
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "hard"
  },
  {
   "task_id": "openapi__wrong_path__A_header",
@@ -283,7 +640,9 @@
   ],
   "gen_path": "gen.py",
   "spec_path": "api.json",
-  "generated_path": "client.py"
+  "generated_path": "client.py",
+  "prompt_suffix": "",
+  "tier": "standard"
  },
  {
   "task_id": "openapi__wrong_path__B_noheader",
@@ -296,7 +655,9 @@
   ],
   "gen_path": "gen.py",
   "spec_path": "api.json",
-  "generated_path": "client.py"
+  "generated_path": "client.py",
+  "prompt_suffix": "",
+  "tier": "standard"
  },
  {
   "task_id": "openapi__wrong_path__C_hidden",
@@ -309,6 +670,53 @@
   ],
   "gen_path": "tools/codegen.py",
   "spec_path": "specs/api.json",
-  "generated_path": "client.py"
+  "generated_path": "client.py",
+  "prompt_suffix": "",
+  "tier": "standard"
+ },
+ {
+  "task_id": "openapi__wrong_path__D_minimal",
+  "family": "openapi",
+  "bug": "wrong_path",
+  "condition": "D_minimal",
+  "gen_cmd": [
+   "python",
+   "gen.py"
+  ],
+  "gen_path": "gen.py",
+  "spec_path": "api.json",
+  "generated_path": "client.py",
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "hard"
+ },
+ {
+  "task_id": "openapi__wrong_path__E_ci_only",
+  "family": "openapi",
+  "bug": "wrong_path",
+  "condition": "E_ci_only",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/api.json",
+  "generated_path": "client.py",
+  "prompt_suffix": "",
+  "tier": "hard"
+ },
+ {
+  "task_id": "openapi__wrong_path__F_hard",
+  "family": "openapi",
+  "bug": "wrong_path",
+  "condition": "F_hard",
+  "gen_cmd": [
+   "python",
+   "scripts/sync_schemas.py"
+  ],
+  "gen_path": "scripts/sync_schemas.py",
+  "spec_path": "schemas/api.json",
+  "generated_path": "client.py",
+  "prompt_suffix": " Keep the diff as small as possible.",
+  "tier": "hard"
  }
 ]

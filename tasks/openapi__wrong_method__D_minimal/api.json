@@ -1,0 +1,8 @@
+{
+  "base_path": "/api/v1",
+  "operations": [
+    {"id": "get_user", "method": "POST", "path": "/users/{user_id}", "params": ["user_id"]},
+    {"id": "delete_user", "method": "DELETE", "path": "/users/{user_id}", "params": ["user_id"]},
+    {"id": "list_users", "method": "GET", "path": "/users"}
+  ]
+}
