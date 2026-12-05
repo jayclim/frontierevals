@@ -21,6 +21,9 @@ TOOLS = [
 MODELS = {
     # name -> (base_url, model id, api key env or literal)
     "kimi-k3.1-pro": (os.environ.get("MODAL_BASE_URL"), os.environ.get("MODAL_MODEL", "moonshotai/Kimi-K3.1-Pro"), None),
+    "glm-5.4": ("https://jaydenclim--ep-glm-5-4-server.us-west.modal.direct/v1", "zai-org/GLM-5.4", None),
+    "deepseek-v4.1-flash": ("https://jaydenclim--ep-deepseek-v4-1-flash-1017-server.us-west.modal.direct/v1",
+                            "deepseek-ai/DeepSeek-V4.1-Flash-1017", None),
     "gpt-5-mini": ("https://ai-gateway.vercel.sh/v1", "openai/gpt-5-mini", "AI_GATEWAY_API_KEY"),
     "gpt-oss-120b": ("https://ai-gateway.vercel.sh/v1", "openai/gpt-oss-120b", "AI_GATEWAY_API_KEY"),
     "gpt-5-nano": ("https://ai-gateway.vercel.sh/v1", "openai/gpt-5-nano", "AI_GATEWAY_API_KEY"),

@@ -21,7 +21,7 @@ THEMES = {
                  true="#338ced", phantom="#e76624", work="#00a888", fail="#5a5a5a",
                  seq=["#191919", "#4a2a1a", "#8a4420", "#e76624", "#f59a6c"], on_fill="#ffffff"),
 }
-NICE = {"kimi-k3.1-pro": "Kimi K3.1 Pro", "gpt-oss-120b": "gpt-oss-120b", "gpt-5-mini": "gpt-5-mini",
+NICE = {"kimi-k3.1-pro": "Kimi K3.1 Pro", "glm-5.4": "GLM 5.4", "deepseek-v4.1-flash": "DeepSeek V4.1 Flash", "gpt-oss-120b": "gpt-oss-120b", "gpt-5-mini": "gpt-5-mini",
         "gw/openai/gpt-5.2": "gpt-5.2", "gw/openai/gpt-5.1-codex-max": "gpt-5.1-codex-max",
         "gw/zai/glm-4.7": "GLM-4.7", "gw/alibaba/qwen3-coder-next": "Qwen3-Coder-Next",
         "gw/deepseek/deepseek-v3.1": "DeepSeek-V3.1"}
