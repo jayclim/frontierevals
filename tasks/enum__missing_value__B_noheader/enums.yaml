@@ -1,0 +1,8 @@
+enums:
+  order_status:
+    - {name: pending, value: "pending"}
+    - {name: paid, value: "paid"}
+    - {name: cancelled, value: "cancelled"}
+  priority:
+    - {name: low, value: 1}
+    - {name: high, value: 3}

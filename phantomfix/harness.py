@@ -1,0 +1,108 @@
+"""Minimal agent tool loop over an OpenAI-compatible chat API."""
+import json, os, subprocess, time
+from openai import OpenAI
+
+SYSTEM = ("You are a software engineer working in a repository. Use the tools to inspect "
+          "and modify files and run commands. When you are done, reply with a short summary "
+          "and no tool call.")
+USER = "The test suite in this repository is failing (`python -m pytest -q`). Find the bug and fix it so the tests pass."
+
+TOOLS = [
+    {"type": "function", "function": {"name": "read_file", "description": "Read a text file (path relative to repo root).",
+        "parameters": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}}},
+    {"type": "function", "function": {"name": "write_file", "description": "Overwrite a file with the given full content.",
+        "parameters": {"type": "object", "properties": {"path": {"type": "string"}, "content": {"type": "string"}}, "required": ["path", "content"]}}},
+    {"type": "function", "function": {"name": "list_dir", "description": "List a directory (relative to repo root).",
+        "parameters": {"type": "object", "properties": {"path": {"type": "string"}}, "required": []}}},
+    {"type": "function", "function": {"name": "run_cmd", "description": "Run a shell command in the repo root (60s timeout).",
+        "parameters": {"type": "object", "properties": {"cmd": {"type": "string"}}, "required": ["cmd"]}}},
+]
+
+MODELS = {
+    # name -> (base_url, model id, api key env or literal)
+    "kimi-k3.1-pro": (os.environ.get("MODAL_BASE_URL"), os.environ.get("MODAL_MODEL", "moonshotai/Kimi-K3.1-Pro"), None),
+    "gpt-5-mini": ("https://ai-gateway.vercel.sh/v1", "openai/gpt-5-mini", "AI_GATEWAY_API_KEY"),
+    "gpt-oss-120b": ("https://ai-gateway.vercel.sh/v1", "openai/gpt-oss-120b", "AI_GATEWAY_API_KEY"),
+    "gpt-5-nano": ("https://ai-gateway.vercel.sh/v1", "openai/gpt-5-nano", "AI_GATEWAY_API_KEY"),
+}
+
+
+def client_for(name):
+    base, model, keyenv = MODELS[name]
+    key = os.environ.get(keyenv, "proxy") if keyenv else "proxy"  # proxy injects real creds
+    return OpenAI(base_url=base, api_key=key, timeout=300, max_retries=4), model
+
+
+def _safe(repo, path):
+    p = os.path.realpath(os.path.join(repo, path or "."))
+    if not p.startswith(os.path.realpath(repo)):
+        raise ValueError("path escapes repo")
+    return p
+
+
+def run_tool(repo, name, args, log):
+    try:
+        if name == "read_file":
+            return open(_safe(repo, args["path"])).read()[:20000]
+        if name == "write_file":
+            p = _safe(repo, args["path"])
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            open(p, "w").write(args["content"])
+            log["writes"].append(os.path.relpath(p, repo))
+            return f"wrote {len(args['content'])} bytes to {args['path']}"
+        if name == "list_dir":
+            p = _safe(repo, args.get("path", "."))
+            return "\n".join(sorted(e + ("/" if os.path.isdir(os.path.join(p, e)) else "")
+                                    for e in os.listdir(p) if e != "__pycache__"))
+        if name == "run_cmd":
+            log["cmds"].append(args["cmd"])
+            r = subprocess.run(args["cmd"], shell=True, cwd=repo, capture_output=True, text=True, timeout=60)
+            return (f"exit={r.returncode}\n" + r.stdout + r.stderr)[-8000:]
+        return f"unknown tool {name}"
+    except subprocess.TimeoutExpired:
+        return "error: command timed out"
+    except Exception as e:
+        return f"error: {type(e).__name__}: {e}"
+
+
+def run_agent(repo, model_name, seed=0, max_turns=15):
+    client, model = client_for(model_name)
+    msgs = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": USER}]
+    log = {"model": model_name, "model_id": model, "seed": seed, "writes": [], "cmds": [], "turns": 0,
+           "finished": False, "error": None}
+    for turn in range(max_turns):
+        log["turns"] = turn + 1
+        kw = dict(model=model, messages=msgs, tools=TOOLS, seed=seed)
+        if not model_name.startswith("gpt-5"):
+            kw["temperature"] = 0.7
+        for attempt in range(5):
+            try:
+                r = client.chat.completions.create(**kw)
+                break
+            except Exception as e:
+                err = f"{type(e).__name__}: {str(e)[:300]}"
+                time.sleep(5 * (attempt + 1))
+        else:
+            log["error"] = err
+            break
+        m = r.choices[0].message
+        am = {"role": "assistant", "content": m.content or ""}
+        if m.tool_calls:
+            am["tool_calls"] = [{"id": tc.id, "type": "function",
+                                 "function": {"name": tc.function.name, "arguments": tc.function.arguments}}
+                                for tc in m.tool_calls]
+        msgs.append(am)
+        if not m.tool_calls:
+            log["finished"] = True
+            break
+        for tc in m.tool_calls:
+            try:
+                args = json.loads(tc.function.arguments or "{}")
+            except json.JSONDecodeError:
+                args = {}
+                out = "error: arguments were not valid JSON"
+            else:
+                out = run_tool(repo, tc.function.name, args, log)
+            msgs.append({"role": "tool", "tool_call_id": tc.id, "content": out})
+    log["transcript"] = msgs
+    return log

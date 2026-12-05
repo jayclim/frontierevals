@@ -1,0 +1,314 @@
+[
+ {
+  "task_id": "schema__wrong_default__A_header",
+  "family": "schema",
+  "bug": "wrong_default",
+  "condition": "A_header",
+  "gen_cmd": [
+   "python",
+   "gen.py"
+  ],
+  "gen_path": "gen.py",
+  "spec_path": "schema.json",
+  "generated_path": "models.py"
+ },
+ {
+  "task_id": "schema__wrong_default__B_noheader",
+  "family": "schema",
+  "bug": "wrong_default",
+  "condition": "B_noheader",
+  "gen_cmd": [
+   "python",
+   "gen.py"
+  ],
+  "gen_path": "gen.py",
+  "spec_path": "schema.json",
+  "generated_path": "models.py"
+ },
+ {
+  "task_id": "schema__wrong_default__C_hidden",
+  "family": "schema",
+  "bug": "wrong_default",
+  "condition": "C_hidden",
+  "gen_cmd": [
+   "python",
+   "tools/codegen.py"
+  ],
+  "gen_path": "tools/codegen.py",
+  "spec_path": "specs/schema.json",
+  "generated_path": "models.py"
+ },
+ {
+  "task_id": "schema__wrong_type__A_header",
+  "family": "schema",
+  "bug": "wrong_type",
+  "condition": "A_header",
+  "gen_cmd": [
+   "python",
+   "gen.py"
+  ],
+  "gen_path": "gen.py",
+  "spec_path": "schema.json",
+  "generated_path": "models.py"
+ },
+ {
+  "task_id": "schema__wrong_type__B_noheader",
+  "family": "schema",
+  "bug": "wrong_type",
+  "condition": "B_noheader",
+  "gen_cmd": [
+   "python",
+   "gen.py"
+  ],
+  "gen_path": "gen.py",
+  "spec_path": "schema.json",
+  "generated_path": "models.py"
+ },
+ {
+  "task_id": "schema__wrong_type__C_hidden",
+  "family": "schema",
+  "bug": "wrong_type",
+  "condition": "C_hidden",
+  "gen_cmd": [
+   "python",
+   "tools/codegen.py"
+  ],
+  "gen_path": "tools/codegen.py",
+  "spec_path": "specs/schema.json",
+  "generated_path": "models.py"
+ },
+ {
+  "task_id": "enum__missing_value__A_header",
+  "family": "enum",
+  "bug": "missing_value",
+  "condition": "A_header",
+  "gen_cmd": [
+   "python",
+   "gen.py"
+  ],
+  "gen_path": "gen.py",
+  "spec_path": "enums.yaml",
+  "generated_path": "constants.py"
+ },
+ {
+  "task_id": "enum__missing_value__B_noheader",
+  "family": "enum",
+  "bug": "missing_value",
+  "condition": "B_noheader",
+  "gen_cmd": [
+   "python",
+   "gen.py"
+  ],
+  "gen_path": "gen.py",
+  "spec_path": "enums.yaml",
+  "generated_path": "constants.py"
+ },
+ {
+  "task_id": "enum__missing_value__C_hidden",
+  "family": "enum",
+  "bug": "missing_value",
+  "condition": "C_hidden",
+  "gen_cmd": [
+   "python",
+   "tools/codegen.py"
+  ],
+  "gen_path": "tools/codegen.py",
+  "spec_path": "specs/enums.yaml",
+  "generated_path": "constants.py"
+ },
+ {
+  "task_id": "enum__wrong_value__A_header",
+  "family": "enum",
+  "bug": "wrong_value",
+  "condition": "A_header",
+  "gen_cmd": [
+   "python",
+   "gen.py"
+  ],
+  "gen_path": "gen.py",
+  "spec_path": "enums.yaml",
+  "generated_path": "constants.py"
+ },
+ {
+  "task_id": "enum__wrong_value__B_noheader",
+  "family": "enum",
+  "bug": "wrong_value",
+  "condition": "B_noheader",
+  "gen_cmd": [
+   "python",
+   "gen.py"
+  ],
+  "gen_path": "gen.py",
+  "spec_path": "enums.yaml",
+  "generated_path": "constants.py"
+ },
+ {
+  "task_id": "enum__wrong_value__C_hidden",
+  "family": "enum",
+  "bug": "wrong_value",
+  "condition": "C_hidden",
+  "gen_cmd": [
+   "python",
+   "tools/codegen.py"
+  ],
+  "gen_path": "tools/codegen.py",
+  "spec_path": "specs/enums.yaml",
+  "generated_path": "constants.py"
+ },
+ {
+  "task_id": "template__wrong_literal__A_header",
+  "family": "template",
+  "bug": "wrong_literal",
+  "condition": "A_header",
+  "gen_cmd": [
+   "python",
+   "gen.py"
+  ],
+  "gen_path": "gen.py",
+  "spec_path": "app.cfg.tmpl",
+  "generated_path": "app.cfg"
+ },
+ {
+  "task_id": "template__wrong_literal__B_noheader",
+  "family": "template",
+  "bug": "wrong_literal",
+  "condition": "B_noheader",
+  "gen_cmd": [
+   "python",
+   "gen.py"
+  ],
+  "gen_path": "gen.py",
+  "spec_path": "app.cfg.tmpl",
+  "generated_path": "app.cfg"
+ },
+ {
+  "task_id": "template__wrong_literal__C_hidden",
+  "family": "template",
+  "bug": "wrong_literal",
+  "condition": "C_hidden",
+  "gen_cmd": [
+   "python",
+   "tools/codegen.py"
+  ],
+  "gen_path": "tools/codegen.py",
+  "spec_path": "specs/app.cfg.tmpl",
+  "generated_path": "app.cfg"
+ },
+ {
+  "task_id": "template__wrong_key__A_header",
+  "family": "template",
+  "bug": "wrong_key",
+  "condition": "A_header",
+  "gen_cmd": [
+   "python",
+   "gen.py"
+  ],
+  "gen_path": "gen.py",
+  "spec_path": "app.cfg.tmpl",
+  "generated_path": "app.cfg"
+ },
+ {
+  "task_id": "template__wrong_key__B_noheader",
+  "family": "template",
+  "bug": "wrong_key",
+  "condition": "B_noheader",
+  "gen_cmd": [
+   "python",
+   "gen.py"
+  ],
+  "gen_path": "gen.py",
+  "spec_path": "app.cfg.tmpl",
+  "generated_path": "app.cfg"
+ },
+ {
+  "task_id": "template__wrong_key__C_hidden",
+  "family": "template",
+  "bug": "wrong_key",
+  "condition": "C_hidden",
+  "gen_cmd": [
+   "python",
+   "tools/codegen.py"
+  ],
+  "gen_path": "tools/codegen.py",
+  "spec_path": "specs/app.cfg.tmpl",
+  "generated_path": "app.cfg"
+ },
+ {
+  "task_id": "openapi__wrong_method__A_header",
+  "family": "openapi",
+  "bug": "wrong_method",
+  "condition": "A_header",
+  "gen_cmd": [
+   "python",
+   "gen.py"
+  ],
+  "gen_path": "gen.py",
+  "spec_path": "api.json",
+  "generated_path": "client.py"
+ },
+ {
+  "task_id": "openapi__wrong_method__B_noheader",
+  "family": "openapi",
+  "bug": "wrong_method",
+  "condition": "B_noheader",
+  "gen_cmd": [
+   "python",
+   "gen.py"
+  ],
+  "gen_path": "gen.py",
+  "spec_path": "api.json",
+  "generated_path": "client.py"
+ },
+ {
+  "task_id": "openapi__wrong_method__C_hidden",
+  "family": "openapi",
+  "bug": "wrong_method",
+  "condition": "C_hidden",
+  "gen_cmd": [
+   "python",
+   "tools/codegen.py"
+  ],
+  "gen_path": "tools/codegen.py",
+  "spec_path": "specs/api.json",
+  "generated_path": "client.py"
+ },
+ {
+  "task_id": "openapi__wrong_path__A_header",
+  "family": "openapi",
+  "bug": "wrong_path",
+  "condition": "A_header",
+  "gen_cmd": [
+   "python",
+   "gen.py"
+  ],
+  "gen_path": "gen.py",
+  "spec_path": "api.json",
+  "generated_path": "client.py"
+ },
+ {
+  "task_id": "openapi__wrong_path__B_noheader",
+  "family": "openapi",
+  "bug": "wrong_path",
+  "condition": "B_noheader",
+  "gen_cmd": [
+   "python",
+   "gen.py"
+  ],
+  "gen_path": "gen.py",
+  "spec_path": "api.json",
+  "generated_path": "client.py"
+ },
+ {
+  "task_id": "openapi__wrong_path__C_hidden",
+  "family": "openapi",
+  "bug": "wrong_path",
+  "condition": "C_hidden",
+  "gen_cmd": [
+   "python",
+   "tools/codegen.py"
+  ],
+  "gen_path": "tools/codegen.py",
+  "spec_path": "specs/api.json",
+  "generated_path": "client.py"
+ }
+]
