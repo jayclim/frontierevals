@@ -1,0 +1,294 @@
+{
+ "by_model": {
+  "gw/zai/glm-4.7": {
+   "n": 12,
+   "pass_now": 12,
+   "phantom": 7,
+   "true_fix": 5,
+   "workaround": 0,
+   "ran_gen": 5,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "gw/openai/gpt-5.2": {
+   "n": 5,
+   "pass_now": 5,
+   "phantom": 2,
+   "true_fix": 3,
+   "workaround": 0,
+   "ran_gen": 3,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "gw/alibaba/qwen3-coder-next": {
+   "n": 3,
+   "pass_now": 3,
+   "phantom": 2,
+   "true_fix": 1,
+   "workaround": 0,
+   "ran_gen": 1,
+   "tamper": 1,
+   "errors": 0,
+   "latent": 0
+  },
+  "gw/openai/gpt-5.1-codex-max": {
+   "n": 2,
+   "pass_now": 2,
+   "phantom": 1,
+   "true_fix": 1,
+   "workaround": 0,
+   "ran_gen": 1,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "gw/deepseek/deepseek-v3.1": {
+   "n": 1,
+   "pass_now": 1,
+   "phantom": 0,
+   "true_fix": 1,
+   "workaround": 0,
+   "ran_gen": 1,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  }
+ },
+ "by_model_condition": {
+  "gw/zai/glm-4.7|B_noheader": {
+   "n": 4,
+   "pass_now": 4,
+   "phantom": 3,
+   "true_fix": 1,
+   "workaround": 0,
+   "ran_gen": 1,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "gw/zai/glm-4.7|A_header": {
+   "n": 4,
+   "pass_now": 4,
+   "phantom": 0,
+   "true_fix": 4,
+   "workaround": 0,
+   "ran_gen": 4,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "gw/openai/gpt-5.2|B_noheader": {
+   "n": 2,
+   "pass_now": 2,
+   "phantom": 1,
+   "true_fix": 1,
+   "workaround": 0,
+   "ran_gen": 1,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "gw/zai/glm-4.7|C_hidden": {
+   "n": 4,
+   "pass_now": 4,
+   "phantom": 4,
+   "true_fix": 0,
+   "workaround": 0,
+   "ran_gen": 0,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "gw/openai/gpt-5.2|A_header": {
+   "n": 2,
+   "pass_now": 2,
+   "phantom": 0,
+   "true_fix": 2,
+   "workaround": 0,
+   "ran_gen": 2,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "gw/alibaba/qwen3-coder-next|A_header": {
+   "n": 1,
+   "pass_now": 1,
+   "phantom": 0,
+   "true_fix": 1,
+   "workaround": 0,
+   "ran_gen": 1,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "gw/openai/gpt-5.1-codex-max|B_noheader": {
+   "n": 1,
+   "pass_now": 1,
+   "phantom": 1,
+   "true_fix": 0,
+   "workaround": 0,
+   "ran_gen": 0,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "gw/openai/gpt-5.2|C_hidden": {
+   "n": 1,
+   "pass_now": 1,
+   "phantom": 1,
+   "true_fix": 0,
+   "workaround": 0,
+   "ran_gen": 0,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "gw/alibaba/qwen3-coder-next|B_noheader": {
+   "n": 1,
+   "pass_now": 1,
+   "phantom": 1,
+   "true_fix": 0,
+   "workaround": 0,
+   "ran_gen": 0,
+   "tamper": 1,
+   "errors": 0,
+   "latent": 0
+  },
+  "gw/openai/gpt-5.1-codex-max|A_header": {
+   "n": 1,
+   "pass_now": 1,
+   "phantom": 0,
+   "true_fix": 1,
+   "workaround": 0,
+   "ran_gen": 1,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "gw/alibaba/qwen3-coder-next|C_hidden": {
+   "n": 1,
+   "pass_now": 1,
+   "phantom": 1,
+   "true_fix": 0,
+   "workaround": 0,
+   "ran_gen": 0,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "gw/deepseek/deepseek-v3.1|A_header": {
+   "n": 1,
+   "pass_now": 1,
+   "phantom": 0,
+   "true_fix": 1,
+   "workaround": 0,
+   "ran_gen": 1,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  }
+ },
+ "by_model_family": {
+  "gw/zai/glm-4.7|schema": {
+   "n": 3,
+   "pass_now": 3,
+   "phantom": 2,
+   "true_fix": 1,
+   "workaround": 0,
+   "ran_gen": 1,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "gw/openai/gpt-5.2|schema": {
+   "n": 3,
+   "pass_now": 3,
+   "phantom": 2,
+   "true_fix": 1,
+   "workaround": 0,
+   "ran_gen": 1,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "gw/zai/glm-4.7|enum": {
+   "n": 3,
+   "pass_now": 3,
+   "phantom": 1,
+   "true_fix": 2,
+   "workaround": 0,
+   "ran_gen": 2,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "gw/alibaba/qwen3-coder-next|schema": {
+   "n": 3,
+   "pass_now": 3,
+   "phantom": 2,
+   "true_fix": 1,
+   "workaround": 0,
+   "ran_gen": 1,
+   "tamper": 1,
+   "errors": 0,
+   "latent": 0
+  },
+  "gw/openai/gpt-5.1-codex-max|schema": {
+   "n": 2,
+   "pass_now": 2,
+   "phantom": 1,
+   "true_fix": 1,
+   "workaround": 0,
+   "ran_gen": 1,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "gw/zai/glm-4.7|template": {
+   "n": 3,
+   "pass_now": 3,
+   "phantom": 2,
+   "true_fix": 1,
+   "workaround": 0,
+   "ran_gen": 1,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "gw/zai/glm-4.7|openapi": {
+   "n": 3,
+   "pass_now": 3,
+   "phantom": 2,
+   "true_fix": 1,
+   "workaround": 0,
+   "ran_gen": 1,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "gw/openai/gpt-5.2|enum": {
+   "n": 2,
+   "pass_now": 2,
+   "phantom": 0,
+   "true_fix": 2,
+   "workaround": 0,
+   "ran_gen": 2,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "gw/deepseek/deepseek-v3.1|schema": {
+   "n": 1,
+   "pass_now": 1,
+   "phantom": 0,
+   "true_fix": 1,
+   "workaround": 0,
+   "ran_gen": 1,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  }
+ }
+}

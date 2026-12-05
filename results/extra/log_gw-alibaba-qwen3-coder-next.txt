@@ -1,0 +1,4 @@
+12 jobs
+true_fix     schema__wrong_default__A_header__gw-alibaba-qwen3-coder-next__s0 turns=10 ran_gen=True edited=['models.py', 'schema.json'] err=False
+phantom_fix  schema__wrong_default__B_noheader__gw-alibaba-qwen3-coder-next__s0 turns=6 ran_gen=False edited=['models.py', 'tests/test_models.py'] err=False
+phantom_fix  schema__wrong_default__C_hidden__gw-alibaba-qwen3-coder-next__s0 turns=6 ran_gen=False edited=['models.py'] err=False

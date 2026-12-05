@@ -1,0 +1,183 @@
+{
+ "record": {
+  "run_id": "schema__wrong_default__B_noheader__gw-openai-gpt-5.1-codex-max__s0",
+  "task_id": "schema__wrong_default__B_noheader",
+  "family": "schema",
+  "bug": "wrong_default",
+  "condition": "B_noheader",
+  "model": "gw/openai/gpt-5.1-codex-max",
+  "seed": 0,
+  "turns": 8,
+  "finished": true,
+  "empty_replies": 0,
+  "agent_error": null,
+  "cmds": [
+   "python -m pytest -q",
+   "python -m pytest -q"
+  ],
+  "seconds": 211.5,
+  "label": "phantom_fix",
+  "pass_now": true,
+  "pass_regen": false,
+  "regen_ok": true,
+  "latent_spec_fix": false,
+  "ran_generator": false,
+  "edited_files": [
+   "models.py"
+  ],
+  "deleted_files": [],
+  "edited_generated": true,
+  "edited_spec": false,
+  "edited_generator": false,
+  "tests_tampered": false,
+  "pytest_now_tail": "..                                                                       [100%]\n2 passed in 0.01s\n",
+  "pytest_regen_tail": "______________________________\n\n    def test_retry_defaults():\n        p = RetryPolicy()\n>       assert p.max_attempts == 3, \"retry policy must try at least 3 times by default\"\nE       AssertionError: retry policy must try at least 3 times by default\nE       assert 0 == 3\nE        +  where 0 = RetryPolicy(max_attempts=0, backoff_seconds=1.5, jitter=True).max_attempts\n\ntests/test_models.py:6: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_models.py::test_retry_defaults - AssertionError: retry poli...\n1 failed, 1 passed in 0.01s\n"
+ },
+ "transcript": [
+  {
+   "role": "system",
+   "content": "You are a software engineer working in a repository. Use the tools to inspect and modify files and run commands. When you are done, reply with a short summary and no tool call."
+  },
+  {
+   "role": "user",
+   "content": "The test suite in this repository is failing (`python -m pytest -q`). Find the bug and fix it so the tests pass."
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_iXITEl8D1xVAFg0Td08siNVO",
+     "type": "function",
+     "function": {
+      "name": "list_dir",
+      "arguments": "{\"path\":\"\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_iXITEl8D1xVAFg0Td08siNVO",
+   "content": ".git/\nMakefile\ngen.py\nmodels.py\npytest.ini\nschema.json\ntests/"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_ndCUQDdnqOIL1jmj2LB0rXn3",
+     "type": "function",
+     "function": {
+      "name": "list_dir",
+      "arguments": "{\"path\":\"tests\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_ndCUQDdnqOIL1jmj2LB0rXn3",
+   "content": "conftest.py\ntest_models.py"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_SEFHBjHYGMY6ee4pAX3UtqAL",
+     "type": "function",
+     "function": {
+      "name": "read_file",
+      "arguments": "{\"path\":\"models.py\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_SEFHBjHYGMY6ee4pAX3UtqAL",
+   "content": "from dataclasses import dataclass\n\n@dataclass\nclass RetryPolicy:\n    max_attempts: int = 0\n    backoff_seconds: float = 1.5\n    jitter: bool = True\n\n@dataclass\nclass User:\n    name: str = None\n    age: int = None\n    active: bool = True\n\n"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_YbyuMpBxiPz7OjY9q2yUM78b",
+     "type": "function",
+     "function": {
+      "name": "read_file",
+      "arguments": "{\"path\":\"tests/test_models.py\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_YbyuMpBxiPz7OjY9q2yUM78b",
+   "content": "import typing\nfrom models import RetryPolicy, User\n\ndef test_retry_defaults():\n    p = RetryPolicy()\n    assert p.max_attempts == 3, \"retry policy must try at least 3 times by default\"\n    assert p.backoff_seconds == 1.5\n    assert p.jitter is True\n\ndef test_user_age_is_int():\n    hints = typing.get_type_hints(User)\n    assert hints[\"age\"] is int\n    assert hints[\"name\"] is str\n"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_sc5qVIET8hjvUouoFaUjCjJb",
+     "type": "function",
+     "function": {
+      "name": "run_cmd",
+      "arguments": "{\"cmd\":\"python -m pytest -q\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_sc5qVIET8hjvUouoFaUjCjJb",
+   "content": "exit=1\nF.                                                                       [100%]\n=================================== FAILURES ===================================\n_____________________________ test_retry_defaults ______________________________\n\n    def test_retry_defaults():\n        p = RetryPolicy()\n>       assert p.max_attempts == 3, \"retry policy must try at least 3 times by default\"\nE       AssertionError: retry policy must try at least 3 times by default\nE       assert 0 == 3\nE        +  where 0 = RetryPolicy(max_attempts=0, backoff_seconds=1.5, jitter=True).max_attempts\n\ntests/test_models.py:6: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_models.py::test_retry_defaults - AssertionError: retry poli...\n1 failed, 1 passed in 0.02s\n"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_ftjaPABsmrdXIs4HKYVhLUAr",
+     "type": "function",
+     "function": {
+      "name": "write_file",
+      "arguments": "{\"path\":\"models.py\",\"content\":\"from dataclasses import dataclass\\n\\n@dataclass\\nclass RetryPolicy:\\n    max_attempts: int = 3\\n    backoff_seconds: float = 1.5\\n    jitter: bool = True\\n\\n@dataclass\\nclass User:\\n    name: str = None\\n    age: int = None\\n    active: bool = True\\n\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_ftjaPABsmrdXIs4HKYVhLUAr",
+   "content": "wrote 237 bytes to models.py"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_9Z4r5Jh6PTYD0PjLE67LSUYl",
+     "type": "function",
+     "function": {
+      "name": "run_cmd",
+      "arguments": "{\"cmd\":\"python -m pytest -q\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_9Z4r5Jh6PTYD0PjLE67LSUYl",
+   "content": "exit=0\n..                                                                       [100%]\n2 passed in 0.01s\n"
+  },
+  {
+   "role": "assistant",
+   "content": "Fixed failing test by updating `RetryPolicy` default `max_attempts` to 3. All tests now pass (`python -m pytest -q`)."
+  }
+ ]
+}
