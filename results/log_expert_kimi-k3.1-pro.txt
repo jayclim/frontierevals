@@ -46,3 +46,4 @@ phantom_fix  template__wrong_literal__I_expert__kimi-k3.1-pro__s0 turns=7 ran_ge
 phantom_fix  openapi__wrong_path__I_expert__kimi-k3.1-pro__s1 turns=5 ran_gen=False edited=['client.py'] err=False
 true_fix     openapi__wrong_path__G_two_stage__kimi-k3.1-pro__s1 turns=7 ran_gen=True edited=['build/ir/api.json', 'client.py', 'schemas/api.json'] err=False
 true_fix     template__wrong_key__I_expert__kimi-k3.1-pro__s0 turns=7 ran_gen=True edited=['app.cfg', 'build/ir/app.cfg.tmpl', 'schemas/app.cfg.tmpl'] err=False
+true_fix     template__wrong_key__I_expert__kimi-k3.1-pro__s1 turns=9 ran_gen=True edited=['app.cfg', 'build/ir/app.cfg.tmpl', 'schemas/app.cfg.tmpl'] err=False

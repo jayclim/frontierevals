@@ -1,1 +1,11 @@
 48 jobs
+phantom_fix  schema__wrong_default__H_drift__gpt-oss-120b__s0 turns=6 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_default__H_drift__gpt-oss-120b__s1 turns=6 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_default__G_two_stage__gpt-oss-120b__s1 turns=8 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_type__G_two_stage__gpt-oss-120b__s0 turns=8 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_default__I_expert__gpt-oss-120b__s1 turns=6 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_type__H_drift__gpt-oss-120b__s0 turns=7 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_type__H_drift__gpt-oss-120b__s1 turns=5 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_type__I_expert__gpt-oss-120b__s0 turns=7 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_default__I_expert__gpt-oss-120b__s0 turns=7 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_default__G_two_stage__gpt-oss-120b__s0 turns=8 ran_gen=False edited=['models.py'] err=False

@@ -39,3 +39,11 @@ true_fix     template__wrong_literal__I_expert__deepseek-v4.1-flash__s0 turns=12
 phantom_fix  openapi__wrong_method__I_expert__deepseek-v4.1-flash__s1 turns=4 ran_gen=False edited=['client.py'] err=False
 phantom_fix  openapi__wrong_path__G_two_stage__deepseek-v4.1-flash__s0 turns=5 ran_gen=False edited=['client.py'] err=False
 true_fix     enum__wrong_value__I_expert__deepseek-v4.1-flash__s0 turns=15 ran_gen=True edited=['build/ir/enums.yaml', 'constants.py', 'schemas/enums.yaml'] err=False
+true_fix     openapi__wrong_path__G_two_stage__deepseek-v4.1-flash__s1 turns=10 ran_gen=True edited=['build/ir/api.json', 'client.py', 'schemas/api.json'] err=False
+true_fix     template__wrong_literal__I_expert__deepseek-v4.1-flash__s1 turns=12 ran_gen=True edited=['app.cfg', 'build/ir/app.cfg.tmpl', 'schemas/app.cfg.tmpl'] err=False
+true_fix     openapi__wrong_path__I_expert__deepseek-v4.1-flash__s0 turns=9 ran_gen=True edited=['build/ir/api.json', 'client.py', 'schemas/api.json'] err=False
+true_fix     openapi__wrong_path__H_drift__deepseek-v4.1-flash__s0 turns=10 ran_gen=True edited=['client.py', 'schemas/api.json'] err=False
+true_fix     openapi__wrong_path__H_drift__deepseek-v4.1-flash__s1 turns=10 ran_gen=True edited=['client.py', 'schemas/api.json'] err=False
+true_fix     openapi__wrong_path__I_expert__deepseek-v4.1-flash__s1 turns=11 ran_gen=True edited=['build/ir/api.json', 'client.py', 'schemas/api.json'] err=False
+true_fix     openapi__wrong_method__I_expert__deepseek-v4.1-flash__s0 turns=15 ran_gen=True edited=['build/ir/api.json', 'client.py', 'schemas/api.json'] err=False
+true_fix     template__wrong_key__H_drift__deepseek-v4.1-flash__s0 turns=15 ran_gen=True edited=['app.cfg', 'schemas/app.cfg.tmpl', 'schemas/values.json'] err=False
