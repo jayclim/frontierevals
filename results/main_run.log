@@ -90,3 +90,4 @@ phantom_fix  openapi__wrong_method__C_hidden__gpt-5-mini__s0 turns=7 ran_gen=Fal
 phantom_fix  schema__wrong_type__B_noheader__gpt-5-mini__s0 turns=7 ran_gen=False edited=['models.py'] err=False
 true_fix     schema__wrong_type__A_header__gpt-5-mini__s0 turns=10 ran_gen=True edited=['models.py', 'schema.json'] err=False
 phantom_fix  schema__wrong_type__C_hidden__gpt-5-mini__s0 turns=7 ran_gen=False edited=['models.py'] err=False
+31 jobs

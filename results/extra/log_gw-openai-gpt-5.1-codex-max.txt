@@ -6,3 +6,4 @@ true_fix     enum__missing_value__A_header__gw-openai-gpt-5.1-codex-max__s0 turn
 phantom_fix  schema__wrong_default__C_hidden__gw-openai-gpt-5.1-codex-max__s0 turns=7 ran_gen=False edited=['models.py'] err=False
 phantom_fix  enum__missing_value__C_hidden__gw-openai-gpt-5.1-codex-max__s0 turns=7 ran_gen=False edited=['constants.py'] err=False
 phantom_fix  enum__missing_value__B_noheader__gw-openai-gpt-5.1-codex-max__s0 turns=10 ran_gen=False edited=['constants.py'] err=False
+18 jobs

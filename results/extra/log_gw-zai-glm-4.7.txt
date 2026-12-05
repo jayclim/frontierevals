@@ -24,3 +24,4 @@ phantom_fix  template__wrong_literal__C_hidden__gw-zai-glm-4.7__s1 turns=7 ran_g
 phantom_fix  openapi__wrong_method__B_noheader__gw-zai-glm-4.7__s1 turns=6 ran_gen=False edited=['client.py'] err=False
 true_fix     openapi__wrong_method__A_header__gw-zai-glm-4.7__s1 turns=9 ran_gen=True edited=['api.json', 'client.py'] err=False
 phantom_fix  openapi__wrong_method__C_hidden__gw-zai-glm-4.7__s1 turns=7 ran_gen=False edited=['client.py'] err=False
+12 jobs

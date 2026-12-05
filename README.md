@@ -121,9 +121,9 @@ Phantom fixes: 46. Of these, edited the generated file: 46; also edited the spec
 
 A 3 task x 2 model gate run (`results/gate/`) came first, on an earlier harness version: the work copy sat inside this repo's git tree and there was no empty-reply nudge. It is not included in the tables. Kimi got 3/3 true fixes there and gpt-5-mini got 2 phantom fixes and 1 true fix.
 
-### Additional Gateway models (12-task subset, seed 0)
+### Additional Gateway models (balanced task subset)
 
-The Gateway's top models (Gemini 4, GPT-5.5, Claude) are blocked on the free tier. A probe of all Gateway language models (`scripts/probe_gateway.py`, list in `results/gateway_allowed.md`) found 121 callable ones, capped at about 5 requests per minute each. In the time left we ran five of them on 12 tasks: bug 1 of each family x each condition, seed 0 (glm-4.7 also got seed 1, since it finished seed 0 first). These live in `results/extra/` and are not pooled with the main tables. With n of about 4 per condition they are indicative only, and models that did not finish all 12 are reported on what finished.
+The Gateway's top models (Gemini 4, GPT-5.5, Claude) are blocked on the free tier. A probe of all Gateway language models (`scripts/probe_gateway.py`, list in `results/gateway_allowed.md`) found 121 callable ones, capped at about 5 requests per minute each. We ran five of them in a balanced task order: the first 12 tasks are bug 1 of each family x each condition, then bug 2. Seed 0 throughout, and glm-4.7 also has seed 1 for the first 12 tasks. Runs continued after the submission deadline, so later commits have larger n. These live in `results/extra/` and are not pooled with the main tables. With n of about 4 per condition they are indicative only, and models that did not finish all 12 are reported on what finished.
 
 <!-- EXTRA:BEGIN -->
 - **gw/alibaba/qwen3-coder-next** (n=7): tests green in 7/7; phantom fixes 4/7 of passing runs; true fixes 3/7; workarounds 0/7. Phantom/passing by condition: A_header 0/2, B_noheader 2/3, C_hidden 2/2.

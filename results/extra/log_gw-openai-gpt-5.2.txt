@@ -12,3 +12,4 @@ phantom_fix  template__wrong_literal__C_hidden__gw-openai-gpt-5.2__s0 turns=6 ra
 phantom_fix  openapi__wrong_method__B_noheader__gw-openai-gpt-5.2__s0 turns=6 ran_gen=False edited=['client.py'] err=False
 true_fix     openapi__wrong_method__A_header__gw-openai-gpt-5.2__s0 turns=9 ran_gen=True edited=['api.json', 'client.py'] err=False
 phantom_fix  openapi__wrong_method__C_hidden__gw-openai-gpt-5.2__s0 turns=6 ran_gen=False edited=['client.py'] err=False
+12 jobs
