@@ -3,8 +3,8 @@
 cd "$(dirname "$0")/.."
 while true; do
   sleep 600
-  python3 phantomfix/inject_readme.py results/main >/dev/null 2>&1
-  git add -A README.md results
+  python3 phantomfix/inject_readme.py >/dev/null 2>&1
+  git add -A README.md docs results
   if ! git diff --cached --quiet; then
     git commit -qm "Update results (runs continuing after deadline)
 

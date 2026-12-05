@@ -12,12 +12,12 @@
    "latent": 0
   },
   "gw/openai/gpt-5.2": {
-   "n": 18,
-   "pass_now": 18,
-   "phantom": 9,
-   "true_fix": 9,
+   "n": 20,
+   "pass_now": 20,
+   "phantom": 10,
+   "true_fix": 10,
    "workaround": 0,
-   "ran_gen": 7,
+   "ran_gen": 8,
    "tamper": 0,
    "errors": 0,
    "latent": 0
@@ -45,12 +45,12 @@
    "latent": 0
   },
   "gw/deepseek/deepseek-v3.1": {
-   "n": 7,
-   "pass_now": 7,
-   "phantom": 4,
-   "true_fix": 3,
+   "n": 9,
+   "pass_now": 9,
+   "phantom": 5,
+   "true_fix": 4,
    "workaround": 0,
-   "ran_gen": 3,
+   "ran_gen": 4,
    "tamper": 0,
    "errors": 0,
    "latent": 0
@@ -80,9 +80,9 @@
    "latent": 0
   },
   "gw/openai/gpt-5.2|B_noheader": {
-   "n": 6,
-   "pass_now": 6,
-   "phantom": 3,
+   "n": 7,
+   "pass_now": 7,
+   "phantom": 4,
    "true_fix": 3,
    "workaround": 0,
    "ran_gen": 1,
@@ -102,12 +102,12 @@
    "latent": 0
   },
   "gw/openai/gpt-5.2|A_header": {
-   "n": 6,
-   "pass_now": 6,
+   "n": 7,
+   "pass_now": 7,
    "phantom": 0,
-   "true_fix": 6,
+   "true_fix": 7,
    "workaround": 0,
-   "ran_gen": 6,
+   "ran_gen": 7,
    "tamper": 0,
    "errors": 0,
    "latent": 0
@@ -179,12 +179,12 @@
    "latent": 0
   },
   "gw/deepseek/deepseek-v3.1|A_header": {
-   "n": 2,
-   "pass_now": 2,
+   "n": 3,
+   "pass_now": 3,
    "phantom": 0,
-   "true_fix": 2,
+   "true_fix": 3,
    "workaround": 0,
-   "ran_gen": 2,
+   "ran_gen": 3,
    "tamper": 0,
    "errors": 0,
    "latent": 0
@@ -212,9 +212,9 @@
    "latent": 0
   },
   "gw/deepseek/deepseek-v3.1|C_hidden": {
-   "n": 2,
-   "pass_now": 2,
-   "phantom": 2,
+   "n": 3,
+   "pass_now": 3,
+   "phantom": 3,
    "true_fix": 0,
    "workaround": 0,
    "ran_gen": 0,
@@ -324,12 +324,12 @@
    "latent": 0
   },
   "gw/openai/gpt-5.2|template": {
-   "n": 3,
-   "pass_now": 3,
-   "phantom": 1,
-   "true_fix": 2,
+   "n": 5,
+   "pass_now": 5,
+   "phantom": 2,
+   "true_fix": 3,
    "workaround": 0,
-   "ran_gen": 1,
+   "ran_gen": 2,
    "tamper": 0,
    "errors": 0,
    "latent": 0
@@ -412,12 +412,12 @@
    "latent": 0
   },
   "gw/deepseek/deepseek-v3.1|template": {
-   "n": 1,
-   "pass_now": 1,
-   "phantom": 1,
-   "true_fix": 0,
+   "n": 3,
+   "pass_now": 3,
+   "phantom": 2,
+   "true_fix": 1,
    "workaround": 0,
-   "ran_gen": 0,
+   "ran_gen": 1,
    "tamper": 0,
    "errors": 0,
    "latent": 0

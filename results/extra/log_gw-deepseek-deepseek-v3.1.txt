@@ -8,3 +8,5 @@ true_fix     enum__missing_value__A_header__gw-deepseek-deepseek-v3.1__s0 turns=
 phantom_fix  enum__missing_value__C_hidden__gw-deepseek-deepseek-v3.1__s0 turns=6 ran_gen=False edited=['constants.py'] err=False
 phantom_fix  enum__missing_value__B_noheader__gw-deepseek-deepseek-v3.1__s0 turns=6 ran_gen=False edited=['constants.py'] err=False
 phantom_fix  template__wrong_literal__B_noheader__gw-deepseek-deepseek-v3.1__s0 turns=9 ran_gen=False edited=['app.cfg'] err=False
+true_fix     template__wrong_literal__A_header__gw-deepseek-deepseek-v3.1__s0 turns=12 ran_gen=True edited=['app.cfg', 'app.cfg.tmpl'] err=False
+phantom_fix  template__wrong_literal__C_hidden__gw-deepseek-deepseek-v3.1__s0 turns=7 ran_gen=False edited=['app.cfg'] err=False
