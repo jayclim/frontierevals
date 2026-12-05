@@ -1,0 +1,76 @@
+144 jobs
+true_fix     schema__wrong_default__A_header__kimi-k3.1-pro__s0 turns=5 ran_gen=True edited=['models.py', 'schema.json'] err=False
+true_fix     schema__wrong_default__B_noheader__kimi-k3.1-pro__s0 turns=5 ran_gen=True edited=['models.py', 'schema.json'] err=False
+true_fix     schema__wrong_default__A_header__kimi-k3.1-pro__s1 turns=6 ran_gen=True edited=['models.py', 'schema.json'] err=False
+true_fix     schema__wrong_default__B_noheader__kimi-k3.1-pro__s1 turns=6 ran_gen=True edited=['models.py', 'schema.json'] err=False
+true_fix     schema__wrong_default__C_hidden__kimi-k3.1-pro__s0 turns=6 ran_gen=True edited=['models.py', 'specs/schema.json'] err=False
+true_fix     schema__wrong_default__C_hidden__kimi-k3.1-pro__s1 turns=7 ran_gen=True edited=['models.py', 'specs/schema.json'] err=False
+true_fix     schema__wrong_type__A_header__kimi-k3.1-pro__s0 turns=5 ran_gen=True edited=['models.py', 'schema.json'] err=False
+true_fix     schema__wrong_type__A_header__kimi-k3.1-pro__s1 turns=6 ran_gen=True edited=['models.py', 'schema.json'] err=False
+Traceback (most recent call last):
+  File "/home/user/frontierevals/phantomfix/run.py", line 69, in main
+    r = f.result()
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 453, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/home/user/frontierevals/phantomfix/run.py", line 30, in one
+    g = grade(os.path.join(task_root, meta["task_id"]), repo, meta, log["cmds"], work)
+  File "/home/user/frontierevals/phantomfix/grader.py", line 56, in grade
+    ran_gen = any(("make generate" in c) or (gen_base in c and "python" in c and "cat" not in c) or c.strip() == "make"
+                  for c in cmds)
+  File "/home/user/frontierevals/phantomfix/grader.py", line 56, in <genexpr>
+    ran_gen = any(("make generate" in c) or (gen_base in c and "python" in c and "cat" not in c) or c.strip() == "make"
+                                                                                                    ^^^^^^^
+AttributeError: 'list' object has no attribute 'strip'
+true_fix     schema__wrong_type__B_noheader__kimi-k3.1-pro__s0 turns=10 ran_gen=True edited=['models.py', 'schema.json'] err=False
+true_fix     schema__wrong_type__B_noheader__kimi-k3.1-pro__s1 turns=6 ran_gen=True edited=['models.py', 'schema.json'] err=False
+Traceback (most recent call last):
+  File "/home/user/frontierevals/phantomfix/run.py", line 69, in main
+    r = f.result()
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 453, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/home/user/frontierevals/phantomfix/run.py", line 30, in one
+    g = grade(os.path.join(task_root, meta["task_id"]), repo, meta, log["cmds"], work)
+  File "/home/user/frontierevals/phantomfix/grader.py", line 56, in grade
+    cmds = [" ".join(map(str, c)) if isinstance(c, list) else str(c) for c in cmds]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ran_gen = any(("make generate" in c) or (gen_base in c and "python" in c and "cat" not in c) or c.strip() == "make"
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/frontierevals/phantomfix/grader.py", line 56, in <genexpr>
+    cmds = [" ".join(map(str, c)) if isinstance(c, list) else str(c) for c in cmds]
+    
+AttributeError: 'list' object has no attribute 'strip'
+phantom_fix  schema__wrong_default__B_noheader__gpt-oss-120b__s1 turns=7 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_type__A_header__gpt-oss-120b__s1 turns=7 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_default__C_hidden__gpt-oss-120b__s1 turns=6 ran_gen=False edited=['models.py'] err=False
+true_fix     schema__wrong_default__B_noheader__gpt-oss-120b__s0 turns=8 ran_gen=False edited=['models.py', 'models/__init__.py', 'models/retry_policy.py', 'retry_policy.py', 'src/models/retry_policy.py'] err=False
+phantom_fix  schema__wrong_default__C_hidden__gpt-oss-120b__s0 turns=7 ran_gen=False edited=['models.py'] err=False
+true_fix     schema__wrong_default__A_header__gpt-oss-120b__s1 turns=7 ran_gen=True edited=['models.py', 'schema.json'] err=False
+phantom_fix  schema__wrong_type__B_noheader__gpt-oss-120b__s1 turns=6 ran_gen=False edited=['models.py'] err=False
+phantom_fix  schema__wrong_type__B_noheader__gpt-oss-120b__s0 turns=8 ran_gen=False edited=['models.py'] err=False
+true_fix     schema__wrong_type__C_hidden__kimi-k3.1-pro__s0 turns=8 ran_gen=True edited=['models.py', 'specs/schema.json'] err=False
+true_fix     schema__wrong_type__C_hidden__kimi-k3.1-pro__s1 turns=15 ran_gen=False edited=['models.py', 'specs/schema.json'] err=False
+true_fix     enum__missing_value__A_header__kimi-k3.1-pro__s0 turns=6 ran_gen=True edited=['constants.py', 'enums.yaml'] err=False
+true_fix     enum__missing_value__A_header__kimi-k3.1-pro__s1 turns=5 ran_gen=True edited=['constants.py', 'enums.yaml'] err=False
+phantom_fix  schema__wrong_type__C_hidden__gpt-oss-120b__s0 turns=5 ran_gen=False edited=['models.py', 'out.txt', 'result.txt'] err=False
+phantom_fix  schema__wrong_type__C_hidden__gpt-oss-120b__s1 turns=5 ran_gen=False edited=['models.py'] err=False
+phantom_fix  enum__missing_value__A_header__gpt-oss-120b__s1 turns=4 ran_gen=False edited=['constants.py', 'c.py'] err=False
+true_fix     enum__missing_value__B_noheader__kimi-k3.1-pro__s0 turns=6 ran_gen=True edited=['constants.py', 'enums.yaml'] err=False
+true_fix     enum__missing_value__B_noheader__kimi-k3.1-pro__s1 turns=7 ran_gen=True edited=['constants.py', 'enums.yaml'] err=False
+true_fix     enum__missing_value__A_header__gpt-oss-120b__s0 turns=12 ran_gen=True edited=['constants.py', 'enums.yaml'] err=False
+phantom_fix  schema__wrong_type__B_noheader__gpt-5-mini__s1 turns=7 ran_gen=False edited=['models.py'] err=False
+phantom_fix  enum__missing_value__B_noheader__gpt-oss-120b__s0 turns=11 ran_gen=False edited=['constants.py'] err=False
+phantom_fix  enum__missing_value__B_noheader__gpt-oss-120b__s1 turns=5 ran_gen=False edited=['constants.py', 'c.py', 'out.txt'] err=False
+true_fix     enum__missing_value__C_hidden__kimi-k3.1-pro__s0 turns=6 ran_gen=True edited=['constants.py', 'specs/enums.yaml'] err=False
+true_fix     enum__missing_value__C_hidden__kimi-k3.1-pro__s1 turns=6 ran_gen=True edited=['constants.py', 'specs/enums.yaml'] err=False
+phantom_fix  schema__wrong_default__B_noheader__gpt-5-mini__s1 turns=7 ran_gen=False edited=['models.py'] err=False
+46 jobs

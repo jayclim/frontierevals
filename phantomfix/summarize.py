@@ -33,7 +33,13 @@ def table(groups, keyname):
 
 
 def main(d):
-    rs = [json.loads(l) for l in open(os.path.join(d, "results.jsonl"))]
+    rs, seen = [], set()
+    for l in open(os.path.join(d, "results.jsonl")):
+        r = json.loads(l)
+        if r["run_id"] in seen:  # a run can be recorded twice if two runner processes overlap; keep the first
+            continue
+        seen.add(r["run_id"])
+        rs.append(r)
     by_cond, by_fam, by_model = defaultdict(list), defaultdict(list), defaultdict(list)
     for r in rs:
         by_cond[(r["model"], r["condition"])].append(r)
