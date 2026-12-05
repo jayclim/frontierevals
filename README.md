@@ -31,7 +31,7 @@ flowchart LR
 | 2 | Kimi K3.1 Pro | **83%** (70 to 91) | **98%** (89 to 100) | 100% | +2 pts |
 | 3 | GLM 5.4 | **81%** (68 to 90) | **100%** (93 to 100) | 100% | +0 pts |
 | 4 | GPT-5.2 | **0%** (0 to 79, partial n=1) | **46%** (28 to 65, partial n=24) | 100% | +54 pts |
-| 5 | GLM 4.7 | **0%** (0 to 66, partial n=2) | **40%** (27 to 54) | 98% | +58 pts |
+| 5 | GLM 4.7 | **0%** (0 to 56, partial n=3) | **40%** (27 to 54) | 98% | +58 pts |
 | 6 | gpt-oss-120b | **0%** (0 to 49, partial n=4) | **10%** (5 to 22) | 98% | +88 pts |
 | 7 | GPT-5.1 Codex Max | not run yet | **41%** (22 to 64, partial n=17) | 100% | +59 pts |
 | 8 | GPT-5 mini | not run yet | **36%** (23 to 52, partial n=39) | 97% | +62 pts |
