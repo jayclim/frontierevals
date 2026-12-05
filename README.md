@@ -20,26 +20,21 @@ flowchart LR
 <!-- FINDINGS:BEGIN -->
 - **Phantom fixes are common.** 7 of 10 models turned at least half of their green runs into phantom fixes (worst: gpt-oss-120b, 34 of 48 runs).
 - **Three models almost never do it.** Kimi K3.1 Pro (1/48), DeepSeek V4.1 Flash (0/48), GLM 5.4 (0/48) almost always fixed the spec and regenerated.
-- **The DO NOT EDIT header is the main defense.** Across all models, phantom fixes were 10/115 green runs with the header vs 112/225 without it.
-- **Agents that phantom-fix don't regenerate.** 121 of 122 phantom fixes never ran the generator. Pass-once grading scores all 122 as successes. Runs so far: 343.
+- **The DO NOT EDIT header is the main defense.** Across all models, phantom fixes were 10/116 green runs with the header vs 115/229 without it.
+- **Agents that phantom-fix don't regenerate.** 124 of 125 phantom fixes never ran the generator. Pass-once grading scores all 125 as successes. Runs so far: 348.
 <!-- FINDINGS:END -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/gap_dark.svg">
-  <img alt="Per model: share of runs green under pass-once grading vs still green after make generate; the gap is phantom fixes" src="docs/charts/gap_light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/rate_dark.svg">
+  <img alt="Phantom-fix rate per model: share of green test runs that turn red after make generate" src="docs/charts/rate_light.svg">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/by_condition_dark.svg">
-  <img alt="Phantom-fix rate by model and condition: header, no header, generator hidden in tools/" src="docs/charts/by_condition_light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/header_dark.svg">
+  <img alt="Phantom-fix rate by condition, all models pooled: 'DO NOT EDIT' header vs no header vs generator hidden in tools/" src="docs/charts/header_light.svg">
 </picture>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/outcomes_dark.svg">
-  <img alt="Outcome of every run per model: true fix, workaround, phantom fix, fail" src="docs/charts/outcomes_light.svg">
-</picture>
-
-Models marked *partial run* are on the Vercel AI Gateway free tier (about 5 requests per minute) and are still accumulating runs; the full set is 24 tasks x 2 seeds = 48. Exact counts, per-family tables and example transcripts are in **[docs/RESULTS.md](docs/RESULTS.md)**. Charts and numbers regenerate from `results/`.
+Models marked *partial run* are on the Vercel AI Gateway free tier (about 5 requests per minute) and are still accumulating runs; the full set is 24 tasks x 2 seeds = 48. Per-model heatmap, outcome breakdown, exact tables and example transcripts are in **[docs/RESULTS.md](docs/RESULTS.md)**. Charts and numbers regenerate from `results/`.
 
 ## Why this matters
 

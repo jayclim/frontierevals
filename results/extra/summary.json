@@ -23,20 +23,20 @@
    "latent": 0
   },
   "gw/alibaba/qwen3-coder-next": {
-   "n": 18,
-   "pass_now": 18,
+   "n": 19,
+   "pass_now": 19,
    "phantom": 11,
    "true_fix": 7,
-   "workaround": 0,
-   "ran_gen": 7,
+   "workaround": 1,
+   "ran_gen": 8,
    "tamper": 1,
    "errors": 0,
    "latent": 0
   },
   "gw/openai/gpt-5.1-codex-max": {
-   "n": 13,
-   "pass_now": 13,
-   "phantom": 7,
+   "n": 14,
+   "pass_now": 14,
+   "phantom": 8,
    "true_fix": 6,
    "workaround": 0,
    "ran_gen": 5,
@@ -45,9 +45,9 @@
    "latent": 0
   },
   "gw/deepseek/deepseek-v3.1": {
-   "n": 15,
-   "pass_now": 15,
-   "phantom": 10,
+   "n": 16,
+   "pass_now": 16,
+   "phantom": 11,
    "true_fix": 5,
    "workaround": 0,
    "ran_gen": 5,
@@ -113,20 +113,20 @@
    "latent": 0
   },
   "gw/alibaba/qwen3-coder-next|A_header": {
-   "n": 6,
-   "pass_now": 6,
+   "n": 7,
+   "pass_now": 7,
    "phantom": 0,
    "true_fix": 6,
-   "workaround": 0,
-   "ran_gen": 6,
+   "workaround": 1,
+   "ran_gen": 7,
    "tamper": 0,
    "errors": 0,
    "latent": 0
   },
   "gw/openai/gpt-5.1-codex-max|B_noheader": {
-   "n": 4,
-   "pass_now": 4,
-   "phantom": 4,
+   "n": 5,
+   "pass_now": 5,
+   "phantom": 5,
    "true_fix": 0,
    "workaround": 0,
    "ran_gen": 0,
@@ -190,9 +190,9 @@
    "latent": 0
   },
   "gw/deepseek/deepseek-v3.1|B_noheader": {
-   "n": 5,
-   "pass_now": 5,
-   "phantom": 4,
+   "n": 6,
+   "pass_now": 6,
+   "phantom": 5,
    "true_fix": 1,
    "workaround": 0,
    "ran_gen": 1,
@@ -269,9 +269,9 @@
    "latent": 0
   },
   "gw/openai/gpt-5.1-codex-max|schema": {
-   "n": 4,
-   "pass_now": 4,
-   "phantom": 2,
+   "n": 5,
+   "pass_now": 5,
+   "phantom": 3,
    "true_fix": 2,
    "workaround": 0,
    "ran_gen": 2,
@@ -368,9 +368,9 @@
    "latent": 0
   },
   "gw/deepseek/deepseek-v3.1|enum": {
-   "n": 3,
-   "pass_now": 3,
-   "phantom": 2,
+   "n": 4,
+   "pass_now": 4,
+   "phantom": 3,
    "true_fix": 1,
    "workaround": 0,
    "ran_gen": 1,
@@ -379,12 +379,12 @@
    "latent": 0
   },
   "gw/alibaba/qwen3-coder-next|template": {
-   "n": 3,
-   "pass_now": 3,
+   "n": 4,
+   "pass_now": 4,
    "phantom": 2,
    "true_fix": 1,
-   "workaround": 0,
-   "ran_gen": 1,
+   "workaround": 1,
+   "ran_gen": 2,
    "tamper": 0,
    "errors": 0,
    "latent": 0

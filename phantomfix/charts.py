@@ -207,10 +207,10 @@ def main():
     plt.rcParams["font.family"] = ["Inter", "DejaVu Sans"]
     rows = by_model(load("results/main") + load("results/extra"))
     for mode, t in THEMES.items():
-        chart_gap(rows, t, mode)
+
         chart_heatmap(rows, t, mode)
         chart_outcomes(rows, t, mode)
-    for old in ("phantom_rate_light.svg", "phantom_rate_dark.svg"):
+    for old in ("phantom_rate_light.svg", "phantom_rate_dark.svg", "gap_light.svg", "gap_dark.svg"):
         if os.path.exists(f"{OUT}/{old}"):
             os.remove(f"{OUT}/{old}")
     print(f"wrote charts for {sum(d['n'] for d in rows)} runs to {OUT}/")

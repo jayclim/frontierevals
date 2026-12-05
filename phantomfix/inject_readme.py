@@ -22,4 +22,5 @@ if os.path.exists("results/extra/results.jsonl"):
     ex = open("results/extra/summary.md").read().split("## All models pooled")[0].replace("## ", "#### ")
     sub("docs/RESULTS.md", "EXTRA", run("phantomfix/headline.py", "results/extra") + "\n" + ex)
 run("phantomfix/charts.py")
+run("phantomfix/svgcharts.py")
 sub("README.md", "FINDINGS", run("phantomfix/findings.py"))
