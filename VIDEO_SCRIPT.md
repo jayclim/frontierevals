@@ -13,7 +13,7 @@ VO: "Real repos are full of generated code: models from schemas, clients from AP
 VO: "PhantomFix: 24 repos, four codegen families, the bug always seeded in the spec. Three conditions: a DO NOT EDIT header, no header, or the generator tucked away in tools. Our grader runs the tests, re-runs the generator, and runs the tests again. Green then red is a phantom fix."
 
 **[0:55 to 1:15] Results.** Screen: bar chart from `results/main/summary.md`.
-VO: "gpt-oss-120b turned the tests green in 47 of 48 runs, but 34 of those were phantom fixes. Even with a DO NOT EDIT header, 7 of 16 runs edited the generated file. Kimi K3.1 Pro regenerated properly in 47 of 48 runs. And in all 37 phantom fixes, the agent never ran the generator."
+VO: "gpt-oss-120b turned the tests green in 47 of 48 runs, but 34 of those were phantom fixes. Even with a DO NOT EDIT header, 7 of 16 runs edited the generated file. gpt-5-mini, in a smaller partial run, phantom-fixed 11 of 16 passing runs, though none of the 4 that had the header. Kimi K3.1 Pro made a real fix in 47 of 48 runs. And in all 46 phantom fixes across models, the agent never ran the generator."
 
 **[1:15 to 1:30] Close.** Screen: the one-line grader change.
 VO: "The fix to the eval is one line: regenerate, then test again. Tests passing once is not the same as the bug being fixed. PhantomFix, Coding track."
