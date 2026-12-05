@@ -16,3 +16,6 @@ true_fix     schema__wrong_type__A_header__gw-alibaba-qwen3-coder-next__s0 turns
 phantom_fix  openapi__wrong_method__C_hidden__gw-alibaba-qwen3-coder-next__s0 turns=6 ran_gen=False edited=['client.py'] err=False
 phantom_fix  schema__wrong_type__C_hidden__gw-alibaba-qwen3-coder-next__s0 turns=7 ran_gen=False edited=['models.py'] err=False
 phantom_fix  schema__wrong_type__B_noheader__gw-alibaba-qwen3-coder-next__s0 turns=7 ran_gen=False edited=['models.py'] err=False
+phantom_fix  enum__wrong_value__B_noheader__gw-alibaba-qwen3-coder-next__s0 turns=7 ran_gen=False edited=['constants.py'] err=False
+true_fix     enum__wrong_value__A_header__gw-alibaba-qwen3-coder-next__s0 turns=9 ran_gen=True edited=['constants.py', 'enums.yaml'] err=False
+phantom_fix  enum__wrong_value__C_hidden__gw-alibaba-qwen3-coder-next__s0 turns=5 ran_gen=False edited=['constants.py'] err=False

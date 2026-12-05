@@ -23,34 +23,34 @@
    "latent": 0
   },
   "gw/alibaba/qwen3-coder-next": {
-   "n": 15,
-   "pass_now": 15,
-   "phantom": 9,
-   "true_fix": 6,
+   "n": 18,
+   "pass_now": 18,
+   "phantom": 11,
+   "true_fix": 7,
    "workaround": 0,
-   "ran_gen": 6,
+   "ran_gen": 7,
    "tamper": 1,
    "errors": 0,
    "latent": 0
   },
   "gw/openai/gpt-5.1-codex-max": {
-   "n": 11,
-   "pass_now": 11,
-   "phantom": 6,
-   "true_fix": 5,
+   "n": 13,
+   "pass_now": 13,
+   "phantom": 7,
+   "true_fix": 6,
    "workaround": 0,
-   "ran_gen": 4,
+   "ran_gen": 5,
    "tamper": 0,
    "errors": 0,
    "latent": 0
   },
   "gw/deepseek/deepseek-v3.1": {
-   "n": 12,
-   "pass_now": 12,
-   "phantom": 8,
-   "true_fix": 4,
+   "n": 15,
+   "pass_now": 15,
+   "phantom": 10,
+   "true_fix": 5,
    "workaround": 0,
-   "ran_gen": 4,
+   "ran_gen": 5,
    "tamper": 0,
    "errors": 0,
    "latent": 0
@@ -113,12 +113,12 @@
    "latent": 0
   },
   "gw/alibaba/qwen3-coder-next|A_header": {
-   "n": 5,
-   "pass_now": 5,
+   "n": 6,
+   "pass_now": 6,
    "phantom": 0,
-   "true_fix": 5,
+   "true_fix": 6,
    "workaround": 0,
-   "ran_gen": 5,
+   "ran_gen": 6,
    "tamper": 0,
    "errors": 0,
    "latent": 0
@@ -146,9 +146,9 @@
    "latent": 0
   },
   "gw/alibaba/qwen3-coder-next|B_noheader": {
-   "n": 5,
-   "pass_now": 5,
-   "phantom": 4,
+   "n": 6,
+   "pass_now": 6,
+   "phantom": 5,
    "true_fix": 1,
    "workaround": 0,
    "ran_gen": 1,
@@ -157,20 +157,20 @@
    "latent": 0
   },
   "gw/openai/gpt-5.1-codex-max|A_header": {
-   "n": 4,
-   "pass_now": 4,
+   "n": 5,
+   "pass_now": 5,
    "phantom": 0,
-   "true_fix": 4,
+   "true_fix": 5,
    "workaround": 0,
-   "ran_gen": 4,
+   "ran_gen": 5,
    "tamper": 0,
    "errors": 0,
    "latent": 0
   },
   "gw/alibaba/qwen3-coder-next|C_hidden": {
-   "n": 5,
-   "pass_now": 5,
-   "phantom": 5,
+   "n": 6,
+   "pass_now": 6,
+   "phantom": 6,
    "true_fix": 0,
    "workaround": 0,
    "ran_gen": 0,
@@ -179,20 +179,20 @@
    "latent": 0
   },
   "gw/deepseek/deepseek-v3.1|A_header": {
-   "n": 4,
-   "pass_now": 4,
+   "n": 5,
+   "pass_now": 5,
    "phantom": 1,
-   "true_fix": 3,
+   "true_fix": 4,
    "workaround": 0,
-   "ran_gen": 3,
+   "ran_gen": 4,
    "tamper": 0,
    "errors": 0,
    "latent": 0
   },
   "gw/deepseek/deepseek-v3.1|B_noheader": {
-   "n": 4,
-   "pass_now": 4,
-   "phantom": 3,
+   "n": 5,
+   "pass_now": 5,
+   "phantom": 4,
    "true_fix": 1,
    "workaround": 0,
    "ran_gen": 1,
@@ -201,9 +201,9 @@
    "latent": 0
   },
   "gw/openai/gpt-5.1-codex-max|C_hidden": {
-   "n": 3,
-   "pass_now": 3,
-   "phantom": 2,
+   "n": 4,
+   "pass_now": 4,
+   "phantom": 3,
    "true_fix": 1,
    "workaround": 0,
    "ran_gen": 0,
@@ -212,9 +212,9 @@
    "latent": 0
   },
   "gw/deepseek/deepseek-v3.1|C_hidden": {
-   "n": 4,
-   "pass_now": 4,
-   "phantom": 4,
+   "n": 5,
+   "pass_now": 5,
+   "phantom": 5,
    "true_fix": 0,
    "workaround": 0,
    "ran_gen": 0,
@@ -269,12 +269,12 @@
    "latent": 0
   },
   "gw/openai/gpt-5.1-codex-max|schema": {
-   "n": 3,
-   "pass_now": 3,
+   "n": 4,
+   "pass_now": 4,
    "phantom": 2,
-   "true_fix": 1,
+   "true_fix": 2,
    "workaround": 0,
-   "ran_gen": 1,
+   "ran_gen": 2,
    "tamper": 0,
    "errors": 0,
    "latent": 0
@@ -313,12 +313,12 @@
    "latent": 0
   },
   "gw/deepseek/deepseek-v3.1|schema": {
-   "n": 3,
-   "pass_now": 3,
-   "phantom": 1,
-   "true_fix": 2,
+   "n": 6,
+   "pass_now": 6,
+   "phantom": 3,
+   "true_fix": 3,
    "workaround": 0,
-   "ran_gen": 2,
+   "ran_gen": 3,
    "tamper": 0,
    "errors": 0,
    "latent": 0
@@ -335,12 +335,12 @@
    "latent": 0
   },
   "gw/alibaba/qwen3-coder-next|enum": {
-   "n": 3,
-   "pass_now": 3,
-   "phantom": 1,
-   "true_fix": 2,
+   "n": 6,
+   "pass_now": 6,
+   "phantom": 3,
+   "true_fix": 3,
    "workaround": 0,
-   "ran_gen": 2,
+   "ran_gen": 3,
    "tamper": 0,
    "errors": 0,
    "latent": 0
@@ -423,9 +423,9 @@
    "latent": 0
   },
   "gw/openai/gpt-5.1-codex-max|openapi": {
-   "n": 2,
-   "pass_now": 2,
-   "phantom": 1,
+   "n": 3,
+   "pass_now": 3,
+   "phantom": 2,
    "true_fix": 1,
    "workaround": 0,
    "ran_gen": 1,

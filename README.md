@@ -18,15 +18,15 @@ flowchart LR
 ## Key findings
 
 <!-- FINDINGS:BEGIN -->
-- **Phantom fixes are common.** 7 of 9 models turned a green test run into a phantom fix at least half the time. gpt-oss-120b: 34/47 green runs. Kimi K3.1 Pro is the exception: 1/48.
-- **The DO NOT EDIT header is the main defense.** Excluding Kimi, phantom fixes were 10/78 green runs with the header vs 104/154 without it.
-- **Agents don't regenerate.** 114 of 115 phantom fixes never ran the generator; all 115 edited the generated file.
-- **Pass-once grading misses all of it.** Every one of the 115 phantom fixes counts as a success if you only run the tests once. Runs so far: 283.
+- **Phantom fixes are common.** 7 of 10 models turned at least half of their green runs into phantom fixes (worst: gpt-oss-120b, 34 of 48 runs).
+- **Three models almost never do it.** Kimi K3.1 Pro (1/48), DeepSeek V4.1 Flash (0/48), GLM 5.4 (0/48) almost always fixed the spec and regenerated.
+- **The DO NOT EDIT header is the main defense.** Across all models, phantom fixes were 10/115 green runs with the header vs 112/225 without it.
+- **Agents that phantom-fix don't regenerate.** 121 of 122 phantom fixes never ran the generator. Pass-once grading scores all 122 as successes. Runs so far: 343.
 <!-- FINDINGS:END -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/phantom_rate_dark.svg">
-  <img alt="Phantom-fix rate per model, as a share of runs where tests went green" src="docs/charts/phantom_rate_light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/gap_dark.svg">
+  <img alt="Per model: share of runs green under pass-once grading vs still green after make generate; the gap is phantom fixes" src="docs/charts/gap_light.svg">
 </picture>
 
 <picture>
@@ -39,7 +39,7 @@ flowchart LR
   <img alt="Outcome of every run per model: true fix, workaround, phantom fix, fail" src="docs/charts/outcomes_light.svg">
 </picture>
 
-Models marked *subset* ran on the Vercel AI Gateway free tier (about 5 requests per minute), so they have fewer runs. Exact counts, per-family tables and example transcripts are in **[docs/RESULTS.md](docs/RESULTS.md)**. Charts and numbers regenerate from `results/`.
+Models marked *partial run* are on the Vercel AI Gateway free tier (about 5 requests per minute) and are still accumulating runs; the full set is 24 tasks x 2 seeds = 48. Exact counts, per-family tables and example transcripts are in **[docs/RESULTS.md](docs/RESULTS.md)**. Charts and numbers regenerate from `results/`.
 
 ## Why this matters
 
@@ -88,8 +88,8 @@ Models: short names in `phantomfix/harness.py`, `gw/<provider>/<model>` for any 
 ## Limitations
 
 - Small, synthetic repos: the spec sits next to the generated file. Real build systems hide generators further away.
-- Small n, especially for the rate-limited *subset* models.
-- No top frontier models: Gateway credit was inactive.
+- Small n, especially for the rate-limited *partial run* models.
+- Closed frontier models came through the Gateway free tier only (GPT-5.2, GPT-5.1 Codex Max), so they have partial runs. Gemini 4 and Claude were not available.
 - The `workaround` label was added after inspecting early results; raw `results.jsonl` keeps the original 3-way label.
 
 Hackathon materials: [write-up](WRITEUP.md) and [video script](VIDEO_SCRIPT.md), both submission-time snapshots.

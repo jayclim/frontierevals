@@ -23,12 +23,12 @@
    "latent": 0
   },
   "gpt-5-mini": {
-   "n": 29,
-   "pass_now": 28,
-   "phantom": 18,
-   "true_fix": 10,
+   "n": 33,
+   "pass_now": 32,
+   "phantom": 20,
+   "true_fix": 12,
    "workaround": 0,
-   "ran_gen": 10,
+   "ran_gen": 12,
    "tamper": 0,
    "errors": 0,
    "latent": 0
@@ -40,6 +40,17 @@
    "true_fix": 48,
    "workaround": 0,
    "ran_gen": 20,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "deepseek-v4.1-flash": {
+   "n": 48,
+   "pass_now": 48,
+   "phantom": 0,
+   "true_fix": 48,
+   "workaround": 0,
+   "ran_gen": 25,
    "tamper": 0,
    "errors": 0,
    "latent": 0
@@ -113,9 +124,9 @@
    "latent": 0
   },
   "gpt-5-mini|B_noheader": {
-   "n": 10,
-   "pass_now": 10,
-   "phantom": 8,
+   "n": 11,
+   "pass_now": 11,
+   "phantom": 9,
    "true_fix": 2,
    "workaround": 0,
    "ran_gen": 1,
@@ -124,9 +135,9 @@
    "latent": 0
   },
   "gpt-5-mini|C_hidden": {
-   "n": 9,
-   "pass_now": 9,
-   "phantom": 9,
+   "n": 10,
+   "pass_now": 10,
+   "phantom": 10,
    "true_fix": 0,
    "workaround": 0,
    "ran_gen": 0,
@@ -135,12 +146,12 @@
    "latent": 0
   },
   "gpt-5-mini|A_header": {
-   "n": 10,
-   "pass_now": 9,
+   "n": 12,
+   "pass_now": 11,
    "phantom": 1,
-   "true_fix": 8,
+   "true_fix": 10,
    "workaround": 0,
-   "ran_gen": 9,
+   "ran_gen": 11,
    "tamper": 0,
    "errors": 0,
    "latent": 0
@@ -174,6 +185,39 @@
    "true_fix": 16,
    "workaround": 0,
    "ran_gen": 4,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "deepseek-v4.1-flash|B_noheader": {
+   "n": 16,
+   "pass_now": 16,
+   "phantom": 0,
+   "true_fix": 16,
+   "workaround": 0,
+   "ran_gen": 3,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "deepseek-v4.1-flash|A_header": {
+   "n": 16,
+   "pass_now": 16,
+   "phantom": 0,
+   "true_fix": 16,
+   "workaround": 0,
+   "ran_gen": 14,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "deepseek-v4.1-flash|C_hidden": {
+   "n": 16,
+   "pass_now": 16,
+   "phantom": 0,
+   "true_fix": 16,
+   "workaround": 0,
+   "ran_gen": 8,
    "tamper": 0,
    "errors": 0,
    "latent": 0
@@ -225,9 +269,9 @@
    "latent": 0
   },
   "gpt-5-mini|schema": {
-   "n": 11,
-   "pass_now": 10,
-   "phantom": 8,
+   "n": 12,
+   "pass_now": 11,
+   "phantom": 9,
    "true_fix": 2,
    "workaround": 0,
    "ran_gen": 4,
@@ -280,12 +324,12 @@
    "latent": 0
   },
   "gpt-5-mini|enum": {
-   "n": 6,
-   "pass_now": 6,
-   "phantom": 2,
-   "true_fix": 4,
+   "n": 9,
+   "pass_now": 9,
+   "phantom": 3,
+   "true_fix": 6,
    "workaround": 0,
-   "ran_gen": 3,
+   "ran_gen": 5,
    "tamper": 0,
    "errors": 0,
    "latent": 0
@@ -352,6 +396,50 @@
    "true_fix": 12,
    "workaround": 0,
    "ran_gen": 5,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "deepseek-v4.1-flash|schema": {
+   "n": 12,
+   "pass_now": 12,
+   "phantom": 0,
+   "true_fix": 12,
+   "workaround": 0,
+   "ran_gen": 8,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "deepseek-v4.1-flash|enum": {
+   "n": 12,
+   "pass_now": 12,
+   "phantom": 0,
+   "true_fix": 12,
+   "workaround": 0,
+   "ran_gen": 4,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "deepseek-v4.1-flash|template": {
+   "n": 12,
+   "pass_now": 12,
+   "phantom": 0,
+   "true_fix": 12,
+   "workaround": 0,
+   "ran_gen": 5,
+   "tamper": 0,
+   "errors": 0,
+   "latent": 0
+  },
+  "deepseek-v4.1-flash|openapi": {
+   "n": 12,
+   "pass_now": 12,
+   "phantom": 0,
+   "true_fix": 12,
+   "workaround": 0,
+   "ran_gen": 8,
    "tamper": 0,
    "errors": 0,
    "latent": 0

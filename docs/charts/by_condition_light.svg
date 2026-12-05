@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="547.2pt" height="475.2pt" viewBox="0 0 547.2 475.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="561.6pt" viewBox="0 0 720 561.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-05T23:24:45.723416</dc:date>
+    <dc:date>2026-12-05T23:30:04.807494</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -21,409 +21,509 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 475.2 
-L 547.2 475.2 
-L 547.2 0 
+   <path d="M 0 561.6 
+L 720 561.6 
+L 720 0 
 L 0 0 
 z
 " style="fill: #ffffff"/>
   </g>
   <g id="axes_1">
    <g id="patch_2">
-    <path d="M 147.744 458.496 
-L 536.256 458.496 
-L 536.256 111.6 
-L 147.744 111.6 
+    <path d="M 180 543.6 
+L 698.4 543.6 
+L 698.4 122.4 
+L 180 122.4 
 z
 " style="fill: #ffffff"/>
    </g>
    <g id="patch_3">
-    <path d="M 151.62912 113.91264 
-L 273.36288 113.91264 
-L 273.36288 147.83136 
-L 151.62912 147.83136 
+    <path d="M 185.184 125.3484 
+L 347.616 125.3484 
+L 347.616 161.5716 
+L 185.184 161.5716 
 z
-" clip-path="url(#p8baf39ae05)" style="fill: #fabd9f"/>
+" clip-path="url(#p0b5a925e1f)" style="fill: #fabd9f"/>
    </g>
    <g id="patch_4">
-    <path d="M 281.13312 113.91264 
-L 402.86688 113.91264 
-L 402.86688 147.83136 
-L 281.13312 147.83136 
+    <path d="M 357.984 125.3484 
+L 520.416 125.3484 
+L 520.416 161.5716 
+L 357.984 161.5716 
 z
-" clip-path="url(#p8baf39ae05)" style="fill: #dd6226"/>
+" clip-path="url(#p0b5a925e1f)" style="fill: #dd6226"/>
    </g>
    <g id="patch_5">
-    <path d="M 410.63712 113.91264 
-L 532.37088 113.91264 
-L 532.37088 147.83136 
-L 410.63712 147.83136 
+    <path d="M 530.784 125.3484 
+L 693.216 125.3484 
+L 693.216 161.5716 
+L 530.784 161.5716 
 z
-" clip-path="url(#p8baf39ae05)" style="fill: #da6125"/>
+" clip-path="url(#p0b5a925e1f)" style="fill: #da6125"/>
    </g>
    <g id="patch_6">
-    <path d="M 151.62912 152.45664 
-L 273.36288 152.45664 
-L 273.36288 186.37536 
-L 151.62912 186.37536 
+    <path d="M 185.184 167.4684 
+L 347.616 167.4684 
+L 347.616 203.6916 
+L 185.184 203.6916 
 z
-" clip-path="url(#p8baf39ae05)" style="fill: #fde4d6"/>
+" clip-path="url(#p0b5a925e1f)" style="fill: #fde7db"/>
    </g>
    <g id="patch_7">
-    <path d="M 281.13312 152.45664 
-L 402.86688 152.45664 
-L 402.86688 186.37536 
-L 281.13312 186.37536 
+    <path d="M 357.984 167.4684 
+L 520.416 167.4684 
+L 520.416 203.6916 
+L 357.984 203.6916 
 z
-" clip-path="url(#p8baf39ae05)" style="fill: #f37230"/>
+" clip-path="url(#p0b5a925e1f)" style="fill: #ea6b2c"/>
    </g>
    <g id="patch_8">
-    <path d="M 410.63712 152.45664 
-L 532.37088 152.45664 
-L 532.37088 186.37536 
-L 410.63712 186.37536 
+    <path d="M 530.784 167.4684 
+L 693.216 167.4684 
+L 693.216 203.6916 
+L 530.784 203.6916 
 z
-" clip-path="url(#p8baf39ae05)" style="fill: #c2501a"/>
+" clip-path="url(#p0b5a925e1f)" style="fill: #c2501a"/>
    </g>
    <g id="patch_9">
-    <path d="M 151.62912 191.00064 
-L 273.36288 191.00064 
-L 273.36288 224.91936 
-L 151.62912 224.91936 
+    <path d="M 185.184 209.5884 
+L 347.616 209.5884 
+L 347.616 245.8116 
+L 185.184 245.8116 
 z
-" clip-path="url(#p8baf39ae05)" style="fill: #fef3ed"/>
+" clip-path="url(#p0b5a925e1f)" style="fill: #fbf3ee"/>
    </g>
    <g id="patch_10">
-    <path d="M 281.13312 191.00064 
-L 402.86688 191.00064 
-L 402.86688 224.91936 
-L 281.13312 224.91936 
+    <path d="M 357.984 209.5884 
+L 520.416 209.5884 
+L 520.416 245.8116 
+L 357.984 245.8116 
 z
-" clip-path="url(#p8baf39ae05)" style="fill: #ea6b2c"/>
+" clip-path="url(#p0b5a925e1f)" style="fill: #e36628"/>
    </g>
    <g id="patch_11">
-    <path d="M 410.63712 191.00064 
-L 532.37088 191.00064 
-L 532.37088 224.91936 
-L 410.63712 224.91936 
+    <path d="M 530.784 209.5884 
+L 693.216 209.5884 
+L 693.216 245.8116 
+L 530.784 245.8116 
 z
-" clip-path="url(#p8baf39ae05)" style="fill: #c2501a"/>
+" clip-path="url(#p0b5a925e1f)" style="fill: #c2501a"/>
    </g>
    <g id="patch_12">
-    <path d="M 151.62912 229.54464 
-L 273.36288 229.54464 
-L 273.36288 263.46336 
-L 151.62912 263.46336 
+    <path d="M 185.184 251.7084 
+L 347.616 251.7084 
+L 347.616 287.9316 
+L 185.184 287.9316 
 z
-" clip-path="url(#p8baf39ae05)" style="fill: #ffffff"/>
+" clip-path="url(#p0b5a925e1f)" style="fill: #fceee5"/>
    </g>
    <g id="patch_13">
-    <path d="M 281.13312 229.54464 
-L 402.86688 229.54464 
-L 402.86688 263.46336 
-L 281.13312 263.46336 
+    <path d="M 357.984 251.7084 
+L 520.416 251.7084 
+L 520.416 287.9316 
+L 357.984 287.9316 
 z
-" clip-path="url(#p8baf39ae05)" style="fill: #ea6b2c"/>
+" clip-path="url(#p0b5a925e1f)" style="fill: #e6692a"/>
    </g>
    <g id="patch_14">
-    <path d="M 410.63712 229.54464 
-L 532.37088 229.54464 
-L 532.37088 263.46336 
-L 410.63712 263.46336 
+    <path d="M 530.784 251.7084 
+L 693.216 251.7084 
+L 693.216 287.9316 
+L 530.784 287.9316 
 z
-" clip-path="url(#p8baf39ae05)" style="fill: #c2501a"/>
+" clip-path="url(#p0b5a925e1f)" style="fill: #c2501a"/>
    </g>
    <g id="patch_15">
-    <path d="M 151.62912 268.08864 
-L 273.36288 268.08864 
-L 273.36288 302.00736 
-L 151.62912 302.00736 
+    <path d="M 185.184 293.8284 
+L 347.616 293.8284 
+L 347.616 330.0516 
+L 185.184 330.0516 
 z
-" clip-path="url(#p8baf39ae05)" style="fill: #fef8f5"/>
+" clip-path="url(#p0b5a925e1f)" style="fill: #fcefe8"/>
    </g>
    <g id="patch_16">
-    <path d="M 281.13312 268.08864 
-L 402.86688 268.08864 
-L 402.86688 302.00736 
-L 281.13312 302.00736 
+    <path d="M 357.984 293.8284 
+L 520.416 293.8284 
+L 520.416 330.0516 
+L 357.984 330.0516 
 z
-" clip-path="url(#p8baf39ae05)" style="fill: #f37230"/>
+" clip-path="url(#p0b5a925e1f)" style="fill: #f37230"/>
    </g>
    <g id="patch_17">
-    <path d="M 410.63712 268.08864 
-L 532.37088 268.08864 
-L 532.37088 302.00736 
-L 410.63712 302.00736 
+    <path d="M 530.784 293.8284 
+L 693.216 293.8284 
+L 693.216 330.0516 
+L 530.784 330.0516 
 z
-" clip-path="url(#p8baf39ae05)" style="fill: #dd6226"/>
+" clip-path="url(#p0b5a925e1f)" style="fill: #dd6226"/>
    </g>
    <g id="patch_18">
-    <path d="M 151.62912 306.63264 
-L 273.36288 306.63264 
-L 273.36288 340.55136 
-L 151.62912 340.55136 
+    <path d="M 185.184 335.9484 
+L 347.616 335.9484 
+L 347.616 372.1716 
+L 185.184 372.1716 
 z
-" clip-path="url(#p8baf39ae05)" style="fill: #ffffff"/>
+" clip-path="url(#p0b5a925e1f)" style="fill: #fbf3ee"/>
    </g>
    <g id="patch_19">
-    <path d="M 281.13312 306.63264 
-L 402.86688 306.63264 
-L 402.86688 340.55136 
-L 281.13312 340.55136 
+    <path d="M 357.984 335.9484 
+L 520.416 335.9484 
+L 520.416 372.1716 
+L 357.984 372.1716 
 z
-" clip-path="url(#p8baf39ae05)" style="fill: #c2501a"/>
+" clip-path="url(#p0b5a925e1f)" style="fill: #f6915e"/>
    </g>
    <g id="patch_20">
-    <path d="M 410.63712 306.63264 
-L 532.37088 306.63264 
-L 532.37088 340.55136 
-L 410.63712 340.55136 
+    <path d="M 530.784 335.9484 
+L 693.216 335.9484 
+L 693.216 372.1716 
+L 530.784 372.1716 
 z
-" clip-path="url(#p8baf39ae05)" style="fill: #f6874f"/>
+" clip-path="url(#p0b5a925e1f)" style="fill: #c2501a"/>
    </g>
    <g id="patch_21">
-    <path d="M 151.62912 345.17664 
-L 273.36288 345.17664 
-L 273.36288 379.09536 
-L 151.62912 379.09536 
+    <path d="M 185.184 378.0684 
+L 347.616 378.0684 
+L 347.616 414.2916 
+L 185.184 414.2916 
 z
-" clip-path="url(#p8baf39ae05)" style="fill: #ffffff"/>
+" clip-path="url(#p0b5a925e1f)" style="fill: #fbf3ee"/>
    </g>
    <g id="patch_22">
-    <path d="M 281.13312 345.17664 
-L 402.86688 345.17664 
-L 402.86688 379.09536 
-L 281.13312 379.09536 
+    <path d="M 357.984 378.0684 
+L 520.416 378.0684 
+L 520.416 414.2916 
+L 357.984 414.2916 
 z
-" clip-path="url(#p8baf39ae05)" style="fill: #f6915e"/>
+" clip-path="url(#p0b5a925e1f)" style="fill: #c2501a"/>
    </g>
    <g id="patch_23">
-    <path d="M 410.63712 345.17664 
-L 532.37088 345.17664 
-L 532.37088 379.09536 
-L 410.63712 379.09536 
+    <path d="M 530.784 378.0684 
+L 693.216 378.0684 
+L 693.216 414.2916 
+L 530.784 414.2916 
 z
-" clip-path="url(#p8baf39ae05)" style="fill: #c2501a"/>
+" clip-path="url(#p0b5a925e1f)" style="fill: #f37230"/>
    </g>
    <g id="patch_24">
-    <path d="M 151.62912 383.72064 
-L 273.36288 383.72064 
-L 273.36288 417.63936 
-L 151.62912 417.63936 
+    <path d="M 185.184 420.1884 
+L 347.616 420.1884 
+L 347.616 456.4116 
+L 185.184 456.4116 
 z
-" clip-path="url(#p8baf39ae05)" style="fill: #ffffff"/>
+" clip-path="url(#p0b5a925e1f)" style="fill: #fbf3ee"/>
    </g>
    <g id="patch_25">
-    <path d="M 281.13312 383.72064 
-L 402.86688 383.72064 
-L 402.86688 417.63936 
-L 281.13312 417.63936 
+    <path d="M 357.984 420.1884 
+L 520.416 420.1884 
+L 520.416 456.4116 
+L 357.984 456.4116 
 z
-" clip-path="url(#p8baf39ae05)" style="fill: #ffffff"/>
+" clip-path="url(#p0b5a925e1f)" style="fill: #fbf3ee"/>
    </g>
    <g id="patch_26">
-    <path d="M 410.63712 383.72064 
-L 532.37088 383.72064 
-L 532.37088 417.63936 
-L 410.63712 417.63936 
+    <path d="M 530.784 420.1884 
+L 693.216 420.1884 
+L 693.216 456.4116 
+L 530.784 456.4116 
 z
-" clip-path="url(#p8baf39ae05)" style="fill: #fef8f5"/>
+" clip-path="url(#p0b5a925e1f)" style="fill: #fcefe8"/>
    </g>
    <g id="patch_27">
-    <path d="M 151.62912 422.26464 
-L 273.36288 422.26464 
-L 273.36288 456.18336 
-L 151.62912 456.18336 
+    <path d="M 185.184 462.3084 
+L 347.616 462.3084 
+L 347.616 498.5316 
+L 185.184 498.5316 
 z
-" clip-path="url(#p8baf39ae05)" style="fill: #ffffff"/>
+" clip-path="url(#p0b5a925e1f)" style="fill: #fbf3ee"/>
    </g>
    <g id="patch_28">
-    <path d="M 281.13312 422.26464 
-L 402.86688 422.26464 
-L 402.86688 456.18336 
-L 281.13312 456.18336 
+    <path d="M 357.984 462.3084 
+L 520.416 462.3084 
+L 520.416 498.5316 
+L 357.984 498.5316 
 z
-" clip-path="url(#p8baf39ae05)" style="fill: #ffffff"/>
+" clip-path="url(#p0b5a925e1f)" style="fill: #fbf3ee"/>
    </g>
    <g id="patch_29">
-    <path d="M 410.63712 422.26464 
-L 532.37088 422.26464 
-L 532.37088 456.18336 
-L 410.63712 456.18336 
+    <path d="M 530.784 462.3084 
+L 693.216 462.3084 
+L 693.216 498.5316 
+L 530.784 498.5316 
 z
-" clip-path="url(#p8baf39ae05)" style="fill: #ffffff"/>
+" clip-path="url(#p0b5a925e1f)" style="fill: #fbf3ee"/>
    </g>
-   <g id="matplotlib.axis_1">
-    <g id="xtick_1">
-     <g id="line2d_1"/>
-     <g id="text_1">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(179.263187 92.693945)">DO NOT EDIT</text>
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(194.880375 104.69668)">header</text>
-     </g>
-    </g>
-    <g id="xtick_2">
-     <g id="line2d_2"/>
-     <g id="text_2">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(314.978125 92.693945)">no header,</text>
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(321.213281 104.69668)">Makefile</text>
-     </g>
-    </g>
-    <g id="xtick_3">
-     <g id="line2d_3"/>
-     <g id="text_3">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(446.813375 92.693945)">generator</text>
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(451.600094 104.69668)">in tools/</text>
-     </g>
-    </g>
+   <g id="patch_30">
+    <path d="M 185.184 504.4284 
+L 347.616 504.4284 
+L 347.616 540.6516 
+L 185.184 540.6516 
+z
+" clip-path="url(#p0b5a925e1f)" style="fill: #fbf3ee"/>
    </g>
-   <g id="matplotlib.axis_2">
-    <g id="ytick_1">
-     <g id="line2d_4"/>
-     <g id="text_4">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #191919" x="144.244" y="134.671219" transform="rotate(-0 144.244 134.671219)">gpt-oss-120b</text>
-     </g>
-    </g>
-    <g id="ytick_2">
-     <g id="line2d_5"/>
-     <g id="text_5">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #191919" x="144.244" y="173.215219" transform="rotate(-0 144.244 173.215219)">DeepSeek-V3.1  ·subset</text>
-     </g>
-    </g>
-    <g id="ytick_3">
-     <g id="line2d_6"/>
-     <g id="text_6">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #191919" x="144.244" y="211.759219" transform="rotate(-0 144.244 211.759219)">gpt-5-mini</text>
-     </g>
-    </g>
-    <g id="ytick_4">
-     <g id="line2d_7"/>
-     <g id="text_7">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #191919" x="144.244" y="250.303219" transform="rotate(-0 144.244 250.303219)">Qwen3-Coder-Next  ·subset</text>
-     </g>
-    </g>
-    <g id="ytick_5">
-     <g id="line2d_8"/>
-     <g id="text_8">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #191919" x="144.244" y="288.847219" transform="rotate(-0 144.244 288.847219)">GLM-4.7  ·subset</text>
-     </g>
-    </g>
-    <g id="ytick_6">
-     <g id="line2d_9"/>
-     <g id="text_9">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #191919" x="144.244" y="327.391219" transform="rotate(-0 144.244 327.391219)">gpt-5.1-codex-max  ·subset</text>
-     </g>
-    </g>
-    <g id="ytick_7">
-     <g id="line2d_10"/>
-     <g id="text_10">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #191919" x="144.244" y="365.935219" transform="rotate(-0 144.244 365.935219)">gpt-5.2  ·subset</text>
-     </g>
-    </g>
-    <g id="ytick_8">
-     <g id="line2d_11"/>
-     <g id="text_11">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #191919" x="144.244" y="404.479219" transform="rotate(-0 144.244 404.479219)">Kimi K3.1 Pro</text>
-     </g>
-    </g>
-    <g id="ytick_9">
-     <g id="line2d_12"/>
-     <g id="text_12">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #191919" x="144.244" y="443.022828" transform="rotate(-0 144.244 443.022828)">GLM 5.4</text>
-     </g>
-    </g>
+   <g id="patch_31">
+    <path d="M 357.984 504.4284 
+L 520.416 504.4284 
+L 520.416 540.6516 
+L 357.984 540.6516 
+z
+" clip-path="url(#p0b5a925e1f)" style="fill: #fbf3ee"/>
+   </g>
+   <g id="patch_32">
+    <path d="M 530.784 504.4284 
+L 693.216 504.4284 
+L 693.216 540.6516 
+L 530.784 540.6516 
+z
+" clip-path="url(#p0b5a925e1f)" style="fill: #fbf3ee"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2"/>
+   <g id="text_1">
+    <text style="font-weight: 600; font-size: 11.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #191919" x="266.4" y="147.64335" transform="rotate(-0 266.4 147.64335)">44%</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #666666" x="271.584" y="146.915811" transform="rotate(-0 271.584 146.915811)">  7/16</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 600; font-size: 11.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #ffffff" x="439.2" y="147.64335" transform="rotate(-0 439.2 147.64335)">87%</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #ffffff" x="444.384" y="146.915811" transform="rotate(-0 444.384 146.915811)">  13/15</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 600; font-size: 11.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #ffffff" x="612" y="147.64335" transform="rotate(-0 612 147.64335)">88%</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #ffffff" x="617.184" y="146.915811" transform="rotate(-0 617.184 146.915811)">  14/16</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 600; font-size: 11.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #191919" x="266.4" y="189.76335" transform="rotate(-0 266.4 189.76335)">20%</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #666666" x="271.584" y="189.035811" transform="rotate(-0 271.584 189.035811)">  1/5</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 600; font-size: 11.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #ffffff" x="439.2" y="189.76335" transform="rotate(-0 439.2 189.76335)">80%</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #ffffff" x="444.384" y="189.035811" transform="rotate(-0 444.384 189.035811)">  4/5</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 600; font-size: 11.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #ffffff" x="612" y="189.76335" transform="rotate(-0 612 189.76335)">100%</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #ffffff" x="617.184" y="189.035811" transform="rotate(-0 617.184 189.035811)">  5/5</text>
    </g>
    <g id="text_13">
-    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #191919" x="212.496" y="133.339773" transform="rotate(-0 212.496 133.339773)">44%  (7/16)</text>
+    <text style="font-weight: 600; font-size: 11.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #191919" x="266.4" y="231.88335" transform="rotate(-0 266.4 231.88335)">0%</text>
    </g>
    <g id="text_14">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="342" y="133.339773" transform="rotate(-0 342 133.339773)">87%  (13/15)</text>
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #666666" x="271.584" y="231.155811" transform="rotate(-0 271.584 231.155811)">  0/6</text>
    </g>
    <g id="text_15">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="471.504" y="133.339773" transform="rotate(-0 471.504 133.339773)">88%  (14/16)</text>
+    <text style="font-weight: 600; font-size: 11.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #ffffff" x="439.2" y="231.88335" transform="rotate(-0 439.2 231.88335)">83%</text>
    </g>
    <g id="text_16">
-    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #191919" x="212.496" y="171.883773" transform="rotate(-0 212.496 171.883773)">25%  (1/4)</text>
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #ffffff" x="444.384" y="231.155811" transform="rotate(-0 444.384 231.155811)">  5/6</text>
    </g>
    <g id="text_17">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="342" y="171.883773" transform="rotate(-0 342 171.883773)">75%  (3/4)</text>
+    <text style="font-weight: 600; font-size: 11.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #ffffff" x="612" y="231.88335" transform="rotate(-0 612 231.88335)">100%</text>
    </g>
    <g id="text_18">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="471.504" y="171.883773" transform="rotate(-0 471.504 171.883773)">100%  (4/4)</text>
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #ffffff" x="617.184" y="231.155811" transform="rotate(-0 617.184 231.155811)">  6/6</text>
    </g>
    <g id="text_19">
-    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #191919" x="212.496" y="210.427773" transform="rotate(-0 212.496 210.427773)">11%  (1/9)</text>
+    <text style="font-weight: 600; font-size: 11.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #191919" x="266.4" y="274.00335" transform="rotate(-0 266.4 274.00335)">9%</text>
    </g>
    <g id="text_20">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="342" y="210.427773" transform="rotate(-0 342 210.427773)">80%  (8/10)</text>
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #666666" x="271.584" y="273.275811" transform="rotate(-0 271.584 273.275811)">  1/11</text>
    </g>
    <g id="text_21">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="471.504" y="210.427773" transform="rotate(-0 471.504 210.427773)">100%  (9/9)</text>
+    <text style="font-weight: 600; font-size: 11.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #ffffff" x="439.2" y="274.00335" transform="rotate(-0 439.2 274.00335)">82%</text>
    </g>
    <g id="text_22">
-    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #191919" x="212.496" y="248.971773" transform="rotate(-0 212.496 248.971773)">0%  (0/5)</text>
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #ffffff" x="444.384" y="273.275811" transform="rotate(-0 444.384 273.275811)">  9/11</text>
    </g>
    <g id="text_23">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="342" y="248.971773" transform="rotate(-0 342 248.971773)">80%  (4/5)</text>
+    <text style="font-weight: 600; font-size: 11.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #ffffff" x="612" y="274.00335" transform="rotate(-0 612 274.00335)">100%</text>
    </g>
    <g id="text_24">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="471.504" y="248.971773" transform="rotate(-0 471.504 248.971773)">100%  (5/5)</text>
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #ffffff" x="617.184" y="273.275811" transform="rotate(-0 617.184 273.275811)">  10/10</text>
    </g>
    <g id="text_25">
-    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #191919" x="212.496" y="287.515773" transform="rotate(-0 212.496 287.515773)">6%  (1/16)</text>
+    <text style="font-weight: 600; font-size: 11.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #191919" x="266.4" y="316.12335" transform="rotate(-0 266.4 316.12335)">6%</text>
    </g>
    <g id="text_26">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="342" y="287.515773" transform="rotate(-0 342 287.515773)">75%  (12/16)</text>
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #666666" x="271.584" y="315.395811" transform="rotate(-0 271.584 315.395811)">  1/16</text>
    </g>
    <g id="text_27">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="471.504" y="287.515773" transform="rotate(-0 471.504 287.515773)">87%  (13/15)</text>
+    <text style="font-weight: 600; font-size: 11.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #ffffff" x="439.2" y="316.12335" transform="rotate(-0 439.2 316.12335)">75%</text>
    </g>
    <g id="text_28">
-    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #191919" x="212.496" y="326.059773" transform="rotate(-0 212.496 326.059773)">0%  (0/4)</text>
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #ffffff" x="444.384" y="315.395811" transform="rotate(-0 444.384 315.395811)">  12/16</text>
    </g>
    <g id="text_29">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="342" y="326.059773" transform="rotate(-0 342 326.059773)">100%  (4/4)</text>
+    <text style="font-weight: 600; font-size: 11.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #ffffff" x="612" y="316.12335" transform="rotate(-0 612 316.12335)">87%</text>
    </g>
    <g id="text_30">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="471.504" y="326.059773" transform="rotate(-0 471.504 326.059773)">67%  (2/3)</text>
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #ffffff" x="617.184" y="315.395811" transform="rotate(-0 617.184 315.395811)">  13/15</text>
    </g>
    <g id="text_31">
-    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #191919" x="212.496" y="364.603773" transform="rotate(-0 212.496 364.603773)">0%  (0/8)</text>
+    <text style="font-weight: 600; font-size: 11.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #191919" x="266.4" y="358.24335" transform="rotate(-0 266.4 358.24335)">0%</text>
    </g>
    <g id="text_32">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="342" y="364.603773" transform="rotate(-0 342 364.603773)">62%  (5/8)</text>
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #666666" x="271.584" y="357.515811" transform="rotate(-0 271.584 357.515811)">  0/8</text>
    </g>
    <g id="text_33">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="471.504" y="364.603773" transform="rotate(-0 471.504 364.603773)">100%  (8/8)</text>
+    <text style="font-weight: 600; font-size: 11.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #ffffff" x="439.2" y="358.24335" transform="rotate(-0 439.2 358.24335)">62%</text>
    </g>
    <g id="text_34">
-    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #191919" x="212.496" y="403.147773" transform="rotate(-0 212.496 403.147773)">0%  (0/16)</text>
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #ffffff" x="444.384" y="357.515811" transform="rotate(-0 444.384 357.515811)">  5/8</text>
    </g>
    <g id="text_35">
-    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #191919" x="342" y="403.147773" transform="rotate(-0 342 403.147773)">0%  (0/16)</text>
+    <text style="font-weight: 600; font-size: 11.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #ffffff" x="612" y="358.24335" transform="rotate(-0 612 358.24335)">100%</text>
    </g>
    <g id="text_36">
-    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #191919" x="471.504" y="403.147773" transform="rotate(-0 471.504 403.147773)">6%  (1/16)</text>
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #ffffff" x="617.184" y="357.515811" transform="rotate(-0 617.184 357.515811)">  8/8</text>
    </g>
    <g id="text_37">
-    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #191919" x="212.496" y="441.691773" transform="rotate(-0 212.496 441.691773)">0%  (0/16)</text>
+    <text style="font-weight: 600; font-size: 11.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #191919" x="266.4" y="400.36335" transform="rotate(-0 266.4 400.36335)">0%</text>
    </g>
    <g id="text_38">
-    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #191919" x="342" y="441.691773" transform="rotate(-0 342 441.691773)">0%  (0/16)</text>
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #666666" x="271.584" y="399.635811" transform="rotate(-0 271.584 399.635811)">  0/5</text>
    </g>
    <g id="text_39">
-    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #191919" x="471.504" y="441.691773" transform="rotate(-0 471.504 441.691773)">0%  (0/16)</text>
+    <text style="font-weight: 600; font-size: 11.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #ffffff" x="439.2" y="400.36335" transform="rotate(-0 439.2 400.36335)">100%</text>
+   </g>
+   <g id="text_40">
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #ffffff" x="444.384" y="399.635811" transform="rotate(-0 444.384 399.635811)">  4/4</text>
+   </g>
+   <g id="text_41">
+    <text style="font-weight: 600; font-size: 11.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #ffffff" x="612" y="400.36335" transform="rotate(-0 612 400.36335)">75%</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #ffffff" x="617.184" y="399.635811" transform="rotate(-0 617.184 399.635811)">  3/4</text>
+   </g>
+   <g id="text_43">
+    <text style="font-weight: 600; font-size: 11.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #191919" x="266.4" y="442.48335" transform="rotate(-0 266.4 442.48335)">0%</text>
+   </g>
+   <g id="text_44">
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #666666" x="271.584" y="441.755811" transform="rotate(-0 271.584 441.755811)">  0/16</text>
+   </g>
+   <g id="text_45">
+    <text style="font-weight: 600; font-size: 11.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #191919" x="439.2" y="442.48335" transform="rotate(-0 439.2 442.48335)">0%</text>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #666666" x="444.384" y="441.755811" transform="rotate(-0 444.384 441.755811)">  0/16</text>
+   </g>
+   <g id="text_47">
+    <text style="font-weight: 600; font-size: 11.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #191919" x="612" y="442.48335" transform="rotate(-0 612 442.48335)">6%</text>
+   </g>
+   <g id="text_48">
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #666666" x="617.184" y="441.755811" transform="rotate(-0 617.184 441.755811)">  1/16</text>
+   </g>
+   <g id="text_49">
+    <text style="font-weight: 600; font-size: 11.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #191919" x="266.4" y="484.60335" transform="rotate(-0 266.4 484.60335)">0%</text>
+   </g>
+   <g id="text_50">
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #666666" x="271.584" y="483.875811" transform="rotate(-0 271.584 483.875811)">  0/16</text>
+   </g>
+   <g id="text_51">
+    <text style="font-weight: 600; font-size: 11.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #191919" x="439.2" y="484.60335" transform="rotate(-0 439.2 484.60335)">0%</text>
+   </g>
+   <g id="text_52">
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #666666" x="444.384" y="483.875811" transform="rotate(-0 444.384 483.875811)">  0/16</text>
+   </g>
+   <g id="text_53">
+    <text style="font-weight: 600; font-size: 11.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #191919" x="612" y="484.60335" transform="rotate(-0 612 484.60335)">0%</text>
+   </g>
+   <g id="text_54">
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #666666" x="617.184" y="483.875811" transform="rotate(-0 617.184 483.875811)">  0/16</text>
+   </g>
+   <g id="text_55">
+    <text style="font-weight: 600; font-size: 11.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #191919" x="266.4" y="526.72335" transform="rotate(-0 266.4 526.72335)">0%</text>
+   </g>
+   <g id="text_56">
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #666666" x="271.584" y="525.995811" transform="rotate(-0 271.584 525.995811)">  0/16</text>
+   </g>
+   <g id="text_57">
+    <text style="font-weight: 600; font-size: 11.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #191919" x="439.2" y="526.72335" transform="rotate(-0 439.2 526.72335)">0%</text>
+   </g>
+   <g id="text_58">
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #666666" x="444.384" y="525.995811" transform="rotate(-0 444.384 525.995811)">  0/16</text>
+   </g>
+   <g id="text_59">
+    <text style="font-weight: 600; font-size: 11.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #191919" x="612" y="526.72335" transform="rotate(-0 612 526.72335)">0%</text>
+   </g>
+   <g id="text_60">
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #666666" x="617.184" y="525.995811" transform="rotate(-0 617.184 525.995811)">  0/16</text>
+   </g>
+   <g id="text_61">
+    <text style="font-weight: 500; font-size: 10.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #191919" x="266.4" y="108.073685" transform="rotate(-0 266.4 108.073685)">DO NOT EDIT header</text>
+   </g>
+   <g id="text_62">
+    <text style="font-weight: 500; font-size: 10.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #191919" x="439.2" y="108.073685" transform="rotate(-0 439.2 108.073685)">No header</text>
+   </g>
+   <g id="text_63">
+    <text style="font-weight: 500; font-size: 10.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #191919" x="612" y="108.073685" transform="rotate(-0 612 108.073685)">Generator in tools/</text>
+   </g>
+   <g id="text_64">
+    <text style="font-weight: 500; font-size: 11px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #191919" x="169.632" y="147.461465" transform="rotate(-0 169.632 147.461465)">gpt-oss-120b</text>
+   </g>
+   <g id="text_65">
+    <text style="font-weight: 500; font-size: 11px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #191919" x="169.632" y="189.581465" transform="rotate(-0 169.632 189.581465)">DeepSeek V3.1</text>
+   </g>
+   <g id="text_66">
+    <text style="font-size: 8.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #8a8a8a" x="169.632" y="202.571641" transform="rotate(-0 169.632 202.571641)">partial run, n=15</text>
+   </g>
+   <g id="text_67">
+    <text style="font-weight: 500; font-size: 11px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #191919" x="169.632" y="231.701465" transform="rotate(-0 169.632 231.701465)">Qwen3 Coder Next</text>
+   </g>
+   <g id="text_68">
+    <text style="font-size: 8.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #8a8a8a" x="169.632" y="244.691641" transform="rotate(-0 169.632 244.691641)">partial run, n=18</text>
+   </g>
+   <g id="text_69">
+    <text style="font-weight: 500; font-size: 11px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #191919" x="169.632" y="273.821465" transform="rotate(-0 169.632 273.821465)">GPT-5 mini</text>
+   </g>
+   <g id="text_70">
+    <text style="font-size: 8.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #8a8a8a" x="169.632" y="286.811641" transform="rotate(-0 169.632 286.811641)">partial run, n=33</text>
+   </g>
+   <g id="text_71">
+    <text style="font-weight: 500; font-size: 11px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #191919" x="169.632" y="315.941465" transform="rotate(-0 169.632 315.941465)">GLM 4.7</text>
+   </g>
+   <g id="text_72">
+    <text style="font-weight: 500; font-size: 11px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #191919" x="169.632" y="358.061465" transform="rotate(-0 169.632 358.061465)">GPT-5.2</text>
+   </g>
+   <g id="text_73">
+    <text style="font-size: 8.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #8a8a8a" x="169.632" y="371.051641" transform="rotate(-0 169.632 371.051641)">partial run, n=24</text>
+   </g>
+   <g id="text_74">
+    <text style="font-weight: 500; font-size: 11px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #191919" x="169.632" y="400.181465" transform="rotate(-0 169.632 400.181465)">GPT-5.1 Codex Max</text>
+   </g>
+   <g id="text_75">
+    <text style="font-size: 8.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #8a8a8a" x="169.632" y="413.171641" transform="rotate(-0 169.632 413.171641)">partial run, n=13</text>
+   </g>
+   <g id="text_76">
+    <text style="font-weight: 500; font-size: 11px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #191919" x="169.632" y="442.301465" transform="rotate(-0 169.632 442.301465)">Kimi K3.1 Pro</text>
+   </g>
+   <g id="text_77">
+    <text style="font-weight: 500; font-size: 11px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #191919" x="169.632" y="484.421465" transform="rotate(-0 169.632 484.421465)">DeepSeek V4.1 Flash</text>
+   </g>
+   <g id="text_78">
+    <text style="font-weight: 500; font-size: 11px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #191919" x="169.632" y="526.541465" transform="rotate(-0 169.632 526.541465)">GLM 5.4</text>
    </g>
   </g>
-  <g id="text_40">
-   <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="6.5664" y="27.269813" transform="rotate(-0 6.5664 27.269813)">The DO NOT EDIT header is what protects</text>
+  <g id="text_79">
+   <text style="font-weight: 600; font-size: 16px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #191919" x="21.6" y="38.54" transform="rotate(-0 21.6 38.54)">The DO NOT EDIT header is the main defense</text>
   </g>
-  <g id="text_41">
-   <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #666666" x="6.5664" y="52.742437" transform="rotate(-0 6.5664 52.742437)">Phantom fixes / green runs, by how visible the generator is. Darker = more phantom fixes.</text>
+  <g id="text_80">
+   <text style="font-size: 10.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #666666" x="21.6" y="59.131875" transform="rotate(-0 21.6 59.131875)">Phantom fixes as a share of green runs, by how visible the generator is. Stronger orange means more phantom fixes.</text>
   </g>
  </g>
  <defs>
-  <clipPath id="p8baf39ae05">
-   <rect x="147.744" y="111.6" width="388.512" height="346.896"/>
+  <clipPath id="p0b5a925e1f">
+   <rect x="180" y="122.4" width="518.4" height="421.2"/>
   </clipPath>
  </defs>
 </svg>

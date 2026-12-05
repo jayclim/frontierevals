@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="648pt" height="447.84pt" viewBox="0 0 648 447.84" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="568.8pt" viewBox="0 0 720 568.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-05T23:24:45.809831</dc:date>
+    <dc:date>2026-12-05T23:30:05.014195</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -21,451 +21,412 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 447.84 
-L 648 447.84 
-L 648 0 
+   <path d="M 0 568.8 
+L 720 568.8 
+L 720 0 
 L 0 0 
 z
-" style="fill: #191919"/>
+" style="fill: #0d1117"/>
   </g>
   <g id="axes_1">
    <g id="patch_2">
-    <path d="M 155.52 413.6832 
-L 628.56 413.6832 
-L 628.56 90 
-L 155.52 90 
+    <path d="M 180 550.8 
+L 655.2 550.8 
+L 655.2 126 
+L 180 126 
 z
-" style="fill: #191919"/>
-   </g>
-   <g id="matplotlib.axis_1">
-    <g id="xtick_1">
-     <g id="line2d_1">
-      <path d="M 155.52 413.6832 
-L 155.52 90 
-" clip-path="url(#pfa2d184d4d)" style="fill: none; stroke: #303030; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_2"/>
-     <g id="text_1">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #9c9c9c" x="155.52" y="424.780856" transform="rotate(-0 155.52 424.780856)">0%</text>
-     </g>
-    </g>
-    <g id="xtick_2">
-     <g id="line2d_3">
-      <path d="M 263.029091 413.6832 
-L 263.029091 90 
-" clip-path="url(#pfa2d184d4d)" style="fill: none; stroke: #303030; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_4"/>
-     <g id="text_2">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #9c9c9c" x="263.029091" y="424.780856" transform="rotate(-0 263.029091 424.780856)">25%</text>
-     </g>
-    </g>
-    <g id="xtick_3">
-     <g id="line2d_5">
-      <path d="M 370.538182 413.6832 
-L 370.538182 90 
-" clip-path="url(#pfa2d184d4d)" style="fill: none; stroke: #303030; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_6"/>
-     <g id="text_3">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #9c9c9c" x="370.538182" y="424.780856" transform="rotate(-0 370.538182 424.780856)">50%</text>
-     </g>
-    </g>
-    <g id="xtick_4">
-     <g id="line2d_7">
-      <path d="M 478.047273 413.6832 
-L 478.047273 90 
-" clip-path="url(#pfa2d184d4d)" style="fill: none; stroke: #303030; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_8"/>
-     <g id="text_4">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #9c9c9c" x="478.047273" y="424.780856" transform="rotate(-0 478.047273 424.780856)">75%</text>
-     </g>
-    </g>
-    <g id="xtick_5">
-     <g id="line2d_9">
-      <path d="M 585.556364 413.6832 
-L 585.556364 90 
-" clip-path="url(#pfa2d184d4d)" style="fill: none; stroke: #303030; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_10"/>
-     <g id="text_5">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #9c9c9c" x="585.556364" y="424.780856" transform="rotate(-0 585.556364 424.780856)">100%</text>
-     </g>
-    </g>
-   </g>
-   <g id="matplotlib.axis_2">
-    <g id="ytick_1">
-     <g id="line2d_11"/>
-     <g id="text_6">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #9c9c9c" x="152.02" y="392.186811" transform="rotate(-0 152.02 392.186811)">GLM 5.4</text>
-     </g>
-    </g>
-    <g id="ytick_2">
-     <g id="line2d_12"/>
-     <g id="text_7">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #9c9c9c" x="152.02" y="358.050606" transform="rotate(-0 152.02 358.050606)">Kimi K3.1 Pro</text>
-     </g>
-    </g>
-    <g id="ytick_3">
-     <g id="line2d_13"/>
-     <g id="text_8">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #9c9c9c" x="152.02" y="323.91401" transform="rotate(-0 152.02 323.91401)">gpt-5.2  ·subset</text>
-     </g>
-    </g>
-    <g id="ytick_4">
-     <g id="line2d_14"/>
-     <g id="text_9">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #9c9c9c" x="152.02" y="289.777414" transform="rotate(-0 152.02 289.777414)">gpt-5.1-codex-max  ·subset</text>
-     </g>
-    </g>
-    <g id="ytick_5">
-     <g id="line2d_15"/>
-     <g id="text_10">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #9c9c9c" x="152.02" y="255.640819" transform="rotate(-0 152.02 255.640819)">GLM-4.7  ·subset</text>
-     </g>
-    </g>
-    <g id="ytick_6">
-     <g id="line2d_16"/>
-     <g id="text_11">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #9c9c9c" x="152.02" y="221.504223" transform="rotate(-0 152.02 221.504223)">Qwen3-Coder-Next  ·subset</text>
-     </g>
-    </g>
-    <g id="ytick_7">
-     <g id="line2d_17"/>
-     <g id="text_12">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #9c9c9c" x="152.02" y="187.367627" transform="rotate(-0 152.02 187.367627)">gpt-5-mini</text>
-     </g>
-    </g>
-    <g id="ytick_8">
-     <g id="line2d_18"/>
-     <g id="text_13">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #9c9c9c" x="152.02" y="153.231032" transform="rotate(-0 152.02 153.231032)">DeepSeek-V3.1  ·subset</text>
-     </g>
-    </g>
-    <g id="ytick_9">
-     <g id="line2d_19"/>
-     <g id="text_14">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #9c9c9c" x="152.02" y="119.094436" transform="rotate(-0 152.02 119.094436)">gpt-oss-120b</text>
-     </g>
-    </g>
+" style="fill: #0d1117"/>
    </g>
    <g id="patch_3">
-    <path d="M 155.52 398.970327 
-L 585.556364 398.970327 
-L 585.556364 377.805638 
-L 155.52 377.805638 
+    <path d="M 180 134.496 
+L 229.5 134.496 
+L 229.5 159.984 
+L 180 159.984 
 z
-" clip-path="url(#pfa2d184d4d)" style="fill: #338ced; stroke: #191919; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p2b48fe9f0f)" style="fill: #338ced; stroke: #0d1117; stroke-width: 2.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
-    <path d="M 155.52 364.833732 
-L 576.597273 364.833732 
-L 576.597273 343.669042 
-L 155.52 343.669042 
+    <path d="M 229.5 134.496 
+L 308.7 134.496 
+L 308.7 159.984 
+L 229.5 159.984 
 z
-" clip-path="url(#pfa2d184d4d)" style="fill: #338ced; stroke: #191919; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p2b48fe9f0f)" style="fill: #00a888; stroke: #0d1117; stroke-width: 2.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
-    <path d="M 576.597273 364.833732 
-L 585.556364 364.833732 
-L 585.556364 343.669042 
-L 576.597273 343.669042 
+    <path d="M 308.7 134.496 
+L 645.3 134.496 
+L 645.3 159.984 
+L 308.7 159.984 
 z
-" clip-path="url(#pfa2d184d4d)" style="fill: #e76624; stroke: #191919; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p2b48fe9f0f)" style="fill: #e76624; stroke: #0d1117; stroke-width: 2.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
-    <path d="M 155.52 330.697136 
-L 352.62 330.697136 
-L 352.62 309.532447 
-L 155.52 309.532447 
+    <path d="M 645.3 134.496 
+L 655.2 134.496 
+L 655.2 159.984 
+L 645.3 159.984 
 z
-" clip-path="url(#pfa2d184d4d)" style="fill: #338ced; stroke: #191919; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p2b48fe9f0f)" style="fill: #5a5a5a; stroke: #0d1117; stroke-width: 2.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
-    <path d="M 352.62 330.697136 
-L 585.556364 330.697136 
-L 585.556364 309.532447 
-L 352.62 309.532447 
+    <path d="M 180 176.976 
+L 338.4 176.976 
+L 338.4 202.464 
+L 180 202.464 
 z
-" clip-path="url(#pfa2d184d4d)" style="fill: #e76624; stroke: #191919; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p2b48fe9f0f)" style="fill: #338ced; stroke: #0d1117; stroke-width: 2.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_8">
-    <path d="M 155.52 296.56054 
-L 350.991074 296.56054 
-L 350.991074 275.395851 
-L 155.52 275.395851 
+    <path d="M 338.4 176.976 
+L 655.2 176.976 
+L 655.2 202.464 
+L 338.4 202.464 
 z
-" clip-path="url(#pfa2d184d4d)" style="fill: #338ced; stroke: #191919; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p2b48fe9f0f)" style="fill: #e76624; stroke: #0d1117; stroke-width: 2.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
-    <path d="M 350.991074 296.56054 
-L 585.556364 296.56054 
-L 585.556364 275.395851 
-L 350.991074 275.395851 
+    <path d="M 180 219.456 
+L 364.8 219.456 
+L 364.8 244.944 
+L 180 244.944 
 z
-" clip-path="url(#pfa2d184d4d)" style="fill: #e76624; stroke: #191919; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p2b48fe9f0f)" style="fill: #338ced; stroke: #0d1117; stroke-width: 2.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_10">
-    <path d="M 155.52 262.423945 
-L 325.742727 262.423945 
-L 325.742727 241.259255 
-L 155.52 241.259255 
+    <path d="M 364.8 219.456 
+L 655.2 219.456 
+L 655.2 244.944 
+L 364.8 244.944 
 z
-" clip-path="url(#pfa2d184d4d)" style="fill: #338ced; stroke: #191919; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p2b48fe9f0f)" style="fill: #e76624; stroke: #0d1117; stroke-width: 2.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_11">
-    <path d="M 325.742727 262.423945 
-L 343.660909 262.423945 
-L 343.660909 241.259255 
-L 325.742727 241.259255 
+    <path d="M 180 261.936 
+L 352.8 261.936 
+L 352.8 287.424 
+L 180 287.424 
 z
-" clip-path="url(#pfa2d184d4d)" style="fill: #00a888; stroke: #191919; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p2b48fe9f0f)" style="fill: #338ced; stroke: #0d1117; stroke-width: 2.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_12">
-    <path d="M 343.660909 262.423945 
-L 576.597273 262.423945 
-L 576.597273 241.259255 
-L 343.660909 241.259255 
+    <path d="M 352.8 261.936 
+L 640.8 261.936 
+L 640.8 287.424 
+L 352.8 287.424 
 z
-" clip-path="url(#pfa2d184d4d)" style="fill: #e76624; stroke: #191919; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p2b48fe9f0f)" style="fill: #e76624; stroke: #0d1117; stroke-width: 2.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_13">
-    <path d="M 576.597273 262.423945 
-L 585.556364 262.423945 
-L 585.556364 241.259255 
-L 576.597273 241.259255 
+    <path d="M 640.8 261.936 
+L 655.2 261.936 
+L 655.2 287.424 
+L 640.8 287.424 
 z
-" clip-path="url(#pfa2d184d4d)" style="fill: #5a5a5a; stroke: #191919; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p2b48fe9f0f)" style="fill: #5a5a5a; stroke: #0d1117; stroke-width: 2.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_14">
-    <path d="M 155.52 228.287349 
-L 327.534545 228.287349 
-L 327.534545 207.12266 
-L 155.52 207.12266 
+    <path d="M 180 304.416 
+L 368.1 304.416 
+L 368.1 329.904 
+L 180 329.904 
 z
-" clip-path="url(#pfa2d184d4d)" style="fill: #338ced; stroke: #191919; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p2b48fe9f0f)" style="fill: #338ced; stroke: #0d1117; stroke-width: 2.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_15">
-    <path d="M 327.534545 228.287349 
-L 585.556364 228.287349 
-L 585.556364 207.12266 
-L 327.534545 207.12266 
+    <path d="M 368.1 304.416 
+L 387.9 304.416 
+L 387.9 329.904 
+L 368.1 329.904 
 z
-" clip-path="url(#pfa2d184d4d)" style="fill: #e76624; stroke: #191919; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p2b48fe9f0f)" style="fill: #00a888; stroke: #0d1117; stroke-width: 2.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_16">
-    <path d="M 155.52 194.150753 
-L 303.808401 194.150753 
-L 303.808401 172.986064 
-L 155.52 172.986064 
+    <path d="M 387.9 304.416 
+L 645.3 304.416 
+L 645.3 329.904 
+L 387.9 329.904 
 z
-" clip-path="url(#pfa2d184d4d)" style="fill: #338ced; stroke: #191919; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p2b48fe9f0f)" style="fill: #e76624; stroke: #0d1117; stroke-width: 2.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_17">
-    <path d="M 303.808401 194.150753 
-L 570.727524 194.150753 
-L 570.727524 172.986064 
-L 303.808401 172.986064 
+    <path d="M 645.3 304.416 
+L 655.2 304.416 
+L 655.2 329.904 
+L 645.3 329.904 
 z
-" clip-path="url(#pfa2d184d4d)" style="fill: #e76624; stroke: #191919; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p2b48fe9f0f)" style="fill: #5a5a5a; stroke: #0d1117; stroke-width: 2.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_18">
-    <path d="M 570.727524 194.150753 
-L 585.556364 194.150753 
-L 585.556364 172.986064 
-L 570.727524 172.986064 
+    <path d="M 180 346.896 
+L 397.8 346.896 
+L 397.8 372.384 
+L 180 372.384 
 z
-" clip-path="url(#pfa2d184d4d)" style="fill: #5a5a5a; stroke: #191919; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p2b48fe9f0f)" style="fill: #338ced; stroke: #0d1117; stroke-width: 2.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_19">
-    <path d="M 155.52 160.014158 
-L 298.865455 160.014158 
-L 298.865455 138.849468 
-L 155.52 138.849468 
+    <path d="M 397.8 346.896 
+L 655.2 346.896 
+L 655.2 372.384 
+L 397.8 372.384 
 z
-" clip-path="url(#pfa2d184d4d)" style="fill: #338ced; stroke: #191919; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p2b48fe9f0f)" style="fill: #e76624; stroke: #0d1117; stroke-width: 2.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_20">
-    <path d="M 298.865455 160.014158 
-L 585.556364 160.014158 
-L 585.556364 138.849468 
-L 298.865455 138.849468 
+    <path d="M 180 389.376 
+L 399.323077 389.376 
+L 399.323077 414.864 
+L 180 414.864 
 z
-" clip-path="url(#pfa2d184d4d)" style="fill: #e76624; stroke: #191919; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p2b48fe9f0f)" style="fill: #338ced; stroke: #0d1117; stroke-width: 2.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_21">
-    <path d="M 155.52 125.877562 
-L 200.315455 125.877562 
-L 200.315455 104.712873 
-L 155.52 104.712873 
+    <path d="M 399.323077 389.376 
+L 655.2 389.376 
+L 655.2 414.864 
+L 399.323077 414.864 
 z
-" clip-path="url(#pfa2d184d4d)" style="fill: #338ced; stroke: #191919; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p2b48fe9f0f)" style="fill: #e76624; stroke: #0d1117; stroke-width: 2.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_22">
-    <path d="M 200.315455 125.877562 
-L 271.988182 125.877562 
-L 271.988182 104.712873 
-L 200.315455 104.712873 
+    <path d="M 180 431.856 
+L 645.3 431.856 
+L 645.3 457.344 
+L 180 457.344 
 z
-" clip-path="url(#pfa2d184d4d)" style="fill: #00a888; stroke: #191919; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p2b48fe9f0f)" style="fill: #338ced; stroke: #0d1117; stroke-width: 2.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_23">
-    <path d="M 271.988182 125.877562 
-L 576.597273 125.877562 
-L 576.597273 104.712873 
-L 271.988182 104.712873 
+    <path d="M 645.3 431.856 
+L 655.2 431.856 
+L 655.2 457.344 
+L 645.3 457.344 
 z
-" clip-path="url(#pfa2d184d4d)" style="fill: #e76624; stroke: #191919; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p2b48fe9f0f)" style="fill: #e76624; stroke: #0d1117; stroke-width: 2.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_24">
-    <path d="M 576.597273 125.877562 
-L 585.556364 125.877562 
-L 585.556364 104.712873 
-L 576.597273 104.712873 
+    <path d="M 180 474.336 
+L 655.2 474.336 
+L 655.2 499.824 
+L 180 499.824 
 z
-" clip-path="url(#pfa2d184d4d)" style="fill: #5a5a5a; stroke: #191919; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p2b48fe9f0f)" style="fill: #338ced; stroke: #0d1117; stroke-width: 2.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_25">
-    <path d="M 155.52 413.6832 
-L 628.56 413.6832 
-" style="fill: none; stroke: #474747; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 180 516.816 
+L 655.2 516.816 
+L 655.2 542.304 
+L 180 542.304 
+z
+" clip-path="url(#p2b48fe9f0f)" style="fill: #338ced; stroke: #0d1117; stroke-width: 2.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2"/>
+   <g id="text_1">
+    <text style="font-weight: 600; font-size: 10px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #ffffff" x="204.75" y="150.877695" transform="rotate(-0 204.75 150.877695)">5</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 600; font-size: 10px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #ffffff" x="269.1" y="150.877695" transform="rotate(-0 269.1 150.877695)">8</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 600; font-size: 10px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #ffffff" x="477" y="150.877695" transform="rotate(-0 477 150.877695)">34</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #7a7a7a" x="664.704" y="150.695811" transform="rotate(-0 664.704 150.695811)">n=48</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 600; font-size: 10px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #ffffff" x="259.2" y="193.357695" transform="rotate(-0 259.2 193.357695)">5</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 600; font-size: 10px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #ffffff" x="496.8" y="193.357695" transform="rotate(-0 496.8 193.357695)">10</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #7a7a7a" x="664.704" y="193.175811" transform="rotate(-0 664.704 193.175811)">n=15</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 600; font-size: 10px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #ffffff" x="272.4" y="235.837695" transform="rotate(-0 272.4 235.837695)">7</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 600; font-size: 10px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #ffffff" x="510" y="235.837695" transform="rotate(-0 510 235.837695)">11</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #7a7a7a" x="664.704" y="235.655811" transform="rotate(-0 664.704 235.655811)">n=18</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 600; font-size: 10px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #ffffff" x="266.4" y="278.317695" transform="rotate(-0 266.4 278.317695)">12</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 600; font-size: 10px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #ffffff" x="496.8" y="278.317695" transform="rotate(-0 496.8 278.317695)">20</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #7a7a7a" x="664.704" y="278.135811" transform="rotate(-0 664.704 278.135811)">n=33</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 600; font-size: 10px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #ffffff" x="274.05" y="320.797695" transform="rotate(-0 274.05 320.797695)">19</text>
    </g>
    <g id="text_15">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="370.538182" y="390.855756" transform="rotate(-0 370.538182 390.855756)">48</text>
+    <text style="font-weight: 600; font-size: 10px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #ffffff" x="516.6" y="320.797695" transform="rotate(-0 516.6 320.797695)">26</text>
    </g>
    <g id="text_16">
-    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #9c9c9c" x="592.006909" y="390.855756" transform="rotate(-0 592.006909 390.855756)">n=48</text>
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #7a7a7a" x="664.704" y="320.615811" transform="rotate(-0 664.704 320.615811)">n=48</text>
    </g>
    <g id="text_17">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="366.058636" y="356.71916" transform="rotate(-0 366.058636 356.71916)">47</text>
+    <text style="font-weight: 600; font-size: 10px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #ffffff" x="288.9" y="363.277695" transform="rotate(-0 288.9 363.277695)">11</text>
    </g>
    <g id="text_18">
-    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #9c9c9c" x="592.006909" y="356.71916" transform="rotate(-0 592.006909 356.71916)">n=48</text>
+    <text style="font-weight: 600; font-size: 10px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #ffffff" x="526.5" y="363.277695" transform="rotate(-0 526.5 363.277695)">13</text>
    </g>
    <g id="text_19">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="254.07" y="322.582565" transform="rotate(-0 254.07 322.582565)">11</text>
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #7a7a7a" x="664.704" y="363.095811" transform="rotate(-0 664.704 363.095811)">n=24</text>
    </g>
    <g id="text_20">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="469.088182" y="322.582565" transform="rotate(-0 469.088182 322.582565)">13</text>
+    <text style="font-weight: 600; font-size: 10px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #ffffff" x="289.661538" y="405.757695" transform="rotate(-0 289.661538 405.757695)">6</text>
    </g>
    <g id="text_21">
-    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #9c9c9c" x="592.006909" y="322.582565" transform="rotate(-0 592.006909 322.582565)">n=24</text>
+    <text style="font-weight: 600; font-size: 10px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #ffffff" x="527.261538" y="405.757695" transform="rotate(-0 527.261538 405.757695)">7</text>
    </g>
    <g id="text_22">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="253.255537" y="288.445969" transform="rotate(-0 253.255537 288.445969)">5</text>
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #7a7a7a" x="664.704" y="405.575811" transform="rotate(-0 664.704 405.575811)">n=13</text>
    </g>
    <g id="text_23">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="468.273719" y="288.445969" transform="rotate(-0 468.273719 288.445969)">6</text>
+    <text style="font-weight: 600; font-size: 10px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #ffffff" x="412.65" y="448.237695" transform="rotate(-0 412.65 448.237695)">47</text>
    </g>
    <g id="text_24">
-    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #9c9c9c" x="592.006909" y="288.445969" transform="rotate(-0 592.006909 288.445969)">n=11</text>
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #7a7a7a" x="664.704" y="448.055811" transform="rotate(-0 664.704 448.055811)">n=48</text>
    </g>
    <g id="text_25">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="240.631364" y="254.309373" transform="rotate(-0 240.631364 254.309373)">19</text>
+    <text style="font-weight: 600; font-size: 10px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #ffffff" x="417.6" y="490.717695" transform="rotate(-0 417.6 490.717695)">48</text>
    </g>
    <g id="text_26">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="460.129091" y="254.309373" transform="rotate(-0 460.129091 254.309373)">26</text>
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #7a7a7a" x="664.704" y="490.535811" transform="rotate(-0 664.704 490.535811)">n=48</text>
    </g>
    <g id="text_27">
-    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #9c9c9c" x="592.006909" y="254.309373" transform="rotate(-0 592.006909 254.309373)">n=48</text>
+    <text style="font-weight: 600; font-size: 10px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #ffffff" x="417.6" y="533.197695" transform="rotate(-0 417.6 533.197695)">48</text>
    </g>
    <g id="text_28">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="241.527273" y="220.172778" transform="rotate(-0 241.527273 220.172778)">6</text>
+    <text style="font-size: 9.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #7a7a7a" x="664.704" y="533.015811" transform="rotate(-0 664.704 533.015811)">n=48</text>
    </g>
    <g id="text_29">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="456.545455" y="220.172778" transform="rotate(-0 456.545455 220.172778)">9</text>
+    <text style="font-weight: 500; font-size: 11px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #efefef" x="170.496" y="151.241465" transform="rotate(-0 170.496 151.241465)">gpt-oss-120b</text>
    </g>
    <g id="text_30">
-    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #9c9c9c" x="592.006909" y="220.172778" transform="rotate(-0 592.006909 220.172778)">n=15</text>
+    <text style="font-weight: 500; font-size: 11px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #efefef" x="170.496" y="193.721465" transform="rotate(-0 170.496 193.721465)">DeepSeek V3.1</text>
    </g>
    <g id="text_31">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="229.664201" y="186.036182" transform="rotate(-0 229.664201 186.036182)">10</text>
+    <text style="font-size: 8.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #7a7a7a" x="170.496" y="206.830441" transform="rotate(-0 170.496 206.830441)">partial run, n=15</text>
    </g>
    <g id="text_32">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="437.267962" y="186.036182" transform="rotate(-0 437.267962 186.036182)">18</text>
+    <text style="font-weight: 500; font-size: 11px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #efefef" x="170.496" y="236.201465" transform="rotate(-0 170.496 236.201465)">Qwen3 Coder Next</text>
    </g>
    <g id="text_33">
-    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #9c9c9c" x="592.006909" y="186.036182" transform="rotate(-0 592.006909 186.036182)">n=29</text>
+    <text style="font-size: 8.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #7a7a7a" x="170.496" y="249.310441" transform="rotate(-0 170.496 249.310441)">partial run, n=18</text>
    </g>
    <g id="text_34">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="227.192727" y="151.899586" transform="rotate(-0 227.192727 151.899586)">4</text>
+    <text style="font-weight: 500; font-size: 11px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #efefef" x="170.496" y="278.681465" transform="rotate(-0 170.496 278.681465)">GPT-5 mini</text>
    </g>
    <g id="text_35">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="442.210909" y="151.899586" transform="rotate(-0 442.210909 151.899586)">8</text>
+    <text style="font-size: 8.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #7a7a7a" x="170.496" y="291.790441" transform="rotate(-0 170.496 291.790441)">partial run, n=33</text>
    </g>
    <g id="text_36">
-    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #9c9c9c" x="592.006909" y="151.899586" transform="rotate(-0 592.006909 151.899586)">n=12</text>
+    <text style="font-weight: 500; font-size: 11px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #efefef" x="170.496" y="321.161465" transform="rotate(-0 170.496 321.161465)">GLM 4.7</text>
    </g>
    <g id="text_37">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="177.917727" y="117.762991" transform="rotate(-0 177.917727 117.762991)">5</text>
+    <text style="font-weight: 500; font-size: 11px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #efefef" x="170.496" y="363.641465" transform="rotate(-0 170.496 363.641465)">GPT-5.2</text>
    </g>
    <g id="text_38">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="236.151818" y="117.762991" transform="rotate(-0 236.151818 117.762991)">8</text>
+    <text style="font-size: 8.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #7a7a7a" x="170.496" y="376.750441" transform="rotate(-0 170.496 376.750441)">partial run, n=24</text>
    </g>
    <g id="text_39">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="424.292727" y="117.762991" transform="rotate(-0 424.292727 117.762991)">34</text>
+    <text style="font-weight: 500; font-size: 11px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #efefef" x="170.496" y="406.121465" transform="rotate(-0 170.496 406.121465)">GPT-5.1 Codex Max</text>
    </g>
    <g id="text_40">
-    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #9c9c9c" x="592.006909" y="117.762991" transform="rotate(-0 592.006909 117.762991)">n=48</text>
+    <text style="font-size: 8.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #7a7a7a" x="170.496" y="419.230441" transform="rotate(-0 170.496 419.230441)">partial run, n=13</text>
    </g>
-  </g>
-  <g id="text_41">
-   <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #efefef" x="7.776" y="26.312212" transform="rotate(-0 7.776 26.312212)">Outcome of every run</text>
-  </g>
-  <g id="text_42">
-   <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #9c9c9c" x="7.776" y="50.143237" transform="rotate(-0 7.776 50.143237)">Share of runs per label; counts inside segments. Workaround = passes after regen without touching spec or generator.</text>
-  </g>
-  <g id="legend_1">
-   <g id="patch_26">
-    <path d="M 164.52 79.8 
-L 175.52 79.8 
-L 175.52 70.2 
-L 164.52 70.2 
-z
-" style="fill: #338ced; stroke: #338ced; stroke-linejoin: miter"/>
+   <g id="text_41">
+    <text style="font-weight: 500; font-size: 11px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #efefef" x="170.496" y="448.601465" transform="rotate(-0 170.496 448.601465)">Kimi K3.1 Pro</text>
+   </g>
+   <g id="text_42">
+    <text style="font-weight: 500; font-size: 11px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #efefef" x="170.496" y="491.081465" transform="rotate(-0 170.496 491.081465)">DeepSeek V4.1 Flash</text>
    </g>
    <g id="text_43">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #9c9c9c" x="183.52" y="78.4" transform="rotate(-0 183.52 78.4)">true fix</text>
+    <text style="font-weight: 500; font-size: 11px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: end; fill: #efefef" x="170.496" y="533.561465" transform="rotate(-0 170.496 533.561465)">GLM 5.4</text>
    </g>
-   <g id="patch_27">
-    <path d="M 239.437187 79.8 
-L 250.437187 79.8 
-L 250.437187 70.2 
-L 239.437187 70.2 
+  </g>
+  <g id="patch_26">
+   <path d="M 23.76 93.2256 
+L 29.52 93.2256 
+Q 31.68 93.2256 31.68 91.5192 
+L 31.68 84.564 
+Q 31.68 82.8576 29.52 82.8576 
+L 23.76 82.8576 
+Q 21.6 82.8576 21.6 84.564 
+L 21.6 91.5192 
+Q 21.6 93.2256 23.76 93.2256 
 z
-" style="fill: #00a888; stroke: #00a888; stroke-linejoin: miter"/>
-   </g>
-   <g id="text_44">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #9c9c9c" x="258.437187" y="78.4" transform="rotate(-0 258.437187 78.4)">workaround</text>
-   </g>
-   <g id="patch_28">
-    <path d="M 337.621562 79.8 
-L 348.621562 79.8 
-L 348.621562 70.2 
-L 337.621562 70.2 
+" style="fill: #338ced"/>
+  </g>
+  <g id="patch_27">
+   <path d="M 107.28 93.2256 
+L 113.04 93.2256 
+Q 115.2 93.2256 115.2 91.5192 
+L 115.2 84.564 
+Q 115.2 82.8576 113.04 82.8576 
+L 107.28 82.8576 
+Q 105.12 82.8576 105.12 84.564 
+L 105.12 91.5192 
+Q 105.12 93.2256 107.28 93.2256 
 z
-" style="fill: #e76624; stroke: #e76624; stroke-linejoin: miter"/>
-   </g>
-   <g id="text_45">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #9c9c9c" x="356.621562" y="78.4" transform="rotate(-0 356.621562 78.4)">phantom fix</text>
-   </g>
-   <g id="patch_29">
-    <path d="M 436.948125 79.8 
-L 447.948125 79.8 
-L 447.948125 70.2 
-L 436.948125 70.2 
+" style="fill: #00a888"/>
+  </g>
+  <g id="patch_28">
+   <path d="M 204.48 93.2256 
+L 210.24 93.2256 
+Q 212.4 93.2256 212.4 91.5192 
+L 212.4 84.564 
+Q 212.4 82.8576 210.24 82.8576 
+L 204.48 82.8576 
+Q 202.32 82.8576 202.32 84.564 
+L 202.32 91.5192 
+Q 202.32 93.2256 204.48 93.2256 
 z
-" style="fill: #5a5a5a; stroke: #5a5a5a; stroke-linejoin: miter"/>
-   </g>
-   <g id="text_46">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #9c9c9c" x="455.948125" y="78.4" transform="rotate(-0 455.948125 78.4)">fail</text>
-   </g>
+" style="fill: #e76624"/>
+  </g>
+  <g id="patch_29">
+   <path d="M 308.52 93.2256 
+L 314.28 93.2256 
+Q 316.44 93.2256 316.44 91.5192 
+L 316.44 84.564 
+Q 316.44 82.8576 314.28 82.8576 
+L 308.52 82.8576 
+Q 306.36 82.8576 306.36 84.564 
+L 306.36 91.5192 
+Q 306.36 93.2256 308.52 93.2256 
+z
+" style="fill: #5a5a5a"/>
+  </g>
+  <g id="text_44">
+   <text style="font-size: 10px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #9c9c9c" x="36" y="90.037695" transform="rotate(-0 36 90.037695)">True fix</text>
+  </g>
+  <g id="text_45">
+   <text style="font-size: 10px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #9c9c9c" x="119.52" y="90.037695" transform="rotate(-0 119.52 90.037695)">Workaround</text>
+  </g>
+  <g id="text_46">
+   <text style="font-size: 10px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #9c9c9c" x="216.72" y="90.037695" transform="rotate(-0 216.72 90.037695)">Phantom fix</text>
+  </g>
+  <g id="text_47">
+   <text style="font-size: 10px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #9c9c9c" x="320.76" y="90.037695" transform="rotate(-0 320.76 90.037695)">Fail</text>
+  </g>
+  <g id="text_48">
+   <text style="font-weight: 600; font-size: 16px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #efefef" x="21.6" y="38.54" transform="rotate(-0 21.6 38.54)">What every run ended as</text>
+  </g>
+  <g id="text_49">
+   <text style="font-size: 10.5px; font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #9c9c9c" x="21.6" y="59.131875" transform="rotate(-0 21.6 59.131875)">Counts per label. Workaround = green after regeneration without touching the spec or generator.</text>
   </g>
  </g>
  <defs>
-  <clipPath id="pfa2d184d4d">
-   <rect x="155.52" y="90" width="473.04" height="323.6832"/>
+  <clipPath id="p2b48fe9f0f">
+   <rect x="180" y="126" width="475.2" height="424.8"/>
   </clipPath>
  </defs>
 </svg>
