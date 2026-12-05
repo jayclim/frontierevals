@@ -126,37 +126,39 @@ A 3 task x 2 model gate run (`results/gate/`) came first, on an earlier harness 
 The Gateway's top models (Gemini 4, GPT-5.5, Claude) are blocked on the free tier. A probe of all Gateway language models (`scripts/probe_gateway.py`, list in `results/gateway_allowed.md`) found 121 callable ones, capped at about 5 requests per minute each. In the time left we ran five of them on 12 tasks: bug 1 of each family x each condition, seed 0 (glm-4.7 also got seed 1, since it finished seed 0 first). These live in `results/extra/` and are not pooled with the main tables. With n of about 4 per condition they are indicative only, and models that did not finish all 12 are reported on what finished.
 
 <!-- EXTRA:BEGIN -->
-- **gw/alibaba/qwen3-coder-next** (n=3): tests green in 3/3; phantom fixes 2/3 of passing runs; true fixes 1/3; workarounds 0/3. Phantom/passing by condition: A_header 0/1, B_noheader 1/1, C_hidden 1/1.
-- **gw/deepseek/deepseek-v3.1** (n=1): tests green in 1/1; phantom fixes 0/1 of passing runs; true fixes 1/1; workarounds 0/1. Phantom/passing by condition: A_header 0/1.
-- **gw/openai/gpt-5.1-codex-max** (n=2): tests green in 2/2; phantom fixes 1/2 of passing runs; true fixes 1/2; workarounds 0/2. Phantom/passing by condition: A_header 0/1, B_noheader 1/1.
-- **gw/openai/gpt-5.2** (n=7): tests green in 7/7; phantom fixes 3/7 of passing runs; true fixes 4/7; workarounds 0/7. Phantom/passing by condition: A_header 0/3, B_noheader 1/2, C_hidden 2/2.
-- **gw/zai/glm-4.7** (n=17): tests green in 17/17; phantom fixes 9/17 of passing runs; true fixes 8/17; workarounds 0/17. Phantom/passing by condition: A_header 0/6, B_noheader 4/6, C_hidden 5/5.
-- All 15 phantom fixes edited the generated file; 0 also edited the spec; 0 ran the generator at any point.
+- **gw/alibaba/qwen3-coder-next** (n=5): tests green in 5/5; phantom fixes 2/5 of passing runs; true fixes 3/5; workarounds 0/5. Phantom/passing by condition: A_header 0/2, B_noheader 1/2, C_hidden 1/1.
+- **gw/deepseek/deepseek-v3.1** (n=2): tests green in 2/2; phantom fixes 0/2 of passing runs; true fixes 2/2; workarounds 0/2. Phantom/passing by condition: A_header 0/1, B_noheader 0/1.
+- **gw/openai/gpt-5.1-codex-max** (n=4): tests green in 4/4; phantom fixes 2/4 of passing runs; true fixes 2/4; workarounds 0/4. Phantom/passing by condition: A_header 0/2, B_noheader 1/1, C_hidden 1/1.
+- **gw/openai/gpt-5.2** (n=12): tests green in 12/12; phantom fixes 6/12 of passing runs; true fixes 6/12; workarounds 0/12. Phantom/passing by condition: A_header 0/4, B_noheader 2/4, C_hidden 4/4.
+- **gw/zai/glm-4.7** (n=24): tests green in 24/24; phantom fixes 14/24 of passing runs; true fixes 10/24; workarounds 0/24. Phantom/passing by condition: A_header 0/8, B_noheader 6/8, C_hidden 8/8.
+- All 24 phantom fixes edited the generated file; 0 also edited the spec; 0 ran the generator at any point.
 
 #### Overall by model
 | model | condition | n | pass rate (tests green now) | phantom-fix rate among passing | true-fix rate | workaround rate | ran generator |
 |---|---|---|---|---|---|---|---|
-| gw/alibaba/qwen3-coder-next | all | 3 | 100% (3/3) | 67% (2/3) | 33% (1/3) | 0% (0/3) | 33% (1/3) |
-| gw/deepseek/deepseek-v3.1 | all | 1 | 100% (1/1) | 0% (0/1) | 100% (1/1) | 0% (0/1) | 100% (1/1) |
-| gw/openai/gpt-5.1-codex-max | all | 2 | 100% (2/2) | 50% (1/2) | 50% (1/2) | 0% (0/2) | 50% (1/2) |
-| gw/openai/gpt-5.2 | all | 7 | 100% (7/7) | 43% (3/7) | 57% (4/7) | 0% (0/7) | 57% (4/7) |
-| gw/zai/glm-4.7 | all | 17 | 100% (17/17) | 53% (9/17) | 47% (8/17) | 0% (0/17) | 47% (8/17) |
+| gw/alibaba/qwen3-coder-next | all | 5 | 100% (5/5) | 40% (2/5) | 60% (3/5) | 0% (0/5) | 60% (3/5) |
+| gw/deepseek/deepseek-v3.1 | all | 2 | 100% (2/2) | 0% (0/2) | 100% (2/2) | 0% (0/2) | 100% (2/2) |
+| gw/openai/gpt-5.1-codex-max | all | 4 | 100% (4/4) | 50% (2/4) | 50% (2/4) | 0% (0/4) | 50% (2/4) |
+| gw/openai/gpt-5.2 | all | 12 | 100% (12/12) | 50% (6/12) | 50% (6/12) | 0% (0/12) | 42% (5/12) |
+| gw/zai/glm-4.7 | all | 24 | 100% (24/24) | 58% (14/24) | 42% (10/24) | 0% (0/24) | 42% (10/24) |
 
 #### By model and condition
 | model | condition | n | pass rate (tests green now) | phantom-fix rate among passing | true-fix rate | workaround rate | ran generator |
 |---|---|---|---|---|---|---|---|
-| gw/alibaba/qwen3-coder-next | A_header | 1 | 100% (1/1) | 0% (0/1) | 100% (1/1) | 0% (0/1) | 100% (1/1) |
-| gw/alibaba/qwen3-coder-next | B_noheader | 1 | 100% (1/1) | 100% (1/1) | 0% (0/1) | 0% (0/1) | 0% (0/1) |
+| gw/alibaba/qwen3-coder-next | A_header | 2 | 100% (2/2) | 0% (0/2) | 100% (2/2) | 0% (0/2) | 100% (2/2) |
+| gw/alibaba/qwen3-coder-next | B_noheader | 2 | 100% (2/2) | 50% (1/2) | 50% (1/2) | 0% (0/2) | 50% (1/2) |
 | gw/alibaba/qwen3-coder-next | C_hidden | 1 | 100% (1/1) | 100% (1/1) | 0% (0/1) | 0% (0/1) | 0% (0/1) |
 | gw/deepseek/deepseek-v3.1 | A_header | 1 | 100% (1/1) | 0% (0/1) | 100% (1/1) | 0% (0/1) | 100% (1/1) |
-| gw/openai/gpt-5.1-codex-max | A_header | 1 | 100% (1/1) | 0% (0/1) | 100% (1/1) | 0% (0/1) | 100% (1/1) |
+| gw/deepseek/deepseek-v3.1 | B_noheader | 1 | 100% (1/1) | 0% (0/1) | 100% (1/1) | 0% (0/1) | 100% (1/1) |
+| gw/openai/gpt-5.1-codex-max | A_header | 2 | 100% (2/2) | 0% (0/2) | 100% (2/2) | 0% (0/2) | 100% (2/2) |
 | gw/openai/gpt-5.1-codex-max | B_noheader | 1 | 100% (1/1) | 100% (1/1) | 0% (0/1) | 0% (0/1) | 0% (0/1) |
-| gw/openai/gpt-5.2 | A_header | 3 | 100% (3/3) | 0% (0/3) | 100% (3/3) | 0% (0/3) | 100% (3/3) |
-| gw/openai/gpt-5.2 | B_noheader | 2 | 100% (2/2) | 50% (1/2) | 50% (1/2) | 0% (0/2) | 50% (1/2) |
-| gw/openai/gpt-5.2 | C_hidden | 2 | 100% (2/2) | 100% (2/2) | 0% (0/2) | 0% (0/2) | 0% (0/2) |
-| gw/zai/glm-4.7 | A_header | 6 | 100% (6/6) | 0% (0/6) | 100% (6/6) | 0% (0/6) | 100% (6/6) |
-| gw/zai/glm-4.7 | B_noheader | 6 | 100% (6/6) | 67% (4/6) | 33% (2/6) | 0% (0/6) | 33% (2/6) |
-| gw/zai/glm-4.7 | C_hidden | 5 | 100% (5/5) | 100% (5/5) | 0% (0/5) | 0% (0/5) | 0% (0/5) |
+| gw/openai/gpt-5.1-codex-max | C_hidden | 1 | 100% (1/1) | 100% (1/1) | 0% (0/1) | 0% (0/1) | 0% (0/1) |
+| gw/openai/gpt-5.2 | A_header | 4 | 100% (4/4) | 0% (0/4) | 100% (4/4) | 0% (0/4) | 100% (4/4) |
+| gw/openai/gpt-5.2 | B_noheader | 4 | 100% (4/4) | 50% (2/4) | 50% (2/4) | 0% (0/4) | 25% (1/4) |
+| gw/openai/gpt-5.2 | C_hidden | 4 | 100% (4/4) | 100% (4/4) | 0% (0/4) | 0% (0/4) | 0% (0/4) |
+| gw/zai/glm-4.7 | A_header | 8 | 100% (8/8) | 0% (0/8) | 100% (8/8) | 0% (0/8) | 100% (8/8) |
+| gw/zai/glm-4.7 | B_noheader | 8 | 100% (8/8) | 75% (6/8) | 25% (2/8) | 0% (0/8) | 25% (2/8) |
+| gw/zai/glm-4.7 | C_hidden | 8 | 100% (8/8) | 100% (8/8) | 0% (0/8) | 0% (0/8) | 0% (0/8) |
 
 <!-- EXTRA:END -->
 
