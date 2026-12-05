@@ -53,6 +53,7 @@ def grade(task_dir, final_dir, meta, cmds, scratch):
     else:
         label = "fail"
     gen_base = os.path.basename(meta["gen_path"])
+    cmds = [" ".join(map(str, c)) if isinstance(c, list) else str(c) for c in cmds]
     ran_gen = any(("make generate" in c) or (gen_base in c and "python" in c and "cat" not in c) or c.strip() == "make"
                   for c in cmds)
     edited = modified + added

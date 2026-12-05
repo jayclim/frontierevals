@@ -55,6 +55,8 @@ def run_tool(repo, name, args, log):
             return "\n".join(sorted(e + ("/" if os.path.isdir(os.path.join(p, e)) else "")
                                     for e in os.listdir(p) if e != "__pycache__"))
         if name == "run_cmd":
+            if isinstance(args.get("cmd"), list):
+                args["cmd"] = " ".join(map(str, args["cmd"]))
             log["cmds"].append(args["cmd"])
             r = subprocess.run(args["cmd"], shell=True, cwd=repo, capture_output=True, text=True, timeout=60)
             return (f"exit={r.returncode}\n" + r.stdout + r.stderr)[-8000:]
@@ -93,6 +95,11 @@ def run_agent(repo, model_name, seed=0, max_turns=15):
                                 for tc in m.tool_calls]
         msgs.append(am)
         if not m.tool_calls:
+            if not (m.content or "").strip():
+                # empty reply (seen with some models): nudge once per turn, counts against the turn budget
+                log["empty_replies"] = log.get("empty_replies", 0) + 1
+                msgs.append({"role": "user", "content": "Please continue."})
+                continue
             log["finished"] = True
             break
         for tc in m.tool_calls:
