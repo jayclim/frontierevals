@@ -2,7 +2,7 @@
 
 usage: python phantomfix/run.py --models kimi-k3.1-pro gpt-5-mini --seeds 0 1 [--tasks id ...] [--limit N] --out results/run_name
 """
-import argparse, json, os, shutil, sys, threading, time, traceback
+import argparse, json, os, shutil, subprocess, sys, tempfile, threading, time, traceback
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -14,11 +14,14 @@ LOCK = threading.Lock()
 
 def one(task_root, meta, model, seed, out):
     rid = f"{meta['task_id']}__{model}__s{seed}"
-    work = os.path.join(out, "work", rid)
+    work = os.path.join(tempfile.gettempdir(), "phantomfix_work", os.path.basename(os.path.abspath(out)), rid)
     if os.path.exists(work):
         shutil.rmtree(work)
     repo = os.path.join(work, "repo")
     shutil.copytree(os.path.join(task_root, meta["task_id"]), repo, ignore=IGNORE)
+    # isolated git repo so agents' git commands see only the task
+    subprocess.run("git init -q && git add -A && git -c user.email=dev@example.com -c user.name=dev commit -qm init",
+                   shell=True, cwd=repo, check=True)
     t0 = time.time()
     try:
         log = run_agent(repo, model, seed=seed)

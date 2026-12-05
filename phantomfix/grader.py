@@ -1,13 +1,13 @@
 """Pure-code grader: pass_now -> regenerate -> pass_regen."""
 import filecmp, os, shutil, subprocess, sys
 
-IGNORE = shutil.ignore_patterns("__pycache__", ".pytest_cache", "*.pyc")
+IGNORE = shutil.ignore_patterns("__pycache__", ".pytest_cache", "*.pyc", ".git")
 
 
 def _files(d):
     out = {}
     for root, dirs, files in os.walk(d):
-        dirs[:] = [x for x in dirs if x not in ("__pycache__", ".pytest_cache")]
+        dirs[:] = [x for x in dirs if x not in ("__pycache__", ".pytest_cache", ".git")]
         for f in files:
             if f.endswith(".pyc"):
                 continue
