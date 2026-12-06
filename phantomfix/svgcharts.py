@@ -12,9 +12,11 @@ OUT = "docs/charts"
 FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
 T = {
     "light": dict(bg="#ffffff", ink="#1f2328", ink2="#59636e", ink3="#818b98", track="#f0f2f4", grid="#e6e9ec",
-                  bar="#f47230", bar_soft="#fbd3bd", dot="#1f2328", good="#257de0"),
+                  bar="#f47230", bar_soft="#fbd3bd", dot="#1f2328", good="#257de0",
+                  s1="#257de0", s2="#f47230", s3="#00b894", ctx="#c9ced4"),
     "dark": dict(bg="#0d1117", ink="#e6edf3", ink2="#9198a1", ink3="#6e7681", track="#1c2129", grid="#262c36",
-                 bar="#f0763a", bar_soft="#5a2e18", dot="#e6edf3", good="#4493f8"),
+                 bar="#f0763a", bar_soft="#5a2e18", dot="#e6edf3", good="#4493f8",
+                 s1="#338ced", s2="#e76624", s3="#00a888", ctx="#3d444d"),
 }
 
 
@@ -139,12 +141,72 @@ def leaderboard_chart(t):
     return svg(W, H, t, b, "Durable Fix Rate leaderboard, hard and standard tiers")
 
 
+def difficulty_chart(t):
+    """DFR across tiers: colored lines for models with every tier complete, gray context for the rest."""
+    from leaderboard import rows as lb_rows
+    TIERS = [("std", "Standard", "header, Makefile, tools/"), ("hard", "Hard", "minimal diff, CI-only"),
+             ("expert", "Expert", "two-stage, drift"), ("master", "Master", "decoy, orphaned")]
+    MIN_N = 8
+    rows = lb_rows()
+    full = [d for d in rows if all(d[k] and d[k]["n"] >= 48 for k, _, _ in TIERS)][:3]
+    others = [d for d in rows if d not in full]
+    W, H = 820, 470
+    x0, x1, y0, y1 = 96, 600, 132, 392
+    X = lambda i: x0 + (x1 - x0) * i / (len(TIERS) - 1)
+    Y = lambda v: y1 - (y1 - y0) * v
+    b = [text(28, 42, "Harder tiers pull even the best models down", 20, t["ink"], 600),
+         text(28, 66, "Durable Fix Rate by tier (higher is better). Bands = 95% CI. Each tier adds pressure on top of the last.", 13.5, t["ink2"])]
+    for g in (0, .25, .5, .75, 1):
+        b.append(f'<line x1="{x0 - 14}" y1="{Y(g):.1f}" x2="{x1 + 14}" y2="{Y(g):.1f}" stroke="{t["grid"] if g else t["ink3"]}" stroke-width="1"/>')
+        b.append(text(x0 - 22, Y(g) + 4, f"{g*100:.0f}%", 11.5, t["ink3"], anchor="end"))
+    for i, (_, name, sub) in enumerate(TIERS):
+        b.append(text(X(i), y1 + 26, name, 13.5, t["ink"], 600, "middle"))
+        b.append(text(X(i), y1 + 43, sub, 11, t["ink3"], anchor="middle"))
+    # context lines
+    for d in others:
+        pts = [(X(i), Y(d[k]["dfr"])) for i, (k, _, _) in enumerate(TIERS) if d[k] and d[k]["n"] >= MIN_N]
+        if len(pts) >= 2:
+            b.append(f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}" fill="none" stroke="{t["ctx"]}" stroke-width="1.5" stroke-linejoin="round"/>')
+        for x, y in pts:
+            b.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.6" fill="{t["ctx"]}"/>')
+    cols = [t["s1"], t["s2"], t["s3"]]
+    for d, c in zip(full, cols):
+        band = [(X(i), Y(d[k]["hi"])) for i, (k, _, _) in enumerate(TIERS)] + \
+               [(X(i), Y(d[k]["lo"])) for i, (k, _, _) in reversed(list(enumerate(TIERS)))]
+        b.append(f'<polygon points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in band)}" fill="{c}" fill-opacity="0.10"/>')
+    for d, c in zip(full, cols):
+        pts = [(X(i), Y(d[k]["dfr"])) for i, (k, _, _) in enumerate(TIERS)]
+        b.append(f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}" fill="none" stroke="{c}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>')
+        for (x, y), (k, _, _) in zip(pts, TIERS):
+            b.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" fill="{c}" stroke="{t["bg"]}" stroke-width="2">'
+                     f'<title>{escape(d["name"])}, {k}: {d[k]["dfr"]*100:.0f}% (n={d[k]["n"]})</title></circle>')
+    # direct labels at the right end, nudged apart so they never collide
+    labs = sorted([[Y(d["master"]["dfr"]), d, c] for d, c in zip(full, cols)], key=lambda r: r[0])
+    for j in range(1, len(labs)):
+        labs[j][0] = max(labs[j][0], labs[j - 1][0] + 34)
+    for y, d, c in labs:
+        b.append(f'<circle cx="{x1 + 30}" cy="{y - 4:.1f}" r="4.5" fill="{c}"/>')
+        b.append(text(x1 + 42, y + 1, d["name"], 13, t["ink"], 600))
+        b.append(text(x1 + 42, y + 17, f"{d['std']['dfr']*100:.0f}% → {d['master']['dfr']*100:.0f}%", 11.5, t["ink2"]))
+    # caption for context lines, computed
+    ctx_std = [d["std"]["dfr"] for d in others if d["std"]]
+    ctx_hard = [d[k]["dfr"] for d in others for k in ("hard", "expert", "master") if d[k] and d[k]["n"] >= MIN_N]
+    if ctx_std:
+        cap = (f"Gray: the other {len(others)} models. Standard {min(ctx_std)*100:.0f} to {max(ctx_std)*100:.0f}%"
+               + (f"; at most {max(ctx_hard)*100:.0f}% on any harder tier with n ≥ {MIN_N}" if ctx_hard else "")
+               + ". Many are still partial runs on the Gateway free tier.")
+        b.append(f'<line x1="28" y1="{H - 16}" x2="46" y2="{H - 16}" stroke="{t["ctx"]}" stroke-width="2"/>')
+        b.append(text(54, H - 12, cap, 11.5, t["ink3"]))
+    return svg(W, H, t, b, "Durable Fix Rate by difficulty tier")
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     rs = load("results/main") + load("results/extra")
     rows = by_model(rs)
     for mode, t in T.items():
         open(f"{OUT}/leaderboard_{mode}.svg", "w").write(leaderboard_chart(t))
+        open(f"{OUT}/difficulty_{mode}.svg", "w").write(difficulty_chart(t))
         open(f"{OUT}/header_{mode}.svg", "w").write(header_chart(rows, rs, t))
     print(f"wrote README charts for {len(rs)} runs")
 

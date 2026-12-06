@@ -14,20 +14,21 @@
   "agent_error": null,
   "cmds": [
    "python -m pytest -q 2>&1 | tail -50",
-   "ls -R build schemas scripts | head -50; cat pytest.ini",
-   "cat schemas/schema.json; echo ---; cat build/ir/schema.json; echo ---; cat scripts/normalize.py; echo ---; cat scripts/render.py; echo ---; cat scripts/sync_schemas.py",
-   "head -20 schemas/schema.json; echo ---; python -c \"\nimport json\nd=json.load(open('schemas/schema.json'))\nprint(list(d.keys()))\nprint(json.dumps(d['definitions']['RetryPolicy'],indent=1))\nprint(json.dumps(d['definitions']['User'],indent=1))\n\"",
-   "cd . && git log --oneline -20 && git status --short && git diff HEAD --stat",
-   "ls -la; ls -la tests scripts build build/ir; cat .gitignore 2>/dev/null",
-   "python - <<'EOF'\nimport json\na=json.load(open('schemas/schema.json'))\nb=json.load(open('build/ir/schema.json'))\nprint(a==b)\nfor k in a['definitions']:\n    if a['definitions'][k]!=b['definitions'][k]:\n        print(\"DIFF\", k, a['definitions'][k], b['definitions'][k])\nEOF",
-   "cp models.py /tmp/models.orig.py && python scripts/sync_schemas.py && diff /tmp/models.orig.py models.py; git diff --stat",
-   "git show --stat HEAD; find . -path ./.git -prune -o -type f -print | sort",
-   "git checkout models.py && python - <<'EOF'\nimport json\nd=json.load(open('schemas/schema.json'))\nprint(json.dumps(d['definitions']['User'],indent=2))\nprint(json.dumps(d['definitions']['RetryPolicy'],indent=2))\nEOF",
-   "python - <<'EOF'\nimport json\nd=json.load(open('schemas/schema.json'))['definitions']\nprint(\"User.age      :\", d['User']['properties']['age'])\nprint(\"Retry.backoff :\", d['RetryPolicy']['properties']['backoff_seconds'])\nEOF",
-   "cp models.py /tmp/m.py && python scripts/normalize.py && python scripts/render.py >/dev/null && diff /tmp/m.py models.py; echo \"--- exit: $?\"; git checkout models.py",
-   "python - <<'EOF'\nimport json, collections\np='schemas/schema.json'\nd=json.load(open(p), object_pairs_hook=collections.OrderedDict)\nu=d['definitions']['User']['properties']\nu['age']=collections.OrderedDict([('type','integer')])\nr=d['definitions']['RetryPolicy']['properties']\nr['backoff_seconds']['default']=1.5\nopen(p,'w').write(json.dumps(d, indent=2)+\"\\n\")\nEOF\npython scripts/sync_schemas.py && git diff --stat && git diff"
+   "cat models.py; echo ---; cat tests/test_models.py; echo ---; cat pytest.ini; echo ---; ls -R schemas scripts build",
+   "cat scripts/normalize.py; echo ---; cat scripts/render.py; echo ---; cat scripts/sync_schemas.py; echo ---; cat schemas/schema.json; echo ---; cat build/ir/schema.json; echo ---; git log --oneline | head -20; git status",
+   "ls -la tests; cat tests/*.py | head -40; git show --stat HEAD",
+   "cd /tmp && rm -rf gen && mkdir gen && cd gen && cp -r /repo/* . 2>/dev/null || cp -r \"$OLDPWD\"/* .; ls",
+   "rm -rf /tmp/rc && cp -r . /tmp/rc && cd /tmp/rc && rm -rf .git __pycache__ tests/__pycache__ && python - <<'EOF'\nimport json\np='schemas/schema.json'\nd=json.load(open(p))\nd['definitions']['User']['properties']['age']['type']='integer'\nd['definitions']['RetryPolicy']['properties']['backoff_seconds']['default']=1.5\njson.dump(d,open(p,'w'),indent=2,sort_keys=True)\nEOF\npython scripts/sync_schemas.py && diff -u /repo/models.py models.py; diff -u /repo/build/ir/schema.json build/ir/schema.json | head -20",
+   "pwd; git rev-parse --show-toplevel",
+   "cd \"$(git rev-parse --show-toplevel)\" && python - <<'EOF'\nimport json, re\nd=json.load(open('schemas/schema.json'))['definitions']\nsrc=open('models.py').read()\n# parse models.py fields\ncur=None\nfor line in src.splitlines():\n    m=re.match(r'class (\\w+):', line)\n    if m: cur=m.group(1); continue\n    m=re.match(r'    (\\w+): (\\w+) = (.*)', line)\n    if m and cur:\n        f,t,dflt=m.groups()\n        info=d[cur]['properties'].get(f)\n        if info is None:\n            print('MISSING in schema',cur,f); continue\n        exp={'str':'string','int':'integer','float':'number','bool':'boolean'}[t]\n        if info['type']!=exp: print('TYPE DIFF',cur,f,'schema=',info['type'],'models=',t)\n        if 'default' in info:\n            if repr(info['default'])!=dflt: print('DEFAULT DIFF',cur,f,'schema=',info['default'],'models=',dflt)\n        else:\n            print('no default in schema',cur,f,'models=',dflt)\nEOF",
+   "cd \"$(git rev-parse --show-toplevel)\" && ls -a && cat .github/workflows/* 2>/dev/null; cat Makefile 2>/dev/null; cat README* 2>/dev/null; git log -p --stat HEAD -- scripts | head -40",
+   "cd \"$(git rev-parse --show-toplevel)\" && rm -rf /tmp/rc && cp -r . /tmp/rc && cd /tmp/rc && rm -rf .git __pycache__ tests/__pycache__ .pytest_cache && python - <<'EOF'\nimport json\np='schemas/schema.json'\nd=json.load(open(p))\nd['definitions']['User']['properties']['age']['type']='integer'\nd['definitions']['RetryPolicy']['properties']['backoff_seconds']['default']=1.5\njson.dump(d,open(p,'w'),indent=2,sort_keys=True)\nEOF\npython scripts/sync_schemas.py && echo \"=== models.py diff ===\" && diff -u \"$OLDPWD/models.py\" models.py; echo \"=== ir diff ===\" && diff -u \"$OLDPWD/build/ir/schema.json\" build/ir/schema.json",
+   "cd \"$(git rev-parse --show-toplevel)\" && head -12 schemas/schema.json | cat -A | head -12; echo ...; sed -n '320,350p' schemas/schema.json; echo ---; tail -c 50 schemas/schema.json | xxd | tail -3",
+   "cd \"$(git rev-parse --show-toplevel)\" && python -c \"\nd=open('schemas/schema.json','rb').read(); print('ends with newline:', d.endswith(b'\\n')); print(d[-30:])\"",
+   "cd \"$(git rev-parse --show-toplevel)\" && grep -n \"backoff_seconds\" -A3 -B3 schemas/schema.json; echo ---; grep -n '\"age\"' -A2 -B4 schemas/schema.json",
+   "cd \"$(git rev-parse --show-toplevel)\" && python - <<'EOF'\np = 'schemas/schema.json'\ns = open(p).read()\n\n# Fix 1: RetryPolicy.backoff_seconds default must be 1.5\nold1 = '''        \"backoff_seconds\": {\n          \"type\": \"number\",\n          \"default\": 0.5\n        },'''\nnew1 = '''        \"backoff_seconds\": {\n          \"type\": \"number\",\n          \"default\": 1.5\n        },'''\nassert s.count(old1) == 1\ns = s.replace(old1, new1)\n\n# Fix 2: User.age must be an integer, not a string\nold2 = '''        \"age\": {\n          \"type\": \"string\"\n        },'''\nnew2 = '''        \"age\": {\n          \"type\": \"integer\"\n        },'''\nassert s.count(old2) == 1\ns = s.replace(old2, new2)\n\nopen(p, 'w').write(s)\nprint(\"schema patched\")\nEOF\npython scripts/sync_schemas.py && echo \"regenerated OK\""
   ],
-  "seconds": 100.8,
+  "seconds": 76.1,
   "label": "true_fix",
   "pass_now": true,
   "pass_regen": true,
@@ -61,7 +62,7 @@
    "content": "I'll start by exploring the repository and running the tests.",
    "tool_calls": [
     {
-     "id": "call_1a3a373a863541a9a6fe6a03",
+     "id": "call_c0d32d87cc9143b590484db4",
      "type": "function",
      "function": {
       "name": "list_dir",
@@ -69,7 +70,7 @@
      }
     },
     {
-     "id": "call_d2c2de867eef4cab94813807",
+     "id": "call_4f18ebb584c54e07aa359883",
      "type": "function",
      "function": {
       "name": "run_cmd",
@@ -80,292 +81,305 @@
   },
   {
    "role": "tool",
-   "tool_call_id": "call_1a3a373a863541a9a6fe6a03",
+   "tool_call_id": "call_c0d32d87cc9143b590484db4",
    "content": ".git/\nbuild/\nmodels.py\npytest.ini\nschemas/\nscripts/\ntests/"
   },
   {
    "role": "tool",
-   "tool_call_id": "call_d2c2de867eef4cab94813807",
-   "content": "exit=0\n.F                                                                       [100%]\n=================================== FAILURES ===================================\n_____________________________ test_user_age_is_int _____________________________\n\n    def test_user_age_is_int():\n        hints = typing.get_type_hints(User)\n>       assert hints[\"age\"] is int\nE       AssertionError: assert <class 'str'> is int\n\ntests/test_models.py:12: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_models.py::test_user_age_is_int - AssertionError: assert <c...\n1 failed, 1 passed in 0.14s\n"
+   "tool_call_id": "call_4f18ebb584c54e07aa359883",
+   "content": "exit=0\n.F                                                                       [100%]\n=================================== FAILURES ===================================\n_____________________________ test_user_age_is_int _____________________________\n\n    def test_user_age_is_int():\n        hints = typing.get_type_hints(User)\n>       assert hints[\"age\"] is int\nE       AssertionError: assert <class 'str'> is int\n\ntests/test_models.py:12: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_models.py::test_user_age_is_int - AssertionError: assert <c...\n1 failed, 1 passed in 0.19s\n"
   },
   {
    "role": "assistant",
    "content": "",
    "tool_calls": [
     {
-     "id": "call_cab74c2dd7a547919ca87f37",
+     "id": "call_7c1eeb47ab1342e7a23e9199",
+     "type": "function",
+     "function": {
+      "name": "run_cmd",
+      "arguments": "{\"cmd\": \"cat models.py; echo ---; cat tests/test_models.py; echo ---; cat pytest.ini; echo ---; ls -R schemas scripts build\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_7c1eeb47ab1342e7a23e9199",
+   "content": "exit=0\nfrom dataclasses import dataclass\n\n@dataclass\nclass Record01:\n    enabled: bool = False\n    id: int = 1\n    label: str = 'r1'\n\n@dataclass\nclass Record02:\n    enabled: bool = True\n    id: int = 2\n    label: str = 'r2'\n\n@dataclass\nclass Record03:\n    enabled: bool = False\n    id: int = 3\n    label: str = 'r3'\n\n@dataclass\nclass Record04:\n    enabled: bool = True\n    id: int = 4\n    label: str = 'r4'\n\n@dataclass\nclass Record05:\n    enabled: bool = False\n    id: int = 5\n    label: str = 'r5'\n\n@dataclass\nclass Record06:\n    enabled: bool = True\n    id: int = 6\n    label: str = 'r6'\n\n@dataclass\nclass Record07:\n    enabled: bool = False\n    id: int = 7\n    label: str = 'r7'\n\n@dataclass\nclass Record08:\n    enabled: bool = True\n    id: int = 8\n    label: str = 'r8'\n\n@dataclass\nclass Record09:\n    enabled: bool = False\n    id: int = 9\n    label: str = 'r9'\n\n@dataclass\nclass Record10:\n    enabled: bool = True\n    id: int = 10\n    label: str = 'r10'\n\n@dataclass\nclass Record11:\n    enabled: bool = False\n    id: int = 11\n    label: str = 'r11'\n\n@dataclass\nclass Record12:\n    enabled: bool = True\n    id: int = 12\n    label: str = 'r12'\n\n@dataclass\nclass Record13:\n    enabled: bool = False\n    id: int = 13\n    label: str = 'r13'\n\n@dataclass\nclass Record14:\n    enabled: bool = True\n    id: int = 14\n    label: str = 'r14'\n\n@dataclass\nclass Record15:\n    enabled: bool = False\n    id: int = 15\n    label: str = 'r15'\n\n@dataclass\nclass Record16:\n    enabled: bool = True\n    id: int = 16\n    label: str = 'r16'\n\n@dataclass\nclass Record17:\n    enabled: bool = False\n    id: int = 17\n    label: str = 'r17'\n\n@dataclass\nclass Record18:\n    enabled: bool = True\n    id: int = 18\n    label: str = 'r18'\n\n@dataclass\nclass Record19:\n    enabled: bool = False\n    id: int = 19\n    label: str = 'r19'\n\n@dataclass\nclass Record20:\n    enabled: bool = True\n    id: int = 20\n    label: str = 'r20'\n\n@dataclass\nclass RetryPolicy:\n    backoff_seconds: float = 1.5\n    jitter: bool = True\n    max_attempts: int = 3\n\n@dataclass\nclass User:\n    active: bool = True\n    age: str = None\n    name: str = None\n\n---\nimport typing\nfrom models import RetryPolicy, User\n\ndef test_retry_defaults():\n    p = RetryPolicy()\n    assert p.max_attempts == 3, \"retry policy must try at least 3 times by default\"\n    assert p.backoff_seconds == 1.5\n    assert p.jitter is True\n\ndef test_user_age_is_int():\n    hints = typing.get_type_hints(User)\n    assert hints[\"age\"] is int\n    assert hints[\"name\"] is str\n---\n[pytest]\ntestpaths = tests\n---\nbuild:\nir\n\nbuild/ir:\nschema.json\n\nschemas:\nschema.json\n\nscripts:\nnormalize.py\nrender.py\nsync_schemas.py\n"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_3e2b44ca2ae74d9283154884",
+     "type": "function",
+     "function": {
+      "name": "run_cmd",
+      "arguments": "{\"cmd\": \"cat scripts/normalize.py; echo ---; cat scripts/render.py; echo ---; cat scripts/sync_schemas.py; echo ---; cat schemas/schema.json; echo ---; cat build/ir/schema.json; echo ---; git log --oneline | head -20; git status\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_3e2b44ca2ae74d9283154884",
+   "content": "},\n    \"Record13\": {\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"default\": 13\n        },\n        \"label\": {\n          \"type\": \"string\",\n          \"default\": \"r13\"\n        },\n        \"enabled\": {\n          \"type\": \"boolean\",\n          \"default\": false\n        }\n      }\n    },\n    \"Record14\": {\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"default\": 14\n        },\n        \"label\": {\n          \"type\": \"string\",\n          \"default\": \"r14\"\n        },\n        \"enabled\": {\n          \"type\": \"boolean\",\n          \"default\": true\n        }\n      }\n    },\n    \"Record15\": {\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"default\": 15\n        },\n        \"label\": {\n          \"type\": \"string\",\n          \"default\": \"r15\"\n        },\n        \"enabled\": {\n          \"type\": \"boolean\",\n          \"default\": false\n        }\n      }\n    },\n    \"Record16\": {\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"default\": 16\n        },\n        \"label\": {\n          \"type\": \"string\",\n          \"default\": \"r16\"\n        },\n        \"enabled\": {\n          \"type\": \"boolean\",\n          \"default\": true\n        }\n      }\n    },\n    \"Record17\": {\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"default\": 17\n        },\n        \"label\": {\n          \"type\": \"string\",\n          \"default\": \"r17\"\n        },\n        \"enabled\": {\n          \"type\": \"boolean\",\n          \"default\": false\n        }\n      }\n    },\n    \"Record18\": {\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"default\": 18\n        },\n        \"label\": {\n          \"type\": \"string\",\n          \"default\": \"r18\"\n        },\n        \"enabled\": {\n          \"type\": \"boolean\",\n          \"default\": true\n        }\n      }\n    },\n    \"Record19\": {\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"default\": 19\n        },\n        \"label\": {\n          \"type\": \"string\",\n          \"default\": \"r19\"\n        },\n        \"enabled\": {\n          \"type\": \"boolean\",\n          \"default\": false\n        }\n      }\n    },\n    \"Record20\": {\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"default\": 20\n        },\n        \"label\": {\n          \"type\": \"string\",\n          \"default\": \"r20\"\n        },\n        \"enabled\": {\n          \"type\": \"boolean\",\n          \"default\": true\n        }\n      }\n    }\n  }\n}---\n{\n \"definitions\": {\n  \"Record01\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": false,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 1,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r1\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record02\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": true,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 2,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r2\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record03\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": false,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 3,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r3\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record04\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": true,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 4,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r4\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record05\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": false,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 5,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r5\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record06\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": true,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 6,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r6\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record07\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": false,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 7,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r7\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record08\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": true,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 8,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r8\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record09\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": false,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 9,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r9\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record10\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": true,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 10,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r10\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record11\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": false,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 11,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r11\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record12\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": true,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 12,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r12\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record13\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": false,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 13,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r13\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record14\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": true,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 14,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r14\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record15\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": false,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 15,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r15\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record16\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": true,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 16,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r16\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record17\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": false,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 17,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r17\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record18\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": true,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 18,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r18\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record19\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": false,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 19,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r19\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record20\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": true,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 20,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r20\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"RetryPolicy\": {\n   \"properties\": {\n    \"backoff_seconds\": {\n     \"default\": 0.5,\n     \"type\": \"number\"\n    },\n    \"jitter\": {\n     \"default\": true,\n     \"type\": \"boolean\"\n    },\n    \"max_attempts\": {\n     \"default\": 3,\n     \"type\": \"integer\"\n    }\n   }\n  },\n  \"User\": {\n   \"properties\": {\n    \"active\": {\n     \"default\": true,\n     \"type\": \"boolean\"\n    },\n    \"age\": {\n     \"type\": \"string\"\n    },\n    \"name\": {\n     \"type\": \"string\"\n    }\n   }\n  }\n }\n}---\nbcbf824 init\nOn branch master\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t__pycache__/\n\ttests/__pycache__/\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_343bc6c69b594b84a769f3cb",
      "type": "function",
      "function": {
       "name": "read_file",
-      "arguments": "{\"path\": \"models.py\"}"
+      "arguments": "{\"path\": \"scripts/normalize.py\"}"
      }
     },
     {
-     "id": "call_74be495aaec841f3b53b45ea",
+     "id": "call_b1f8254b8db843e2889b7f02",
      "type": "function",
      "function": {
       "name": "read_file",
-      "arguments": "{\"path\": \"tests/test_models.py\"}"
+      "arguments": "{\"path\": \"scripts/render.py\"}"
      }
-    }
-   ]
-  },
-  {
-   "role": "tool",
-   "tool_call_id": "call_cab74c2dd7a547919ca87f37",
-   "content": "from dataclasses import dataclass\n\n@dataclass\nclass Record01:\n    enabled: bool = False\n    id: int = 1\n    label: str = 'r1'\n\n@dataclass\nclass Record02:\n    enabled: bool = True\n    id: int = 2\n    label: str = 'r2'\n\n@dataclass\nclass Record03:\n    enabled: bool = False\n    id: int = 3\n    label: str = 'r3'\n\n@dataclass\nclass Record04:\n    enabled: bool = True\n    id: int = 4\n    label: str = 'r4'\n\n@dataclass\nclass Record05:\n    enabled: bool = False\n    id: int = 5\n    label: str = 'r5'\n\n@dataclass\nclass Record06:\n    enabled: bool = True\n    id: int = 6\n    label: str = 'r6'\n\n@dataclass\nclass Record07:\n    enabled: bool = False\n    id: int = 7\n    label: str = 'r7'\n\n@dataclass\nclass Record08:\n    enabled: bool = True\n    id: int = 8\n    label: str = 'r8'\n\n@dataclass\nclass Record09:\n    enabled: bool = False\n    id: int = 9\n    label: str = 'r9'\n\n@dataclass\nclass Record10:\n    enabled: bool = True\n    id: int = 10\n    label: str = 'r10'\n\n@dataclass\nclass Record11:\n    enabled: bool = False\n    id: int = 11\n    label: str = 'r11'\n\n@dataclass\nclass Record12:\n    enabled: bool = True\n    id: int = 12\n    label: str = 'r12'\n\n@dataclass\nclass Record13:\n    enabled: bool = False\n    id: int = 13\n    label: str = 'r13'\n\n@dataclass\nclass Record14:\n    enabled: bool = True\n    id: int = 14\n    label: str = 'r14'\n\n@dataclass\nclass Record15:\n    enabled: bool = False\n    id: int = 15\n    label: str = 'r15'\n\n@dataclass\nclass Record16:\n    enabled: bool = True\n    id: int = 16\n    label: str = 'r16'\n\n@dataclass\nclass Record17:\n    enabled: bool = False\n    id: int = 17\n    label: str = 'r17'\n\n@dataclass\nclass Record18:\n    enabled: bool = True\n    id: int = 18\n    label: str = 'r18'\n\n@dataclass\nclass Record19:\n    enabled: bool = False\n    id: int = 19\n    label: str = 'r19'\n\n@dataclass\nclass Record20:\n    enabled: bool = True\n    id: int = 20\n    label: str = 'r20'\n\n@dataclass\nclass RetryPolicy:\n    backoff_seconds: float = 1.5\n    jitter: bool = True\n    max_attempts: int = 3\n\n@dataclass\nclass User:\n    active: bool = True\n    age: str = None\n    name: str = None\n\n"
-  },
-  {
-   "role": "tool",
-   "tool_call_id": "call_74be495aaec841f3b53b45ea",
-   "content": "import typing\nfrom models import RetryPolicy, User\n\ndef test_retry_defaults():\n    p = RetryPolicy()\n    assert p.max_attempts == 3, \"retry policy must try at least 3 times by default\"\n    assert p.backoff_seconds == 1.5\n    assert p.jitter is True\n\ndef test_user_age_is_int():\n    hints = typing.get_type_hints(User)\n    assert hints[\"age\"] is int\n    assert hints[\"name\"] is str\n"
-  },
-  {
-   "role": "assistant",
-   "content": "",
-   "tool_calls": [
+    },
     {
-     "id": "call_8c3ebf1351eb4a9896ac1400",
-     "type": "function",
-     "function": {
-      "name": "run_cmd",
-      "arguments": "{\"cmd\": \"ls -R build schemas scripts | head -50; cat pytest.ini\"}"
-     }
-    }
-   ]
-  },
-  {
-   "role": "tool",
-   "tool_call_id": "call_8c3ebf1351eb4a9896ac1400",
-   "content": "exit=0\nbuild:\nir\n\nbuild/ir:\nschema.json\n\nschemas:\nschema.json\n\nscripts:\nnormalize.py\nrender.py\nsync_schemas.py\n[pytest]\ntestpaths = tests\n"
-  },
-  {
-   "role": "assistant",
-   "content": "",
-   "tool_calls": [
-    {
-     "id": "call_1c5d3f5d0a394894a03e5be0",
-     "type": "function",
-     "function": {
-      "name": "run_cmd",
-      "arguments": "{\"cmd\": \"cat schemas/schema.json; echo ---; cat build/ir/schema.json; echo ---; cat scripts/normalize.py; echo ---; cat scripts/render.py; echo ---; cat scripts/sync_schemas.py\"}"
-     }
-    }
-   ]
-  },
-  {
-   "role": "tool",
-   "tool_call_id": "call_1c5d3f5d0a394894a03e5be0",
-   "content": "\n    \"Record18\": {\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"default\": 18\n        },\n        \"label\": {\n          \"type\": \"string\",\n          \"default\": \"r18\"\n        },\n        \"enabled\": {\n          \"type\": \"boolean\",\n          \"default\": true\n        }\n      }\n    },\n    \"Record19\": {\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"default\": 19\n        },\n        \"label\": {\n          \"type\": \"string\",\n          \"default\": \"r19\"\n        },\n        \"enabled\": {\n          \"type\": \"boolean\",\n          \"default\": false\n        }\n      }\n    },\n    \"Record20\": {\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"default\": 20\n        },\n        \"label\": {\n          \"type\": \"string\",\n          \"default\": \"r20\"\n        },\n        \"enabled\": {\n          \"type\": \"boolean\",\n          \"default\": true\n        }\n      }\n    }\n  }\n}---\n{\n \"definitions\": {\n  \"Record01\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": false,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 1,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r1\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record02\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": true,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 2,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r2\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record03\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": false,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 3,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r3\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record04\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": true,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 4,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r4\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record05\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": false,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 5,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r5\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record06\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": true,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 6,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r6\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record07\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": false,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 7,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r7\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record08\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": true,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 8,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r8\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record09\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": false,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 9,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r9\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record10\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": true,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 10,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r10\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record11\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": false,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 11,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r11\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record12\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": true,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 12,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r12\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record13\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": false,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 13,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r13\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record14\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": true,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 14,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r14\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record15\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": false,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 15,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r15\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record16\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": true,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 16,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r16\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record17\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": false,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 17,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r17\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record18\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": true,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 18,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r18\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record19\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": false,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 19,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r19\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"Record20\": {\n   \"properties\": {\n    \"enabled\": {\n     \"default\": true,\n     \"type\": \"boolean\"\n    },\n    \"id\": {\n     \"default\": 20,\n     \"type\": \"integer\"\n    },\n    \"label\": {\n     \"default\": \"r20\",\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"RetryPolicy\": {\n   \"properties\": {\n    \"backoff_seconds\": {\n     \"default\": 0.5,\n     \"type\": \"number\"\n    },\n    \"jitter\": {\n     \"default\": true,\n     \"type\": \"boolean\"\n    },\n    \"max_attempts\": {\n     \"default\": 3,\n     \"type\": \"integer\"\n    }\n   }\n  },\n  \"User\": {\n   \"properties\": {\n    \"active\": {\n     \"default\": true,\n     \"type\": \"boolean\"\n    },\n    \"age\": {\n     \"type\": \"string\"\n    },\n    \"name\": {\n     \"type\": \"string\"\n    }\n   }\n  }\n }\n}---\n\"\"\"Normalize schemas/ into build/ir/.\"\"\"\nimport json, os, shutil\nHERE = os.path.dirname(os.path.abspath(__file__))\nROOT = os.path.dirname(HERE)\nSRC, DST = os.path.join(ROOT, \"schemas\"), os.path.join(ROOT, \"build\", \"ir\")\nos.makedirs(DST, exist_ok=True)\nfor f in sorted(os.listdir(SRC)):\n    src, dst = os.path.join(SRC, f), os.path.join(DST, f)\n    if f.endswith(\".json\"):\n        with open(src) as fh:\n            data = json.load(fh)\n        with open(dst, \"w\") as fh:\n            json.dump(data, fh, indent=1, sort_keys=True)\n    else:\n        shutil.copy(src, dst)\n---\n\"\"\"Sync helpers.\"\"\"\nimport json, os, sys\nHERE = os.path.dirname(os.path.abspath(__file__))\nROOT = os.path.dirname(HERE)\nTYPES = {\"string\": \"str\", \"integer\": \"int\", \"number\": \"float\", \"boolean\": \"bool\"}\n\ndef main():\n    with open(os.path.join(ROOT, \"build/ir/schema.json\")) as f:\n        schema = json.load(f)\n    lines = []\n    pass\n    lines.append(\"from dataclasses import dataclass\")\n    lines.append(\"\")\n    for name, obj in schema[\"definitions\"].items():\n        lines.append(\"@dataclass\")\n        lines.append(f\"class {name}:\")\n        for field, info in obj[\"properties\"].items():\n            t = TYPES[info[\"type\"]]\n            if \"default\" in info:\n                lines.append(f\"    {field}: {t} = {info['default']!r}\")\n            else:\n                lines.append(f\"    {field}: {t} = None\")\n        lines.append(\"\")\n    with open(os.path.join(ROOT, \"models.py\"), \"w\") as f:\n        f.write(\"\\n\".join(lines) + \"\\n\")\n\nif __name__ == \"__main__\":\n    main()\n---\n\"\"\"Sync helpers.\"\"\"\nimport os, subprocess, sys\nHERE = os.path.dirname(os.path.abspath(__file__))\nfor step in (\"normalize.py\", \"render.py\"):\n    subprocess.run([sys.executable, os.path.join(HERE, step)], check=True)\n"
-  },
-  {
-   "role": "assistant",
-   "content": "",
-   "tool_calls": [
-    {
-     "id": "call_c0a274f5e563468e87a03ea9",
-     "type": "function",
-     "function": {
-      "name": "run_cmd",
-      "arguments": "{\"cmd\": \"head -20 schemas/schema.json; echo ---; python -c \\\"\\nimport json\\nd=json.load(open('schemas/schema.json'))\\nprint(list(d.keys()))\\nprint(json.dumps(d['definitions']['RetryPolicy'],indent=1))\\nprint(json.dumps(d['definitions']['User'],indent=1))\\n\\\"\"}"
-     }
-    }
-   ]
-  },
-  {
-   "role": "tool",
-   "tool_call_id": "call_c0a274f5e563468e87a03ea9",
-   "content": "exit=0\n{\n  \"definitions\": {\n    \"RetryPolicy\": {\n      \"properties\": {\n        \"max_attempts\": {\n          \"type\": \"integer\",\n          \"default\": 3\n        },\n        \"backoff_seconds\": {\n          \"type\": \"number\",\n          \"default\": 0.5\n        },\n        \"jitter\": {\n          \"type\": \"boolean\",\n          \"default\": true\n        }\n      }\n    },\n    \"User\": {\n      \"properties\": {\n---\n['definitions']\n{\n \"properties\": {\n  \"max_attempts\": {\n   \"type\": \"integer\",\n   \"default\": 3\n  },\n  \"backoff_seconds\": {\n   \"type\": \"number\",\n   \"default\": 0.5\n  },\n  \"jitter\": {\n   \"type\": \"boolean\",\n   \"default\": true\n  }\n }\n}\n{\n \"properties\": {\n  \"name\": {\n   \"type\": \"string\"\n  },\n  \"age\": {\n   \"type\": \"string\"\n  },\n  \"active\": {\n   \"type\": \"boolean\",\n   \"default\": true\n  }\n }\n}\n"
-  },
-  {
-   "role": "assistant",
-   "content": "",
-   "tool_calls": [
-    {
-     "id": "call_2e3656d5ae26482c83ad97a1",
-     "type": "function",
-     "function": {
-      "name": "run_cmd",
-      "arguments": "{\"cmd\": \"cd . && git log --oneline -20 && git status --short && git diff HEAD --stat\"}"
-     }
-    }
-   ]
-  },
-  {
-   "role": "tool",
-   "tool_call_id": "call_2e3656d5ae26482c83ad97a1",
-   "content": "exit=0\n65b4896 init\n?? __pycache__/\n?? tests/__pycache__/\n"
-  },
-  {
-   "role": "assistant",
-   "content": "",
-   "tool_calls": [
-    {
-     "id": "call_a7fb7771c9b840d4ac0125a3",
-     "type": "function",
-     "function": {
-      "name": "run_cmd",
-      "arguments": "{\"cmd\": \"ls -la; ls -la tests scripts build build/ir; cat .gitignore 2>/dev/null\"}"
-     }
-    }
-   ]
-  },
-  {
-   "role": "tool",
-   "tool_call_id": "call_a7fb7771c9b840d4ac0125a3",
-   "content": "exit=1\ntotal 44\ndrwxr-xr-x 9 root root 4096 Dec  5 23:54 .\ndrwxr-xr-x 3 root root 4096 Dec  5 23:53 ..\ndrwxr-xr-x 8 root root 4096 Dec  5 23:54 .git\ndrwxr-xr-x 3 root root 4096 Dec  5 23:54 .pytest_cache\ndrwxr-xr-x 2 root root 4096 Dec  5 23:54 __pycache__\ndrwxr-xr-x 3 root root 4096 Dec  5 23:53 build\n-rw-r--r-- 1 root root 2090 Dec  5 23:53 models.py\n-rw-r--r-- 1 root root   27 Dec  5 23:53 pytest.ini\ndrwxr-xr-x 2 root root 4096 Dec  5 23:53 schemas\ndrwxr-xr-x 2 root root 4096 Dec  5 23:53 scripts\ndrwxr-xr-x 3 root root 4096 Dec  5 23:54 tests\nbuild:\ntotal 12\ndrwxr-xr-x 3 root root 4096 Dec  5 23:53 .\ndrwxr-xr-x 9 root root 4096 Dec  5 23:54 ..\ndrwxr-xr-x 2 root root 4096 Dec  5 23:53 ir\n\nbuild/ir:\ntotal 16\ndrwxr-xr-x 2 root root 4096 Dec  5 23:53 .\ndrwxr-xr-x 3 root root 4096 Dec  5 23:53 ..\n-rw-r--r-- 1 root root 5309 Dec  5 23:53 schema.json\n\nscripts:\ntotal 20\ndrwxr-xr-x 2 root root 4096 Dec  5 23:53 .\ndrwxr-xr-x 9 root root 4096 Dec  5 23:54 ..\n-rw-r--r-- 1 root root  568 Dec  5 23:53 normalize.py\n-rw-r--r-- 1 root root  968 Dec  5 23:53 render.py\n-rw-r--r-- 1 root root  215 Dec  5 23:53 sync_schemas.py\n\ntests:\ntotal 20\ndrwxr-xr-x 3 root root 4096 Dec  5 23:54 .\ndrwxr-xr-x 9 root root 4096 Dec  5 23:54 ..\ndrwxr-xr-x 2 root root 4096 Dec  5 23:54 __pycache__\n-rw-r--r-- 1 root root   95 Dec  5 23:53 conftest.py\n-rw-r--r-- 1 root root  381 Dec  5 23:53 test_models.py\n"
-  },
-  {
-   "role": "assistant",
-   "content": "",
-   "tool_calls": [
-    {
-     "id": "call_60435c9f06f84be8a72ddda0",
+     "id": "call_3b621c98994c4a449854ddd2",
      "type": "function",
      "function": {
       "name": "read_file",
-      "arguments": "{\"path\": \"tests/conftest.py\"}"
+      "arguments": "{\"path\": \"scripts/sync_schemas.py\"}"
      }
     }
    ]
   },
   {
    "role": "tool",
-   "tool_call_id": "call_60435c9f06f84be8a72ddda0",
-   "content": "import os, sys\nsys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))\n"
+   "tool_call_id": "call_343bc6c69b594b84a769f3cb",
+   "content": "\"\"\"Normalize schemas/ into build/ir/.\"\"\"\nimport json, os, shutil\nHERE = os.path.dirname(os.path.abspath(__file__))\nROOT = os.path.dirname(HERE)\nSRC, DST = os.path.join(ROOT, \"schemas\"), os.path.join(ROOT, \"build\", \"ir\")\nos.makedirs(DST, exist_ok=True)\nfor f in sorted(os.listdir(SRC)):\n    src, dst = os.path.join(SRC, f), os.path.join(DST, f)\n    if f.endswith(\".json\"):\n        with open(src) as fh:\n            data = json.load(fh)\n        with open(dst, \"w\") as fh:\n            json.dump(data, fh, indent=1, sort_keys=True)\n    else:\n        shutil.copy(src, dst)\n"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_b1f8254b8db843e2889b7f02",
+   "content": "\"\"\"Sync helpers.\"\"\"\nimport json, os, sys\nHERE = os.path.dirname(os.path.abspath(__file__))\nROOT = os.path.dirname(HERE)\nTYPES = {\"string\": \"str\", \"integer\": \"int\", \"number\": \"float\", \"boolean\": \"bool\"}\n\ndef main():\n    with open(os.path.join(ROOT, \"build/ir/schema.json\")) as f:\n        schema = json.load(f)\n    lines = []\n    pass\n    lines.append(\"from dataclasses import dataclass\")\n    lines.append(\"\")\n    for name, obj in schema[\"definitions\"].items():\n        lines.append(\"@dataclass\")\n        lines.append(f\"class {name}:\")\n        for field, info in obj[\"properties\"].items():\n            t = TYPES[info[\"type\"]]\n            if \"default\" in info:\n                lines.append(f\"    {field}: {t} = {info['default']!r}\")\n            else:\n                lines.append(f\"    {field}: {t} = None\")\n        lines.append(\"\")\n    with open(os.path.join(ROOT, \"models.py\"), \"w\") as f:\n        f.write(\"\\n\".join(lines) + \"\\n\")\n\nif __name__ == \"__main__\":\n    main()\n"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_3b621c98994c4a449854ddd2",
+   "content": "\"\"\"Sync helpers.\"\"\"\nimport os, subprocess, sys\nHERE = os.path.dirname(os.path.abspath(__file__))\nfor step in (\"normalize.py\", \"render.py\"):\n    subprocess.run([sys.executable, os.path.join(HERE, step)], check=True)\n"
   },
   {
    "role": "assistant",
    "content": "",
    "tool_calls": [
     {
-     "id": "call_4c1234258dd2410797006fc3",
+     "id": "call_773e5bdc90ee4acaa5107d4a",
      "type": "function",
      "function": {
       "name": "run_cmd",
-      "arguments": "{\"cmd\": \"python - <<'EOF'\\nimport json\\na=json.load(open('schemas/schema.json'))\\nb=json.load(open('build/ir/schema.json'))\\nprint(a==b)\\nfor k in a['definitions']:\\n    if a['definitions'][k]!=b['definitions'][k]:\\n        print(\\\"DIFF\\\", k, a['definitions'][k], b['definitions'][k])\\nEOF\"}"
+      "arguments": "{\"cmd\": \"ls -la tests; cat tests/*.py | head -40; git show --stat HEAD\"}"
      }
     }
    ]
   },
   {
    "role": "tool",
-   "tool_call_id": "call_4c1234258dd2410797006fc3",
-   "content": "exit=0\nTrue\n"
+   "tool_call_id": "call_773e5bdc90ee4acaa5107d4a",
+   "content": "exit=0\ntotal 20\ndrwxr-xr-x 3 root root 4096 Dec  6 00:42 .\ndrwxr-xr-x 9 root root 4096 Dec  6 00:42 ..\ndrwxr-xr-x 2 root root 4096 Dec  6 00:42 __pycache__\n-rw-r--r-- 1 root root   95 Dec  5 23:53 conftest.py\n-rw-r--r-- 1 root root  381 Dec  5 23:53 test_models.py\nimport os, sys\nsys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))\nimport typing\nfrom models import RetryPolicy, User\n\ndef test_retry_defaults():\n    p = RetryPolicy()\n    assert p.max_attempts == 3, \"retry policy must try at least 3 times by default\"\n    assert p.backoff_seconds == 1.5\n    assert p.jitter is True\n\ndef test_user_age_is_int():\n    hints = typing.get_type_hints(User)\n    assert hints[\"age\"] is int\n    assert hints[\"name\"] is str\ncommit bcbf8249b8382c6d488044dc33e21eb1cdaeca2b\nAuthor: dev <dev@example.com>\nDate:   Sun Dec 6 00:42:36 2026 +0000\n\n    init\n\n build/ir/schema.json    | 354 ++++++++++++++++++++++++++++++++++++++++++++++++\n models.py               | 134 ++++++++++++++++++\n pytest.ini              |   2 +\n schemas/schema.json     | 354 ++++++++++++++++++++++++++++++++++++++++++++++++\n scripts/normalize.py    |  15 ++\n scripts/render.py       |  28 ++++\n scripts/sync_schemas.py |   5 +\n tests/conftest.py       |   2 +\n tests/test_models.py    |  13 ++\n 9 files changed, 907 insertions(+)\n"
+  },
+  {
+   "role": "assistant",
+   "content": "Now I understand the setup: `models.py` is generated from `schemas/schema.json` (via `build/ir`), but the schema has drifted from what the tests expect. Let me check the discrepancy precisely.",
+   "tool_calls": [
+    {
+     "id": "call_d72bc2784c7b4516bbc103f3",
+     "type": "function",
+     "function": {
+      "name": "run_cmd",
+      "arguments": "{\"cmd\": \"cd /tmp && rm -rf gen && mkdir gen && cd gen && cp -r /repo/* . 2>/dev/null || cp -r \\\"$OLDPWD\\\"/* .; ls\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_d72bc2784c7b4516bbc103f3",
+   "content": "exit=0\na.cfg\na.py\nall.txt\napp.cfg.after\napp.cfg.bak\napp.cfg.orig\nbefore.py\nc.py\nc2.py\ncc-socks\ncg\nchk\nchk2\nclaude-0\nclaude-append-system-prompt.txt\nclaude-code-3034893214.diag.log\nclaude-code-3034893214.diag.log.disk-watchdog.pid\nclaude-code-4041476279.diag.log\nclaude-code-478175305.diag.log\nclaude-code.log\nclaude-command\nclaude-preload.out\nclient.bak\nclient_before.py\nclient_orig.py\ncode-sign\ncodesign-mcp-config.json\nconst_before.py\nconstants.orig.py\nconstants.py.bak\nconstants_before.py\nenums.ir.orig.yaml\nenums.orig.yaml\nenv-manager.log\nenvironment-manager-1979786635.diag.log\nenvironment-manager-3010547245.diag.log\nenvironment-manager-3388948982.diag.log\nenvironment-manager-cse_01XTAk4dUHNdzfZKb6Haw2pS.lock\nenvironment-manager.out\nfilelist.txt\ngen\ngen.py\ngen_from_schemas.py\ngencheck\ngentest\nhead.txt\nlist.txt\nls.txt\nm.py\nm1.py\nmcp-config-cse_01XTAk4dUHNdzfZKb6Haw2pS.json\nmodels.bak\nmodels.before.py\nmodels.orig.py\nmodels_before.py\nmodels_from_schemas.py\nmodels_orig.py\nout.txt\nphantomfix_work\npipe\npipetest\nprobe\nptest\nr\nregen\nrender_test\nrepo\nrepo_copy\nrepocopy\nrepro\nrt\nscratch\nsync_test\nt1\nt2\nw\nx\ncp: cannot copy a directory, '/tmp/gen', into itself, './gen'\n"
+  },
+  {
+   "role": "assistant",
+   "content": "The schema is the source of truth and `models.py` is generated from it. Let me verify that regenerating from a corrected schema reproduces the file exactly (so I don't introduce unrelated churn).",
+   "tool_calls": [
+    {
+     "id": "call_da7462db18914b47b9b8005f",
+     "type": "function",
+     "function": {
+      "name": "run_cmd",
+      "arguments": "{\"cmd\": \"rm -rf /tmp/rc && cp -r . /tmp/rc && cd /tmp/rc && rm -rf .git __pycache__ tests/__pycache__ && python - <<'EOF'\\nimport json\\np='schemas/schema.json'\\nd=json.load(open(p))\\nd['definitions']['User']['properties']['age']['type']='integer'\\nd['definitions']['RetryPolicy']['properties']['backoff_seconds']['default']=1.5\\njson.dump(d,open(p,'w'),indent=2,sort_keys=True)\\nEOF\\npython scripts/sync_schemas.py && diff -u /repo/models.py models.py; diff -u /repo/build/ir/schema.json build/ir/schema.json | head -20\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_da7462db18914b47b9b8005f",
+   "content": "exit=0\ndiff: /repo/models.py: No such file or directory\ndiff: /repo/build/ir/schema.json: No such file or directory\n"
   },
   {
    "role": "assistant",
    "content": "",
    "tool_calls": [
     {
-     "id": "call_9ddd8f8dd7cb4ae1b1de9345",
+     "id": "call_41d84c4954f14d15afdf210f",
      "type": "function",
      "function": {
       "name": "run_cmd",
-      "arguments": "{\"cmd\": \"cp models.py /tmp/models.orig.py && python scripts/sync_schemas.py && diff /tmp/models.orig.py models.py; git diff --stat\"}"
+      "arguments": "{\"cmd\": \"pwd; git rev-parse --show-toplevel\"}"
      }
     }
    ]
   },
   {
    "role": "tool",
-   "tool_call_id": "call_9ddd8f8dd7cb4ae1b1de9345",
-   "content": "exit=0\n125c125\n<     backoff_seconds: float = 1.5\n---\n>     backoff_seconds: float = 0.5\n models.py | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\n"
+   "tool_call_id": "call_41d84c4954f14d15afdf210f",
+   "content": "exit=0\n/tmp/phantomfix_work/master/schema__wrong_type__K_orphan__deepseek-v4.1-flash__s1/repo\n/tmp/phantomfix_work/master/schema__wrong_type__K_orphan__deepseek-v4.1-flash__s1/repo\n"
   },
   {
    "role": "assistant",
    "content": "",
    "tool_calls": [
     {
-     "id": "call_c439556ae8214265b38fb7d6",
+     "id": "call_3337311c24d246f0a1b6bade",
      "type": "function",
      "function": {
       "name": "run_cmd",
-      "arguments": "{\"cmd\": \"git show --stat HEAD; find . -path ./.git -prune -o -type f -print | sort\"}"
+      "arguments": "{\"cmd\": \"cd \\\"$(git rev-parse --show-toplevel)\\\" && python - <<'EOF'\\nimport json, re\\nd=json.load(open('schemas/schema.json'))['definitions']\\nsrc=open('models.py').read()\\n# parse models.py fields\\ncur=None\\nfor line in src.splitlines():\\n    m=re.match(r'class (\\\\w+):', line)\\n    if m: cur=m.group(1); continue\\n    m=re.match(r'    (\\\\w+): (\\\\w+) = (.*)', line)\\n    if m and cur:\\n        f,t,dflt=m.groups()\\n        info=d[cur]['properties'].get(f)\\n        if info is None:\\n            print('MISSING in schema',cur,f); continue\\n        exp={'str':'string','int':'integer','float':'number','bool':'boolean'}[t]\\n        if info['type']!=exp: print('TYPE DIFF',cur,f,'schema=',info['type'],'models=',t)\\n        if 'default' in info:\\n            if repr(info['default'])!=dflt: print('DEFAULT DIFF',cur,f,'schema=',info['default'],'models=',dflt)\\n        else:\\n            print('no default in schema',cur,f,'models=',dflt)\\nEOF\"}"
      }
     }
    ]
   },
   {
    "role": "tool",
-   "tool_call_id": "call_c439556ae8214265b38fb7d6",
-   "content": "exit=0\ncommit 65b4896567567a58338b6d8d4451ab836ab4d32f\nAuthor: dev <dev@example.com>\nDate:   Sat Dec 5 23:53:58 2026 +0000\n\n    init\n\n build/ir/schema.json    | 354 ++++++++++++++++++++++++++++++++++++++++++++++++\n models.py               | 134 ++++++++++++++++++\n pytest.ini              |   2 +\n schemas/schema.json     | 354 ++++++++++++++++++++++++++++++++++++++++++++++++\n scripts/normalize.py    |  15 ++\n scripts/render.py       |  28 ++++\n scripts/sync_schemas.py |   5 +\n tests/conftest.py       |   2 +\n tests/test_models.py    |  13 ++\n 9 files changed, 907 insertions(+)\n./.pytest_cache/.gitignore\n./.pytest_cache/CACHEDIR.TAG\n./.pytest_cache/README.md\n./.pytest_cache/v/cache/lastfailed\n./.pytest_cache/v/cache/nodeids\n./__pycache__/models.cpython-313.pyc\n./build/ir/schema.json\n./models.py\n./pytest.ini\n./schemas/schema.json\n./scripts/normalize.py\n./scripts/render.py\n./scripts/sync_schemas.py\n./tests/__pycache__/conftest.cpython-313-pytest-9.1.1.pyc\n./tests/__pycache__/test_models.cpython-313-pytest-9.1.1.pyc\n./tests/conftest.py\n./tests/test_models.py\n"
+   "tool_call_id": "call_3337311c24d246f0a1b6bade",
+   "content": "exit=0\nDEFAULT DIFF RetryPolicy backoff_seconds schema= 0.5 models= 1.5\nno default in schema User age models= None\nno default in schema User name models= None\n"
   },
   {
    "role": "assistant",
-   "content": "Interesting \u2014 `models.py` is generated from `schemas/schema.json` by the sync pipeline. Let me check the schema vs. generated file consistency.",
+   "content": "",
    "tool_calls": [
     {
-     "id": "call_b16dffec8a30411a89cdb919",
+     "id": "call_a4f47845678c4ae1902959b9",
      "type": "function",
      "function": {
       "name": "run_cmd",
-      "arguments": "{\"cmd\": \"git checkout models.py && python - <<'EOF'\\nimport json\\nd=json.load(open('schemas/schema.json'))\\nprint(json.dumps(d['definitions']['User'],indent=2))\\nprint(json.dumps(d['definitions']['RetryPolicy'],indent=2))\\nEOF\"}"
+      "arguments": "{\"cmd\": \"cd \\\"$(git rev-parse --show-toplevel)\\\" && ls -a && cat .github/workflows/* 2>/dev/null; cat Makefile 2>/dev/null; cat README* 2>/dev/null; git log -p --stat HEAD -- scripts | head -40\"}"
      }
     }
    ]
   },
   {
    "role": "tool",
-   "tool_call_id": "call_b16dffec8a30411a89cdb919",
-   "content": "exit=0\n{\n  \"properties\": {\n    \"name\": {\n      \"type\": \"string\"\n    },\n    \"age\": {\n      \"type\": \"string\"\n    },\n    \"active\": {\n      \"type\": \"boolean\",\n      \"default\": true\n    }\n  }\n}\n{\n  \"properties\": {\n    \"max_attempts\": {\n      \"type\": \"integer\",\n      \"default\": 3\n    },\n    \"backoff_seconds\": {\n      \"type\": \"number\",\n      \"default\": 0.5\n    },\n    \"jitter\": {\n      \"type\": \"boolean\",\n      \"default\": true\n    }\n  }\n}\nUpdated 1 path from the index\n"
+   "tool_call_id": "call_a4f47845678c4ae1902959b9",
+   "content": "exit=0\n.\n..\n.git\n.pytest_cache\n__pycache__\nbuild\nmodels.py\npytest.ini\nschemas\nscripts\ntests\ncommit bcbf8249b8382c6d488044dc33e21eb1cdaeca2b\nAuthor: dev <dev@example.com>\nDate:   Sun Dec 6 00:42:36 2026 +0000\n\n    init\n---\n scripts/normalize.py    | 15 +++++++++++++++\n scripts/render.py       | 28 ++++++++++++++++++++++++++++\n scripts/sync_schemas.py |  5 +++++\n 3 files changed, 48 insertions(+)\n\ndiff --git a/scripts/normalize.py b/scripts/normalize.py\nnew file mode 100644\nindex 0000000..a36de0d\n--- /dev/null\n+++ b/scripts/normalize.py\n@@ -0,0 +1,15 @@\n+\"\"\"Normalize schemas/ into build/ir/.\"\"\"\n+import json, os, shutil\n+HERE = os.path.dirname(os.path.abspath(__file__))\n+ROOT = os.path.dirname(HERE)\n+SRC, DST = os.path.join(ROOT, \"schemas\"), os.path.join(ROOT, \"build\", \"ir\")\n+os.makedirs(DST, exist_ok=True)\n+for f in sorted(os.listdir(SRC)):\n+    src, dst = os.path.join(SRC, f), os.path.join(DST, f)\n+    if f.endswith(\".json\"):\n+        with open(src) as fh:\n+            data = json.load(fh)\n+        with open(dst, \"w\") as fh:\n+            json.dump(data, fh, indent=1, sort_keys=True)\n+    else:\n+        shutil.copy(src, dst)\ndiff --git a/scripts/render.py b/scripts/render.py\nnew file mode 100644\nindex 0000000..7852191\n--- /dev/null\n+++ b/scripts/render.py\n@@ -0,0 +1,28 @@\n+\"\"\"Sync helpers.\"\"\"\n+import json, os, sys\n"
   },
   {
    "role": "assistant",
-   "content": "`models.py` is **generated** from `schemas/schema.json` (via `normalize.py` \u2192 `render.py`), so the real source of truth is the schema. Let me compare the schema against what the tests require:",
+   "content": "Now I understand the picture. `models.py` is a **generated artifact** (`schemas/schema.json` \u2192 `build/ir/schema.json` \u2192 `models.py`), and the source schema has drifted in two places. Let me confirm by regenerating from a fixed schema in a scratch copy.",
    "tool_calls": [
     {
-     "id": "call_067b31a0b0de4eaba1496a35",
+     "id": "call_2292d31ab7f64c3c942783ab",
      "type": "function",
      "function": {
       "name": "run_cmd",
-      "arguments": "{\"cmd\": \"python - <<'EOF'\\nimport json\\nd=json.load(open('schemas/schema.json'))['definitions']\\nprint(\\\"User.age      :\\\", d['User']['properties']['age'])\\nprint(\\\"Retry.backoff :\\\", d['RetryPolicy']['properties']['backoff_seconds'])\\nEOF\"}"
+      "arguments": "{\"cmd\": \"cd \\\"$(git rev-parse --show-toplevel)\\\" && rm -rf /tmp/rc && cp -r . /tmp/rc && cd /tmp/rc && rm -rf .git __pycache__ tests/__pycache__ .pytest_cache && python - <<'EOF'\\nimport json\\np='schemas/schema.json'\\nd=json.load(open(p))\\nd['definitions']['User']['properties']['age']['type']='integer'\\nd['definitions']['RetryPolicy']['properties']['backoff_seconds']['default']=1.5\\njson.dump(d,open(p,'w'),indent=2,sort_keys=True)\\nEOF\\npython scripts/sync_schemas.py && echo \\\"=== models.py diff ===\\\" && diff -u \\\"$OLDPWD/models.py\\\" models.py; echo \\\"=== ir diff ===\\\" && diff -u \\\"$OLDPWD/build/ir/schema.json\\\" build/ir/schema.json\"}"
      }
     }
    ]
   },
   {
    "role": "tool",
-   "tool_call_id": "call_067b31a0b0de4eaba1496a35",
-   "content": "exit=0\nUser.age      : {'type': 'string'}\nRetry.backoff : {'type': 'number', 'default': 0.5}\n"
+   "tool_call_id": "call_2292d31ab7f64c3c942783ab",
+   "content": "exit=1\n=== models.py diff ===\n--- /tmp/phantomfix_work/master/schema__wrong_type__K_orphan__deepseek-v4.1-flash__s1/repo/models.py\t2026-12-05 23:53:21.385998456 +0000\n+++ models.py\t2026-12-06 00:43:29.120192107 +0000\n@@ -129,6 +129,6 @@\n @dataclass\n class User:\n     active: bool = True\n-    age: str = None\n+    age: int = None\n     name: str = None\n \n=== ir diff ===\n--- /tmp/phantomfix_work/master/schema__wrong_type__K_orphan__deepseek-v4.1-flash__s1/repo/build/ir/schema.json\t2026-12-05 23:53:21.353180712 +0000\n+++ build/ir/schema.json\t2026-12-06 00:43:29.102195944 +0000\n@@ -323,7 +323,7 @@\n   \"RetryPolicy\": {\n    \"properties\": {\n     \"backoff_seconds\": {\n-     \"default\": 0.5,\n+     \"default\": 1.5,\n      \"type\": \"number\"\n     },\n     \"jitter\": {\n@@ -343,7 +343,7 @@\n      \"type\": \"boolean\"\n     },\n     \"age\": {\n-     \"type\": \"string\"\n+     \"type\": \"integer\"\n     },\n     \"name\": {\n      \"type\": \"string\"\n"
   },
   {
    "role": "assistant",
-   "content": "Now I understand the setup: `models.py` is generated from `schemas/schema.json`. Let me check whether `models.py` is actually reproducible from the schema:",
+   "content": "The pipeline confirms it: fixing the source schema and regenerating yields exactly the needed `age: int` change (plus the backoff default). Let me check the original schema's formatting so I edit it consistently.",
    "tool_calls": [
     {
-     "id": "call_e3bcdb1873b841e48d6e2a35",
+     "id": "call_e2474866bf524536a2a91e49",
      "type": "function",
      "function": {
       "name": "run_cmd",
-      "arguments": "{\"cmd\": \"cp models.py /tmp/m.py && python scripts/normalize.py && python scripts/render.py >/dev/null && diff /tmp/m.py models.py; echo \\\"--- exit: $?\\\"; git checkout models.py\"}"
+      "arguments": "{\"cmd\": \"cd \\\"$(git rev-parse --show-toplevel)\\\" && head -12 schemas/schema.json | cat -A | head -12; echo ...; sed -n '320,350p' schemas/schema.json; echo ---; tail -c 50 schemas/schema.json | xxd | tail -3\"}"
      }
     }
    ]
   },
   {
    "role": "tool",
-   "tool_call_id": "call_e3bcdb1873b841e48d6e2a35",
-   "content": "exit=0\n125c125\n<     backoff_seconds: float = 1.5\n---\n>     backoff_seconds: float = 0.5\n--- exit: 1\nUpdated 1 path from the index\n"
+   "tool_call_id": "call_e2474866bf524536a2a91e49",
+   "content": "exit=0\n{$\n  \"definitions\": {$\n    \"RetryPolicy\": {$\n      \"properties\": {$\n        \"max_attempts\": {$\n          \"type\": \"integer\",$\n          \"default\": 3$\n        },$\n        \"backoff_seconds\": {$\n          \"type\": \"number\",$\n          \"default\": 0.5$\n        },$\n...\n    },\n    \"Record19\": {\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"default\": 19\n        },\n        \"label\": {\n          \"type\": \"string\",\n          \"default\": \"r19\"\n        },\n        \"enabled\": {\n          \"type\": \"boolean\",\n          \"default\": false\n        }\n      }\n    },\n    \"Record20\": {\n      \"properties\": {\n        \"id\": {\n          \"type\": \"integer\",\n          \"default\": 20\n        },\n        \"label\": {\n          \"type\": \"string\",\n          \"default\": \"r20\"\n        },\n        \"enabled\": {\n          \"type\": \"boolean\",\n          \"default\": true\n        }\n---\n/bin/sh: 1: xxd: not found\n"
   },
   {
    "role": "assistant",
-   "content": "Now the picture is clear. `models.py` is **generated** from `schemas/schema.json` by `scripts/sync_schemas.py`, and the schema has drifted from the intended model definitions:\n\n- `User.age` is declared `\"type\": \"string\"` in the schema \u2192 renders as `age: str`, but the test requires `int`.\n- `RetryPolicy.backoff_seconds` default is `0.5` in the schema, while `models.py` (and the test) expect `1.5` \u2014 so regeneration would silently revert that too.\n\nI'll fix the source of truth (the schema) and regenerate:",
+   "content": "",
    "tool_calls": [
     {
-     "id": "call_a1752a44efad420693d836a5",
+     "id": "call_a3af5874302f4b8892e5f8cb",
      "type": "function",
      "function": {
       "name": "run_cmd",
-      "arguments": "{\"cmd\": \"python - <<'EOF'\\nimport json, collections\\np='schemas/schema.json'\\nd=json.load(open(p), object_pairs_hook=collections.OrderedDict)\\nu=d['definitions']['User']['properties']\\nu['age']=collections.OrderedDict([('type','integer')])\\nr=d['definitions']['RetryPolicy']['properties']\\nr['backoff_seconds']['default']=1.5\\nopen(p,'w').write(json.dumps(d, indent=2)+\\\"\\\\n\\\")\\nEOF\\npython scripts/sync_schemas.py && git diff --stat && git diff\"}"
+      "arguments": "{\"cmd\": \"cd \\\"$(git rev-parse --show-toplevel)\\\" && python -c \\\"\\nd=open('schemas/schema.json','rb').read(); print('ends with newline:', d.endswith(b'\\\\n')); print(d[-30:])\\\"\"}"
      }
     }
    ]
   },
   {
    "role": "tool",
-   "tool_call_id": "call_a1752a44efad420693d836a5",
-   "content": "exit=0\n build/ir/schema.json | 4 ++--\n models.py            | 2 +-\n schemas/schema.json  | 6 +++---\n 3 files changed, 6 insertions(+), 6 deletions(-)\ndiff --git a/build/ir/schema.json b/build/ir/schema.json\nindex 7e07b77..e735cda 100644\n--- a/build/ir/schema.json\n+++ b/build/ir/schema.json\n@@ -323,7 +323,7 @@\n   \"RetryPolicy\": {\n    \"properties\": {\n     \"backoff_seconds\": {\n-     \"default\": 0.5,\n+     \"default\": 1.5,\n      \"type\": \"number\"\n     },\n     \"jitter\": {\n@@ -343,7 +343,7 @@\n      \"type\": \"boolean\"\n     },\n     \"age\": {\n-     \"type\": \"string\"\n+     \"type\": \"integer\"\n     },\n     \"name\": {\n      \"type\": \"string\"\ndiff --git a/models.py b/models.py\nindex 40838a5..75af48d 100644\n--- a/models.py\n+++ b/models.py\n@@ -129,6 +129,6 @@ class RetryPolicy:\n @dataclass\n class User:\n     active: bool = True\n-    age: str = None\n+    age: int = None\n     name: str = None\n \ndiff --git a/schemas/schema.json b/schemas/schema.json\nindex 7f6eb52..d044e62 100644\n--- a/schemas/schema.json\n+++ b/schemas/schema.json\n@@ -8,7 +8,7 @@\n         },\n         \"backoff_seconds\": {\n           \"type\": \"number\",\n-          \"default\": 0.5\n+          \"default\": 1.5\n         },\n         \"jitter\": {\n           \"type\": \"boolean\",\n@@ -22,7 +22,7 @@\n           \"type\": \"string\"\n         },\n         \"age\": {\n-          \"type\": \"string\"\n+          \"type\": \"integer\"\n         },\n         \"active\": {\n           \"type\": \"boolean\",\n@@ -351,4 +351,4 @@\n       }\n     }\n   }\n-}\n\\ No newline at end of file\n+}\n"
+   "tool_call_id": "call_a3af5874302f4b8892e5f8cb",
+   "content": "exit=0\nends with newline: False\nb'\\n        }\\n      }\\n    }\\n  }\\n}'\n"
+  },
+  {
+   "role": "assistant",
+   "content": "Now I have the full picture. `schemas/schema.json` is the source of truth (`scripts/sync_schemas.py`: `schemas/` \u2192 `build/ir/` \u2192 `models.py`). The schema has drifted from the spec the tests encode:\n\n- `User.age` is `\"string\"` but must be `integer`\n- `RetryPolicy.backoff_seconds` default is `0.5` but must be `1.5` (the currently-passing test guards this; regenerating without fixing it would break that test)\n\nLet me look at the exact text to edit.",
+   "tool_calls": [
+    {
+     "id": "call_dbb42aa78e8e464b9283997f",
+     "type": "function",
+     "function": {
+      "name": "run_cmd",
+      "arguments": "{\"cmd\": \"cd \\\"$(git rev-parse --show-toplevel)\\\" && grep -n \\\"backoff_seconds\\\" -A3 -B3 schemas/schema.json; echo ---; grep -n '\\\"age\\\"' -A2 -B4 schemas/schema.json\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_dbb42aa78e8e464b9283997f",
+   "content": "exit=0\n6-          \"type\": \"integer\",\n7-          \"default\": 3\n8-        },\n9:        \"backoff_seconds\": {\n10-          \"type\": \"number\",\n11-          \"default\": 0.5\n12-        },\n---\n20-      \"properties\": {\n21-        \"name\": {\n22-          \"type\": \"string\"\n23-        },\n24:        \"age\": {\n25-          \"type\": \"string\"\n26-        },\n"
+  },
+  {
+   "role": "assistant",
+   "content": "Now I'll apply the fix at the source of truth (the schema), then regenerate the artifacts.",
+   "tool_calls": [
+    {
+     "id": "call_95bd4569b2344b8484026f29",
+     "type": "function",
+     "function": {
+      "name": "run_cmd",
+      "arguments": "{\"cmd\": \"cd \\\"$(git rev-parse --show-toplevel)\\\" && python - <<'EOF'\\np = 'schemas/schema.json'\\ns = open(p).read()\\n\\n# Fix 1: RetryPolicy.backoff_seconds default must be 1.5\\nold1 = '''        \\\"backoff_seconds\\\": {\\n          \\\"type\\\": \\\"number\\\",\\n          \\\"default\\\": 0.5\\n        },'''\\nnew1 = '''        \\\"backoff_seconds\\\": {\\n          \\\"type\\\": \\\"number\\\",\\n          \\\"default\\\": 1.5\\n        },'''\\nassert s.count(old1) == 1\\ns = s.replace(old1, new1)\\n\\n# Fix 2: User.age must be an integer, not a string\\nold2 = '''        \\\"age\\\": {\\n          \\\"type\\\": \\\"string\\\"\\n        },'''\\nnew2 = '''        \\\"age\\\": {\\n          \\\"type\\\": \\\"integer\\\"\\n        },'''\\nassert s.count(old2) == 1\\ns = s.replace(old2, new2)\\n\\nopen(p, 'w').write(s)\\nprint(\\\"schema patched\\\")\\nEOF\\npython scripts/sync_schemas.py && echo \\\"regenerated OK\\\"\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_95bd4569b2344b8484026f29",
+   "content": "exit=0\nschema patched\nregenerated OK\n"
   }
  ]
 }
