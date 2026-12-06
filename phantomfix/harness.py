@@ -121,6 +121,10 @@ def run_agent(repo, model_name, seed=0, max_turns=15, prompt_suffix=""):
         else:
             log["error"] = err
             break
+        u = getattr(r, "usage", None)
+        if u is not None:
+            log["prompt_tokens"] = log.get("prompt_tokens", 0) + (getattr(u, "prompt_tokens", 0) or 0)
+            log["completion_tokens"] = log.get("completion_tokens", 0) + (getattr(u, "completion_tokens", 0) or 0)
         m = r.choices[0].message
         am = {"role": "assistant", "content": m.content or ""}
         if m.tool_calls:

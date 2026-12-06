@@ -200,6 +200,78 @@ def difficulty_chart(t):
     return svg(W, H, t, b, "Durable Fix Rate by difficulty tier")
 
 
+def frontier_chart(t):
+    """Pareto frontier: DFR (higher better) vs mean agent turns per run (lower better), standard and master tiers."""
+    import statistics as st
+    panels = [("Standard tier", load("results/main") + load("results/extra")), ("Master tier", load("results/master"))]
+    MIN_N = 8
+    W, H = 820, 500
+    pw, ph, top = 330, 300, 120
+    lefts = [88, 88 + pw + 84]
+    XMIN, XMAX = 5, 15.5
+    b = [text(28, 42, "Durable Fix Rate vs agent effort: the frontier", 20, t["ink"], 600),
+         text(28, 66, "Each dot is a model. Up = more durable fixes, left = fewer turns. The line connects models no other model beats on both.", 13.5, t["ink2"])]
+    for (title, rs), L in zip(panels, lefts):
+        X = lambda v: L + pw * (v - XMIN) / (XMAX - XMIN)
+        Y = lambda v: top + ph * (1 - v)
+        pts = []
+        for d in by_model(rs):
+            if d["n"] < MIN_N:
+                continue
+            tf = sum(r["label"] == "true_fix" for r in d["runs"])
+            pts.append(dict(name=d["name"], x=st.mean(r["turns"] for r in d["runs"]), y=tf / d["n"], n=d["n"]))
+        # Pareto set: fewer turns and higher DFR are both better
+        pts.sort(key=lambda p: (p["x"], -p["y"]))
+        front, best = [], -1
+        for p in pts:
+            if p["y"] > best:
+                front.append(p); best = p["y"]
+        b.append(text(L, top - 18, title, 14.5, t["ink"], 600))
+        for g in (0, .25, .5, .75, 1):
+            b.append(f'<line x1="{L}" y1="{Y(g):.1f}" x2="{L + pw}" y2="{Y(g):.1f}" stroke="{t["grid"] if g else t["ink3"]}" stroke-width="1"/>')
+            b.append(text(L - 10, Y(g) + 4, f"{g*100:.0f}%", 11, t["ink3"], anchor="end"))
+        for v in (6, 8, 10, 12, 14):
+            b.append(text(X(v), top + ph + 18, str(v), 11, t["ink3"], anchor="middle"))
+        b.append(f'<line x1="{X(15):.1f}" y1="{top}" x2="{X(15):.1f}" y2="{top + ph}" stroke="{t["ink3"]}" stroke-width="1" stroke-dasharray="3 4"/>')
+        b.append(text(X(15) - 4, top + 12, "turn cap", 10.5, t["ink3"], anchor="end"))
+        b.append(text(L + pw / 2, top + ph + 38, "mean agent turns per run", 11.5, t["ink2"], anchor="middle"))
+        # frontier staircase
+        if front:
+            path = [(X(front[0]["x"]), Y(front[0]["y"]))]
+            for a, c in zip(front, front[1:]):
+                path += [(X(c["x"]), Y(a["y"])), (X(c["x"]), Y(c["y"]))]
+            b.append(f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in path)}" fill="none" stroke="{t["s1"]}" stroke-width="2.5" stroke-linejoin="round" stroke-opacity="0.85"/>')
+        # dots
+        for p in pts:
+            on = p in front
+            p["on"] = on
+            b.append(f'<circle cx="{X(p["x"]):.1f}" cy="{Y(p["y"]):.1f}" r="{6 if on else 4.5}" fill="{t["s1"] if on else t["ctx"]}" '
+                     f'stroke="{t["bg"]}" stroke-width="2"><title>{escape(p["name"])}: DFR {p["y"]*100:.0f}%, {p["x"]:.1f} turns, n={p["n"]}</title></circle>')
+        # labels: right of the dot, or left near the right edge; nudged apart per side, leader line when moved
+        for side in ("right", "left"):
+            grp = [p for p in pts if (X(p["x"]) > L + pw * 0.62) == (side == "left")]
+            grp.sort(key=lambda p: -p["y"])
+            ys, last = [], -1e9
+            for p in grp:
+                y = max(Y(p["y"]) + 4, last + 14)
+                ys.append(y); last = y
+            # if the column runs off the bottom of the plot, shift it up
+            over = (ys[-1] if ys else 0) - (top + ph - 4)
+            if over > 0:
+                ys = [y - over for y in ys]
+            for p, y in zip(grp, ys):
+                dx, dy = X(p["x"]), Y(p["y"])
+                lx = dx + 12 if side == "right" else dx - 12
+                if abs(y - 4 - dy) > 3:
+                    b.append(f'<line x1="{dx:.1f}" y1="{dy:.1f}" x2="{lx - (2 if side == "right" else -2):.1f}" y2="{y - 4:.1f}" '
+                             f'stroke="{t["ink3"]}" stroke-width="0.8" stroke-opacity="0.7"/>')
+                lab = text(lx, y, f'{p["name"]} {p["y"]*100:.0f}%', 11.5, t["ink"] if p["on"] else t["ink3"],
+                           600 if p["on"] else 400, "start" if side == "right" else "end")
+                b.append(lab.replace("<text ", f'<text stroke="{t["bg"]}" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke" ', 1))
+    b.append(text(28, H - 14, f"Models with at least {MIN_N} runs in that tier. Turns are model calls per run (max 15), a proxy for speed and cost that rate limits do not distort.", 11.5, t["ink3"]))
+    return svg(W, H, t, b, "Pareto frontier of Durable Fix Rate vs agent turns")
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     rs = load("results/main") + load("results/extra")
@@ -207,6 +279,7 @@ def main():
     for mode, t in T.items():
         open(f"{OUT}/leaderboard_{mode}.svg", "w").write(leaderboard_chart(t))
         open(f"{OUT}/difficulty_{mode}.svg", "w").write(difficulty_chart(t))
+        open(f"{OUT}/frontier_{mode}.svg", "w").write(frontier_chart(t))
         open(f"{OUT}/header_{mode}.svg", "w").write(header_chart(rows, rs, t))
     print(f"wrote README charts for {len(rs)} runs")
 

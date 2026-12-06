@@ -44,6 +44,14 @@ if best:
     print("- **Each harder tier separates the best models further.** DFR standard / hard / expert / master: " + "; ".join(
         d["name"] + " " + " / ".join(f"{dfr(tm[d['model']])*100:.0f}%" for _, tm in tiers)
         + ("" if tiers[-1][1][d["model"]]["n"] >= 48 else f" (master n={tiers[-1][1][d['model']]['n']})") for d in best) + ".")
+import statistics as _st
+mt = [d for d in by_model(load("results/master")) if d["n"] >= 8]
+if len(mt) >= 3:
+    mt.sort(key=lambda d: _st.mean(r["turns"] for r in d["runs"]))
+    lo, hi = mt[0], mt[-1]
+    print(f"- **On the master tier, effort buys durability.** " + ", ".join(
+        f"{d['name']} averages {_st.mean(r['turns'] for r in d['runs']):.1f} turns for {dfr(d)*100:.0f}% DFR" for d in mt)
+        + f". {sum(r['turns'] >= 15 for r in hi['runs'])} of {hi['n']} {hi['name']} runs hit the 15-turn cap, so the cap may understate it.")
 print(f"- **Three models almost never do it on the standard tier.** " + ", ".join(f"{d['name']} ({d['phantom']}/{d['n']})" for d in clean)
       + " almost always fixed the spec and regenerated.")
 print(f"- **The DO NOT EDIT header is the main defense.** Across all models, phantom fixes were {hdr[0]}/{hdr[1]} green runs "

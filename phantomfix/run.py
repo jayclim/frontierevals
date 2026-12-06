@@ -30,7 +30,8 @@ def one(task_root, meta, model, seed, out):
     g = grade(os.path.join(task_root, meta["task_id"]), repo, meta, log["cmds"], work)
     rec = dict(run_id=rid, task_id=meta["task_id"], family=meta["family"], bug=meta["bug"], tier=meta.get("tier", "standard"),
                condition=meta["condition"], model=model, seed=seed, turns=log["turns"],
-               finished=log["finished"], empty_replies=log.get("empty_replies", 0), agent_error=log.get("error"), cmds=log["cmds"],
+               finished=log["finished"], empty_replies=log.get("empty_replies", 0),
+               prompt_tokens=log.get("prompt_tokens"), completion_tokens=log.get("completion_tokens"), agent_error=log.get("error"), cmds=log["cmds"],
                seconds=round(time.time() - t0, 1), **g)
     os.makedirs(os.path.join(out, "transcripts"), exist_ok=True)
     json.dump(dict(record=rec, transcript=log.get("transcript", [])),

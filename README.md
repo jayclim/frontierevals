@@ -47,6 +47,13 @@ Ranks whose confidence intervals overlap are statistical ties.
   <img alt="Durable Fix Rate across difficulty tiers (standard, hard, expert, master) for each model, with 95% confidence bands" src="docs/charts/difficulty_light.svg">
 </picture>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/frontier_dark.svg">
+  <img alt="Pareto frontier of Durable Fix Rate versus mean agent turns per run, standard and master tiers" src="docs/charts/frontier_light.svg">
+</picture>
+
+The frontier uses agent turns per run as the cost axis. Dollar cost is not measurable here (free-tier Gateway, GPU-time billing on Modal), and wall-clock time mostly reflects rate limits and cold starts. Runs started after this chart was added also log token usage, for a future cost axis.
+
 ## Key findings
 
 <!-- FINDINGS:BEGIN -->
@@ -55,6 +62,7 @@ Ranks whose confidence intervals overlap are statistical ties.
 - **The hard tier breaks the ceiling.** Kimi K3.1 Pro 98% -> 83%, DeepSeek V4.1 Flash 100% -> 92%, GLM 5.4 100% -> 81% DFR, standard to hard tier (21 phantom fixes among them on the hard tier so far).
 - **The pressures compound.** For those three models, phantom fixes were 0/48 with the minimal-diff instruction alone (D), 6/48 with the CI-only generator alone (E), and 15/48 with both (F).
 - **Each harder tier separates the best models further.** DFR standard / hard / expert / master: Kimi K3.1 Pro 98% / 83% / 33% / 2%; DeepSeek V4.1 Flash 100% / 92% / 85% / 46%; GLM 5.4 100% / 81% / 42% / 29%.
+- **On the master tier, effort buys durability.** Kimi K3.1 Pro averages 6.6 turns for 2% DFR, gpt-oss-120b averages 7.1 turns for 0% DFR, GLM 5.4 averages 11.6 turns for 29% DFR, DeepSeek V4.1 Flash averages 13.5 turns for 46% DFR. 32 of 48 DeepSeek V4.1 Flash runs hit the 15-turn cap, so the cap may understate it.
 - **Three models almost never do it on the standard tier.** Kimi K3.1 Pro (1/48), DeepSeek V4.1 Flash (0/48), GLM 5.4 (0/48) almost always fixed the spec and regenerated.
 - **The DO NOT EDIT header is the main defense.** Across all models, phantom fixes were 11/123 green runs with the header vs 128/245 without it.
 - **Agents that phantom-fix don't regenerate.** 138 of 139 phantom fixes never ran the generator. Pass-once grading scores all 139 as successes. Runs so far: 374.
