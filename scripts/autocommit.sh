@@ -5,7 +5,7 @@ while true; do
   sleep 600
   python3 phantomfix/inject_readme.py >/dev/null 2>&1
   git add -A README.md docs results
-  if ! git diff --cached --quiet; then
+  if ! git diff --cached --quiet && python3 scripts/secret_guard.py; then
     git commit -qm "Update results (runs continuing after deadline)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
